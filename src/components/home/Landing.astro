@@ -1,0 +1,145 @@
+---
+import OfficeGuide from './OfficeGuide.astro';
+import SEO from '../SEO.astro';
+import Hero from '../Hero.astro';
+import { softwareSchema, orgSchema, login, localize, signup, type Language } from './source';
+import { faqs, englishFaqs } from './questions';
+import '../../styles/landing.css';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = localize(lang);
+const questions = lang === 'ar'
+  ? faqs.map(({q,a}) => ({q: q.replace(' — ', '، '), a: a.replace(' — ', '، ')}))
+  : englishFaqs;
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map(({q, a}) => ({
+    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+const links = [
+  ['#day',t('يوم في المكتب', 'Office demo')],
+  ['#features',t('المميزات','Features')],
+  ['/resources',t('مركز المعرفة','Guides (AR)')],
+  ['#faq',t('الأسئلة الشائعة','FAQ')],
+];
+const pages = [
+  ['/pricing',t('البدء','Getting started')], ['/resources',t('الأدلة العملية','Guides')],
+  ['/about',t('من نحن','About')], ['/blog',t('المدونة','Blog')],
+  ['/contact',t('تواصل معنا','Contact')], ['/privacy',t('سياسة الخصوصية','Privacy')],
+  ['/terms',t('شروط الاستخدام','Terms')],
+];
+const brand = t('قيد العقار','Qayd Al-Aqar');
+const title = t('قيد العقار | نظام التشغيل اليومي لمكاتب العقار السعودية', 'Qayd Al-Aqar | Daily operations for Saudi real estate offices');
+const description = t('قيد العقار يجمع العقارات والوحدات وعقود الإيجار والتحصيل ومصروفات المكتب في مساحة عمل عربية واحدة، ويبدأ يومك برادار يعرض ما يحتاج انتباهك. إطلاق تجريبي. سجّل وابدأ مباشرة.', 'An Arabic-first workspace for properties, units, leases, rent collection and office expenses. Start each day with a radar of what needs attention.');
+---
+<!doctype html>
+<html lang={lang} dir={t('rtl','ltr')}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <SEO title={title} description={description} canonical={t('/','/en/')} locale={lang==='ar'?'ar_SA':'en_SA'}
+      jsonLd={[softwareSchema,orgSchema,faqSchema]} />
+    <link rel="alternate" hreflang="ar" href="https://qaydalaqar.com/" />
+    <link rel="alternate" hreflang="en" href="https://qaydalaqar.com/en/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preload" as="font" href="/fonts/ibmplex-700.woff2" crossorigin/>
+    <script is:inline>
+      document.documentElement.classList.add('interactive');
+      let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      try { dark = (localStorage.getItem('qayd-theme') || (dark ? 'dark' : 'light')) === 'dark'; } catch {}
+      document.documentElement.classList.toggle('dark',dark);
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">{t('تخطّ إلى المحتوى','Skip to content')}</a>
+    <header>
+      <div class="frame bar">
+        <a class="logo" href={t('/','/en/')} aria-label={brand}>
+          <img class="light-logo" src="/qayd.svg" alt={brand} width="120" height="50" />
+          <span class="dark-logo" dir="ltr">
+            <img src="/wordmark-white.svg" alt={brand} width="71" height="31" />
+            <img src="/logo-mark-dark.svg" alt="" width="36" height="36" />
+          </span>
+        </a>
+        <nav id="main-nav" aria-label={t('التنقل الرئيسي','Main')}>
+          {links.map(([href,text])=><a href={href}>{text}</a>)}
+        </nav>
+        <div class="tools">
+          <a href={t('/en/','/')} lang={t('en','ar')} hreflang={t('en','ar')}>{t('EN','عربي')}</a>
+          <button type="button" id="theme" aria-pressed="false" aria-label={t('الوضع الداكن','Dark mode')} title={t('تغيير المظهر','Switch theme')}>
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path class="moon" d="M20 15A9 9 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/>
+              <g class="sun-icon"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+            </svg>
+          </button>
+          <a class="login" href={login} aria-label={t('تسجيل الدخول','Sign in')}>
+            <span>{t('تسجيل الدخول','Sign in')}</span><span>{t('دخول','Sign in')}</span>
+          </a>
+        </div>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={t('القائمة','Menu')}>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 5h20M2 12h20M2 19h20"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main">
+      <Hero lang={lang}/>
+      <OfficeGuide lang={lang}/>
+      <section class="frame split" id="faq">
+        <h2>{t('أسئلة شائعة','Common questions')}</h2>
+        <div>
+          {questions.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}
+        </div>
+      </section>
+      <section id="access" class="frame access">
+        <div>
+          <p class="kicker">{t('إطلاق تجريبي','Pilot access')}</p>
+          <h2>{t('سجّل وابدأ مباشرة','Get started with Qayd')}</h2>
+          <p>{t('الاستخدام بلا رسوم خلال الإطلاق التجريبي. نعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام.', 'There is no fee during the pilot. Pricing will be announced later. Existing users will be informed first, before any commitment.')}</p>
+        </div>
+        <a class="primary" href={signup}>{t('أنشئ حساب مكتبك','Create account')}</a>
+      </section>
+    </main>
+    <footer class="frame">
+      <p>{t('صفحات قيد العقار','Explore Qayd in Arabic')}</p>
+      <div>{pages.map(([href,text])=><a href={href}>{text}</a>)}</div>
+      <div class="base">
+        <small>© {new Date().getUTCFullYear()} {brand}</small>
+        <a href="mailto:info@qaydalaqar.com" dir="ltr">info@qaydalaqar.com</a>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+      const nav = document.querySelector<HTMLElement>('#main-nav')!;
+      const closeMenu = () => {
+        nav.classList.remove('open');
+        menu.setAttribute('aria-expanded','false');
+      };
+      menu.addEventListener('click', () => {
+        if (nav.classList.contains('open')) return closeMenu();
+        nav.classList.add('open');
+        menu.setAttribute('aria-expanded','true');
+        nav.querySelector('a')?.focus({ preventScroll: true });
+      });
+      nav.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) {
+          closeMenu();
+          menu.focus();
+        }
+      });
+      const theme = document.querySelector('#theme')!;
+      const classes = document.documentElement.classList;
+      theme.setAttribute('aria-pressed',String(classes.contains('dark')));
+      theme.addEventListener('click',()=>{
+        const dark = classes.toggle('dark');
+        theme.setAttribute('aria-pressed', String(dark));
+        try { localStorage.setItem('qayd-theme',dark ? 'dark' : 'light'); } catch {}
+      });
+    </script>
+  </body>
+</html>

@@ -1,131 +1,86 @@
 ---
-const signupUrl = 'https://app.qaydalaqar.com/auth/signup';
+import Property from './home/Property.astro';
+import CurrencyAmount from './CurrencyAmount.astro';
+import { localize, signup, type Language } from './home/source';
+interface Props { lang: Language }
+const t = localize(Astro.props.lang);
+const due = 4500;
+const steps = [
+  {
+    time: '08:00', name: t('الرادار','Radar'), paid: 0,
+    title: t('دفعة متأخرة يومين', 'Two days overdue'),
+    detail: t('افتح متابعة لإيجار الشقة وحدّد من سيتواصل مع المستأجر.', 'Open a follow-up and choose who will contact the tenant.'),
+  },
+  {
+    time: '12:00', name: t('المتابعة','Follow-up'), paid: 3000,
+    title: t('سداد جزئي','Partly paid'),
+    detail: t('قيّدت الدفعة الأولى. يبقى فرق الإيجار في المتابعة حتى سداده.', 'The first payment is recorded. Keep the balance open for follow-up.'),
+  },
+  {
+    time: '16:00', name: t('التحصيل','Collection'), paid: due,
+    title: t('اكتمل السداد','Paid in full'),
+    detail: t('قيّدت المبلغ المتبقي. راجع سجل الدفعتين ثم أغلق المتابعة.', 'The balance is settled. Check both payments and close the follow-up.'),
+  },
+];
 ---
-
-<section class="relative py-24 md:py-32 overflow-hidden">
-  <!-- Background gradient -->
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-    <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-primary/30 to-transparent"></div>
-    <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-primary/5 rounded-full blur-3xl"></div>
-    <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-brand-accent/5 rounded-full blur-3xl"></div>
-  </div>
-
-  <div class="container relative">
-    <div class="max-w-4xl mx-auto text-center">
-
-      <!-- Badge -->
-      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-brand-primary/10 border border-brand-primary/20 text-brand-primary text-sm font-medium mb-8 animate-fade-in-up">
-        <span class="w-2 h-2 bg-brand-primary rounded-full animate-pulse"></span>
-        إطلاق تجريبي — سجّل وابدأ مباشرة
-      </div>
-
-      <!-- H1 -->
-      <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6 animate-fade-in-up animate-delay-100">
-        نظام التشغيل اليومي
-        <br />
-        <span class="gradient-text">لمكتبك العقاري.</span>
-      </h1>
-
-      <!-- Subtitle -->
-      <p class="text-lg md:text-xl text-text-muted leading-relaxed mb-10 max-w-2xl mx-auto animate-fade-in-up animate-delay-200">
-        قيد العقار يجمع العقارات والوحدات وعقود الإيجار والتحصيل ومصروفات المكتب في مساحة عمل عربية واحدة — ويبدأ يومك برادارٍ يعرض ما يحتاج انتباهك: دفعات متأخرة، وعقود تنتهي قريباً، ومتابعات مفتوحة.
-      </p>
-
-      <!-- CTAs -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-14 animate-fade-in-up animate-delay-300">
-        <a
-          href={signupUrl}
-          class="w-full sm:w-auto px-8 py-4 bg-brand-primary hover:bg-brand-dark text-[#0F172D] font-semibold rounded-xl text-base transition-all hover:shadow-lg hover:shadow-brand-primary/25 hover:-translate-y-0.5"
-        >
-          أنشئ حساب مكتبك
-        </a>
-        <a
-          href="/#features"
-          class="w-full sm:w-auto px-8 py-4 bg-transparent hover:bg-[#111c32] text-gray-300 hover:text-white font-semibold rounded-xl text-base border border-[#1f2937] hover:border-brand-primary/30 transition-all"
-        >
-          شاهد المميزات
-        </a>
-      </div>
-
-      <!-- Trust bar -->
-      <div class="flex flex-wrap items-center justify-center gap-6 text-sm text-text-muted animate-fade-in-up animate-delay-400">
-        {[
-          'عربي أولاً وبالتقويم الهجري',
-          'مصمم لمكاتب العقار في السعودية',
-          'رادار يومي للدفعات والعقود',
-          'استيراد عقد إيجار (PDF)',
-        ].map((item) => (
-          <span class="flex items-center gap-2">
-            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#C5CCD9" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12"/>
-            </svg>
-            {item}
-          </span>
-        ))}
-      </div>
-
+<section class="hero frame" aria-labelledby="headline">
+  <div class="intro">
+    <p class="kicker">{t('لمكاتب العقار في السعودية', 'For Saudi real estate offices')}</p>
+    <h1 id="headline">{t('مَن سدّد؟', 'Who paid?')}<br/><em>{t('ومَن تتابع اليوم؟', 'Who needs a call?')}</em></h1>
+    <p class="lead">{t('يجمع قيد العقار عقود الإيجار والدفعات ومصروفات المكتب. افتح رادار اليوم لترى ما تأخّر، وأيّ العقود يقترب من نهايته.', 'Qayd brings leases, rent payments and office expenses together. Open your daily radar to see overdue payments and expiring leases.')}</p>
+    <div class="actions">
+      <a class="primary" href={signup}>{t('أنشئ حساب مكتبك','Create account')}<span aria-hidden="true">{t('←','→')}</span></a>
+      <a class="secondary" href="#features">{t('كيف يعمل قيد؟','How it works')}</a>
     </div>
-
-    <!-- App Preview (abstract radar UI) -->
-    <div class="mt-16 md:mt-20 animate-fade-in-up animate-delay-500">
-      <div class="relative max-w-4xl mx-auto">
-        <!-- Glow -->
-        <div class="absolute inset-0 bg-gradient-to-b from-brand-primary/10 to-transparent rounded-2xl blur-2xl" aria-hidden="true"></div>
-        <!-- Radar mockup -->
-        <div class="relative rounded-2xl border border-[#1f2937] bg-[#0f1729] p-6 md:p-8 shadow-2xl">
-          <!-- Window bar -->
-          <div class="flex items-center gap-2 mb-6" aria-hidden="true">
-            <div class="w-3 h-3 rounded-full bg-[#ff5f57]"></div>
-            <div class="w-3 h-3 rounded-full bg-[#ffbd2e]"></div>
-            <div class="w-3 h-3 rounded-full bg-[#28c840]"></div>
-            <div class="flex-1 mx-4 h-6 bg-[#111c32] rounded-md flex items-center px-3">
-              <span class="text-xs text-text-muted">app.qaydalaqar.com</span>
-            </div>
-          </div>
-          <!-- Radar header -->
-          <div class="flex items-center justify-between mb-6">
-            <div>
-              <p class="text-xs text-brand-accent font-semibold mb-1">أولوية الانتباه</p>
-              <p class="text-white font-bold">رادار اليوم</p>
-            </div>
-            <span class="text-xs px-3 py-1 bg-emerald-400/10 text-emerald-400 rounded-full font-medium">مباشر</span>
-          </div>
-          <!-- Stats row -->
-          <div class="grid grid-cols-3 gap-4 mb-6">
-            {[
-              { label: 'دفعات متأخرة', value: '٧', color: 'text-amber-400' },
-              { label: 'عقود تنتهي قريباً', value: '٤', color: 'text-brand-primary' },
-              { label: 'متابعات مفتوحة', value: '١٢', color: 'text-emerald-400' },
-            ].map((stat) => (
-              <div class="bg-[#111c32] rounded-xl p-4 border border-[#1f2937]">
-                <p class="text-text-muted text-xs mb-2">{stat.label}</p>
-                <p class={`font-bold text-2xl ${stat.color}`}>{stat.value}</p>
-              </div>
-            ))}
-          </div>
-          <!-- Follow-ups preview -->
-          <div class="bg-[#111c32] rounded-xl border border-[#1f2937] overflow-hidden">
-            <div class="px-4 py-3 border-b border-[#1f2937] flex items-center justify-between">
-              <span class="text-sm font-medium text-white">متابعات اليوم</span>
-              <span class="text-xs text-brand-primary">عرض الكل</span>
-            </div>
-            {[
-              { type: 'دفعة متأخرة', desc: 'استحقاق إيجار — وحدة ٣، حي النرجس', state: 'قيد المتابعة', color: 'text-amber-400' },
-              { type: 'عقد ينتهي', desc: 'عقد إيجار سنوي — يتبقى ٤٥ يوماً', state: 'بانتظار قرار', color: 'text-brand-primary' },
-              { type: 'تحصيل', desc: 'دفعة مسجّلة اليوم — تحدّث الجدول تلقائياً', state: 'مكتمل', color: 'text-emerald-400' },
-            ].map((row, i) => (
-              <div class={`px-4 py-3 flex items-center justify-between gap-3 ${i < 2 ? 'border-b border-[#1f2937]' : ''}`}>
-                <div class="flex items-center gap-3 min-w-0">
-                  <span class="text-xs px-2 py-1 bg-brand-primary/10 text-brand-primary rounded-md font-medium shrink-0">{row.type}</span>
-                  <span class="text-sm text-gray-300 truncate">{row.desc}</span>
+    <p class="note">{t('إطلاق تجريبي بلا رسوم. التسجيل بالبريد الإلكتروني.', 'No fee during the pilot. Sign up with email.')}</p>
+  </div>
+  <section id="day" class="desk" data-step="0" aria-labelledby="day-title">
+    <div class="cover">
+      <Property/>
+      <span class="tag">{t('الشقة ٣','Unit 3')}</span>
+    </div>
+    <div class="ledger">
+      <div class="caption">
+        <h2 id="day-title">{t('يوم في المكتب','A day at the office')}</h2>
+        <small>{t('بيانات افتراضية','Sample data')}</small>
+      </div>
+      <div class="times" role="group" aria-label={t('اختر وقتًا في يوم العمل','Choose a time of day')}>
+        {steps.map(({time, name}, i) =>
+          <button type="button" aria-pressed={i===0?'true':'false'} aria-controls="entries">
+            <bdi dir="ltr">{time}</bdi> {name}
+          </button>
+        )}
+      </div>
+      <div id="entries" aria-live="polite" aria-atomic="true">
+        {steps.map(({title, detail, paid}, i) =>
+          <div class="entry" hidden={i!==0}>
+            <h3>{title}</h3>
+            <p>{detail}</p>
+            <dl>
+              {[t('المستحق','Due'),t('المسدّد','Paid'),t('المتبقي','Balance')].map((label,j) =>
+                <div>
+                  <dt>{label}</dt>
+                  <dd><CurrencyAmount value={[due, paid, due-paid][j].toLocaleString('en-US')}/><span class="sr">{t('ريال سعودي','Saudi riyals')}</span></dd>
                 </div>
-                <span class={`text-xs font-semibold shrink-0 ${row.color}`}>{row.state}</span>
-              </div>
-            ))}
+              )}
+            </dl>
           </div>
-        </div>
+        )}
       </div>
     </div>
-
-  </div>
+  </section>
 </section>
+<script>
+  const desk = document.querySelector<HTMLElement>('#day')!;
+  const buttons = desk.querySelectorAll('.times button');
+  const entries = desk.querySelectorAll<HTMLElement>('.entry');
+  buttons.forEach((button, step) => {
+    button.addEventListener('click', () => {
+      desk.dataset.step = String(step);
+      buttons.forEach((tab, i) => {
+        tab.setAttribute('aria-pressed', String(i === step));
+        entries[i].hidden = i !== step;
+      });
+    });
+  });
+</script>

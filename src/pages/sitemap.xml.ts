@@ -8,6 +8,7 @@ export async function GET() {
   const posts = await getCollection('blog', ({ data }) => !data.draft);
   
   const staticPages = [
+    { url: 'https://qaydalaqar.com/en/', priority: '0.9', changefreq: 'weekly' },
     { url: 'https://qaydalaqar.com/', priority: '1.0', changefreq: 'weekly' },
     { url: 'https://qaydalaqar.com/features/', priority: '0.8', changefreq: 'monthly' },
     { url: 'https://qaydalaqar.com/pricing/', priority: '0.8', changefreq: 'monthly' },

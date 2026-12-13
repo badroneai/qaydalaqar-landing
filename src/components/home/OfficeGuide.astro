@@ -1,0 +1,66 @@
+---
+import { localize, type Language } from './source';
+interface Props { lang: Language }
+const t = localize(Astro.props.lang);
+const chapters = [
+  {
+    icon: 'leases',
+    name: t('أنشئ جدول الاستحقاقات', 'Set up the rent schedule'),
+    body: t('أضف عقد الإيجار، أو ارفع ملفه من «إيجار» بصيغة PDF. راجع البيانات المستخرجة ثم أكّدها لإنشاء العقد وجدوله وحفظ الملف معه. الاستيراد من الملف فقط، دون ربط آلي بالمنصة.',
+            'Enter a lease or upload an Ejar PDF. Check the extracted details and confirm to create the lease and its schedule. The original file stays with the lease. There is no automatic Ejar connection.'),
+    link: '/resources/ejar-contract-import-review/',
+    action: t('ماذا أراجع في العقد؟', 'Review an Ejar import (AR)'),
+  },
+  {
+    icon: 'awareness',
+    name: t('افتح الرادار وقيّد التحصيل', 'Follow up and record rent'),
+    body: t('ابدأ بالدفعات المتأخرة والعقود التي توشك أن تنتهي. حدّد مسؤولًا للمتابعة، وقيّد ما وصل فعلًا من داخلها. ارجع إلى المستندات وسجل المتابعة عند الحاجة.',
+            'Find late payments and leases approaching renewal. Assign a follow-up and record the amount received. Refer back to the documents and activity history when you need them.'),
+    link: '/resources/daily-real-estate-office-checklist/',
+    action: t('قائمة مهام المكتب اليومية', 'Daily office checklist (AR)'),
+  },
+  {
+    icon: 'reports',
+    name: t('راجع حساب كل عقار', 'Review each property'),
+    body: t('راجع التدفق النقدي ونسبة التحصيل وأعمار الديون لكل عقار. تظل مصروفات المكتب والتزاماته الدورية في دفتر مستقل.',
+            'Review cash flow, collection rates and outstanding balances. Office costs and recurring commitments stay in a separate ledger.'),
+    link: '/resources/office-ledger-vs-property-ledger/',
+    action: t('الفرق بين دفتر المكتب وحساب العقار', 'Office and property ledgers (AR)'),
+  },
+];
+---
+<section class="frame split" id="features" aria-labelledby="process">
+  <div>
+    <p class="kicker">{t('كيف يعمل قيد؟','How Qayd works')}</p>
+    <h2 id="process">{t('من عقد الإيجار','From the lease')}<br/>{t('إلى آخر دفعة','to the final payment')}</h2>
+  </div>
+  <ol>
+    {chapters.map(({icon,name,body,link,action}) =>
+      <li>
+        <img src={`/${icon}.svg`} width="32" height="32" alt="" loading="lazy"/>
+        <div>
+          <h3>{name}</h3>
+          <p>{body}</p>
+          <a href={link}>{action} <span aria-hidden="true">{t('←','→')}</span></a>
+        </div>
+      </li>
+    )}
+  </ol>
+</section>
+<style>
+  h2 { margin-top: 1rem }
+  ol { margin: 0; padding: 0; list-style: none }
+  li { display: flex; align-items: flex-start; gap: 1.4rem }
+  li + li { border-top: 1px solid var(--line); margin-top: 2rem; padding-top: 2rem }
+  h3 { font-size: 1.4rem; line-height: 1.45 }
+  :global(.dark) img { filter: brightness(0) invert(1) }
+  li p { margin-block: .65rem; color: var(--text); font-size: 1.04rem; max-width: 58ch }
+  li a { display: inline-block; color: var(--action); font-weight: bold; padding-block: .5rem }
+  li a span { font-family: Arial, sans-serif; padding-inline-start: .5rem }
+  @media (max-width: 540px) {
+    li { gap: .9rem }
+    h3 { font-size: 1.25rem }
+    li p { font-size: 1rem }
+    img { width: 26px; height: 26px; margin-top: .1rem }
+  }
+</style>
