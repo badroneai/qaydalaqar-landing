@@ -13,7 +13,7 @@
 | B3 ✅ | مفتاح المظهر ظاهر في الرأس. يبدأ بحسب النظام ويحتفظ باختيار الزائر بعد تبديل اللغة. تشمل الصور كلا المظهرين |
 | B4 ✅ | [المبلغ](../src/components/CurrencyAmount.astro) يعزل رمز الريال والرقم داخل LTR. فُحصت إحداثيات 108 مبالغ، وكان الرمز يسار الرقم في كل حالة. مسارا الرسم في [SARSymbol](../src/components/SARSymbol.astro) مطابقان لأصل قيد |
 | B5 ✅ | شعار S2 وألوان قيد وخطّاه بوزني 400 و700، مع رسم عقاري أصلي. [الصفحة الكاملة](../output/playwright/ar-light-1280-page.png) |
-| B6 ✅ | 5 اختبارات للبناء، و12 تركيبة للمتصفح، و36 حالة تفاعلية. لم يرصد axe مخالفات في 12 فحصًا ضمن نطاق القواعد المحدد أدناه |
+| B6 ✅ | 6 اختبارات للبناء، و12 تركيبة للمتصفح، و36 حالة تفاعلية. لم يرصد axe مخالفات في 12 فحصًا ضمن نطاق القواعد المحدد أدناه |
 | B7 ✅ | لم يجد Gitleaks أسرارًا في سجل الفرع أو نسخة مراجعة من ملفاته. لا متغيرات سرية مطلوبة ولا تغيير إعدادات. راقب الاختبار الطلبات الصادرة من صفحتي الهبوط ورفض كل وجهة خارجية، ولم يسجل مخالفات |
 | B8 ✅ | [صدر الملف التعريفي](../README.md) يحدد الجمهور والغرض والحالة والخطوة التالية |
 | B9 ✅ | [الموقع والتراجع](../README.md) يحددان المستودع والفرع والنطاق وVercel ومصدر البيانات وخيار التراجع |
@@ -65,3 +65,14 @@ gitleaks dir --redact --no-banner .
 - الخطان من [مكتبة تصميم إلكسار](https://github.com/badroneai/elixar-command-center/tree/codex/elixar-standard/packages/design-os/fonts/web) مع [ترخيص IBM Plex Sans Arabic](https://raw.githubusercontent.com/google/fonts/main/ofl/ibmplexsansarabic/OFL.txt) المرفق في [المستودع](../public/fonts/OFL.txt).
 - من [ميثاق التصميم 80](https://github.com/badroneai/elixar-command-center/blob/codex/elixar-standard/80_DESIGN_OS_MISSION_CHARTER_V1.md) و[دليل التشغيل 81](https://github.com/badroneai/elixar-command-center/blob/codex/elixar-standard/81_DESIGN_OS_RUNBOOK_V1.md) طُبّقت مبادئ أصل العلامة وبيان مصدر المحتوى واختبار المخرجات. الأدلة هنا تخص بناء Astro واختبار الصفحة القائمة. لم يُشغّل مولّد الكتالوج أو تُدّعَ شهادة بوابته.
 - بقي [ضابط وعود الهبوط 28](https://github.com/badroneai/elixar-command-center/blob/codex/elixar-standard/28_QAYD_LANDING_SURFACE.md) حاكمًا. مصدر التسعير والبدء [صفحة المرحلة التجريبية](https://github.com/badroneai/qaydalaqar-landing/blob/56f1543/src/pages/pricing.astro) و[الأسئلة الأصلية](https://github.com/badroneai/qaydalaqar-landing/blob/56f1543/src/components/Faq.tsx). لا عرض سعر أو خطة جديدة أو شرط بطاقة أو ربط بمنصة إيجار. بقيت روابط التسجيل والدخول كما هي، ولم تُتبع في الاختبارات.
+
+## بطاقتا المشاركة
+
+تستخدم صفحتا الهبوط وحدهما [البطاقة العربية](../public/qayd-office-ar.png) و[البطاقة الإنجليزية](../public/qayd-office-en.png). أخذ [برنامج الالتقاط](../tests/share.cjs) لقطة لكل لغة مباشرة من بناء Astro في Chrome باستخدام الشعار والرسم والنصوص المحلية. تأكدت بصريًا من ظهور العنوان كاملًا. بلغ أصغر هامش مقاس 68 بكسل في الصورتين. لم تتغير الصورة القديمة أو إحالات الصفحات الـ46 الأخرى.
+
+يتحقق اختبار البناء السادس من مقاس PNG الفعلي 1200 × 630 ومن وسمَي `og:image` و`twitter:image` والنص البديل في كل لغة. لم نختبر تخزين البطاقة المؤقت على أي منصة خارجية. لإعادة التوليد بعد البناء تُنفّذ الأوامر التالية
+
+```sh
+npm exec --yes --package=playwright@1.61.1 --package=axe-core@4.13.0 -c 'NODE_PATH="$(dirname "$(dirname "$(command -v playwright)")")" node tests/share.cjs'
+npm run build && node --test tests/landing.test.mjs
+```

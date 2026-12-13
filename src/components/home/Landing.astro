@@ -41,6 +41,9 @@ const description = t('قيد العقار يجمع العقارات والوح�
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
     <SEO title={title} description={description} canonical={t('/','/en/')} locale={lang==='ar'?'ar_SA':'en_SA'}
+      ogImage={`/qayd-office-${lang}.png`}
+      ogImageAlt={t('قيد العقار للمكاتب السعودية. مَن سدّد؟ ومَن تتابع اليوم؟ رسم لشقة وملخص إيجار ببيانات افتراضية.',
+                    'Qayd Al-Aqar for Saudi real estate offices. Who paid? Who needs a call? Illustrated apartment and sample rent summary.')}
       jsonLd={[softwareSchema,orgSchema,faqSchema]} />
     <link rel="alternate" hreflang="ar" href="https://qaydalaqar.com/" />
     <link rel="alternate" hreflang="en" href="https://qaydalaqar.com/en/" />

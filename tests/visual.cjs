@@ -2,11 +2,10 @@
 // Serve the build from memory via intercepted requests. No network fallback.
 const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
-const { resolve, join, sep } = require('node:path');
-const { existsSync, mkdirSync } = require('node:fs');
+const { join } = require('node:path');
+const { mkdirSync } = require('node:fs');
 
-const site = 'http://qayd.test';
-const dist = resolve('dist');
+const { site, serveBuild } = require('./preview.cjs');
 const out = 'output/playwright';
 mkdirSync(out, { recursive: true });
 const widths = [320,390,1280];
@@ -18,15 +17,7 @@ async function review(browser, lang, width, mode) {
     colorScheme: mode, reducedMotion: 'reduce', serviceWorkers: 'block',
   });
   const problems = [];
-  await context.route('**/*', route => {
-    const url = new URL(route.request().url());
-    const file = resolve(dist, '.' + url.pathname + (url.pathname.endsWith('/') ? 'index.html' : ''));
-    if (url.origin !== site || !file.startsWith(dist + sep) || !existsSync(file)) {
-      problems.push(url.pathname);
-      return route.abort();
-    }
-    return route.fulfill({ path: file });
-  });
+  await serveBuild(context, problems);
   try {
     const page = await context.newPage();
     page.setDefaultTimeout(5000);

@@ -20,7 +20,7 @@ test('the original public surfaces, resources and feeds still resolve', () => {
 });
 
 for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
-  const html = read(route + 'index.html');
+  const html = read(join(route, 'index.html'));
   test(lang + ' has crawlable HTML and structured data', () => {
     assert.ok(html.includes(`<html lang="${lang}" dir="${dir}"`));
     assert.equal(html.match(/<h1\b/g)?.length, 1);
@@ -54,3 +54,33 @@ for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
     assert.doesNotMatch(html, /<form\b|<iframe\b|<script[^>]*src="https?:/);
   });
 }
+
+test('share images and alternative text belong only to their localized homepages', () => {
+  for (const location of locations) {
+    const route = new URL(location).pathname;
+    const html = read(join(route, 'index.html'));
+    if (!['/', '/en/'].includes(route)) {
+      assert.doesNotMatch(html, /qayd-office-(ar|en)\.png/);
+      continue;
+    }
+    const lang = route === '/' ? 'ar' : 'en';
+    const file = 'qayd-office-' + lang + '.png';
+    const bytes = readFileSync(join('dist', file));
+    assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a');
+    assert.equal(bytes.readUInt32BE(16), 1200);
+    assert.equal(bytes.readUInt32BE(20), 630);
+    const meta = (key) => {
+      const attr = key.startsWith('og:') ? 'property' : 'name';
+      const tag = new RegExp('<meta ' + attr + '="' + key + '" content="([^"]+)"', 'g');
+      const matches = [...html.matchAll(tag)];
+      assert.equal(matches.length, 1, route + ' ' + key);
+      return matches[0][1];
+    };
+    assert.equal(meta('og:image:width'), '1200');
+    assert.equal(meta('og:image:height'), '630');
+    assert.equal(meta('og:image'), origin + '/' + file);
+    assert.equal(meta('twitter:image'), meta('og:image'));
+    assert.equal(meta('twitter:image:alt'), meta('og:image:alt'));
+    assert.match(meta('og:image:alt'), lang === 'ar' ? /قيد العقار/ : /Qayd Al-Aqar/);
+  }
+});
