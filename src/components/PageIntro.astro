@@ -1,0 +1,19 @@
+---
+interface Props {
+  label: string;
+  title: string;
+  detail?: string;
+  parent?: string;
+  to?: string;
+}
+const { label, title, detail, parent='الرئيسية', to='/' } = Astro.props;
+---
+<div class="chapter-head">
+  <div class="frame">
+    <a class="backlink" href={to}><span aria-hidden="true">→</span>{parent}</a>
+    <p class="kicker">{label}</p>
+    <h1>{title}</h1>
+    {detail && <p class="standfirst">{detail}</p>}
+    <slot/>
+  </div>
+</div>

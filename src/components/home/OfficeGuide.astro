@@ -1,0 +1,124 @@
+---
+import { localize, type Language } from './source';
+import { identity } from '../../config/site';
+import CurrencyAmount from '../CurrencyAmount.astro';
+interface Props { lang: Language }
+const t = localize(Astro.props.lang);
+const chapters = [
+  {
+    name: t('راجع بيانات العقد','Review the lease'),
+    body: t('ارفع ملف PDF من «إيجار». قارن قيمة العقد والمواعيد بالأصل قبل اعتماد الجدول. الاستيراد من الملف، دون ربط آلي بالمنصة.',
+            'Upload the PDF and check the amounts and dates against the original before confirming. There is no automatic Ejar connection.'),
+    link: '/resources/ejar-contract-import-review/',
+    action: t('دليل مراجعة العقد', 'Lease review guide (AR)'),
+  },
+  {
+    name: t('حدّد من يتابع الدفعة','Assign the follow-up'),
+    body: t('يشير رادار اليوم إلى الدفعات المتأخرة والعقود القريبة من الانتهاء. حدّد مسؤول المتابعة وسجّل ما دار مع المستأجر.',
+            'The daily radar flags overdue rent and expiring leases. Assign a team member and record the conversation with the tenant.'),
+    link: '/resources/daily-real-estate-office-checklist/',
+    action: t('قائمة مهام المكتب اليومية', 'Daily office checklist (AR)'),
+  },
+  {
+    name: t('اعرف ما حصّلته من كل عقار','Check collections by property'),
+    body: t('قارن ما استحقّ بما وصلك، وراجع التدفق النقدي لكل عقار. يحتفظ المكتب بمصروفاته والتزاماته في دفتر مستقل.',
+            'Compare amounts due and received, and check each property’s cash flow. Office expenses and commitments have their own ledger.'),
+    link: '/resources/office-ledger-vs-property-ledger/',
+    action: t('دليل حسابات العقار والمكتب', 'Property and office ledgers (AR)'),
+  },
+];
+---
+<section class="feature" id="features" aria-labelledby="process">
+  <div class="frame guide">
+    <div class="chapters">
+      <p class="kicker">{t('كيف يعمل قيد؟','How Qayd works')}</p>
+      <h2 id="process">{t('بعد رفع العقد،','After the upload,')}<br/>{t('ما الخطوة التالية؟','what comes next?')}</h2>
+      {chapters.map(({name,body,link,action},i)=>
+        <div class="chapter">
+          <h3><button class="chapter-switch" aria-expanded={String(i===0)} aria-disabled={String(i===0)} aria-controls={'step'+i} type="button"><bdi dir="ltr">0{i+1}</bdi>{name}<i aria-hidden="true"></i></button></h3>
+          <div id={'step'+i} class="chapter-copy">
+            <p>{body}</p><a href={link}>{action}<span aria-hidden="true">{t('←','→')}</span></a>
+          </div>
+        </div>)}
+    </div>
+    <div class="study" aria-live="polite" data-view="0">
+      <div class="sheet">
+        <div class="letterhead"><img src={identity.logoLight} width="104" height="43" alt={t('قيد العقار','Qayd Al-Aqar')}/><span>{t('مثال توضيحي','Sample lease')}</span></div>
+        <div class="sheet-body">
+          <span>{t('المبنى ١٢   /   الوحدة ٣٠٢','Building 12   /   Unit 302')}</span>
+          <div class="study-panel">
+            <h3>{t('مراجعة عقد الإيجار','Lease review')}</h3>
+            <div class="line"><span>{t('قيمة العقد','Lease value')}</span><b><CurrencyAmount value="18,000"/></b></div>
+            <div class="line"><span>{t('دورة السداد','Payment cycle')}</span><b>{t('ربع سنوية','Quarterly')}</b></div>
+            <div class="line"><span>{t('عدد الدفعات','Instalments')}</span><b>4</b></div>
+            <div class="result">{t('قيمة كل دفعة','Each instalment')}<b><CurrencyAmount value="4,500"/></b></div>
+          </div>
+          <div class="study-panel" hidden>
+            <h3>{t('متابعة القسط الثالث','Instalment 3')}</h3>
+            <div class="line"><span>{t('تاريخ الاستحقاق','Due date')}</span><bdi dir="ltr">15/12/2026</bdi></div>
+            <div class="line"><span>{t('الحالة','Status')}</span><b>{t('متأخر يومين','2 days late')}</b></div>
+            <div class="line"><span>{t('المسؤول','Assigned to')}</span><b>{t('محاسب المكتب','Accountant')}</b></div>
+            <div class="result">{t('المطلوب صباحًا','Due this morning')}<b><CurrencyAmount value="4,500"/></b></div>
+          </div>
+          <div class="study-panel" hidden>
+            <h3>{t('نهاية يوم التحصيل','End of day')}</h3>
+            <div class="line"><span>{t('إجمالي المحصّل','Total received')}</span><b><CurrencyAmount value="13,500"/></b></div>
+            <div class="line"><span>{t('المتأخرات','Overdue')}</span><b><CurrencyAmount value="0"/></b></div>
+            <div class="line"><span>{t('الدفعة المقبلة','Next instalment')}</span><bdi dir="ltr">15/03/2027</bdi></div>
+            <div class="result">{t('نسبة التحصيل','Lease collected')}<bdi dir="ltr">75%</bdi></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  const switches=document.querySelectorAll<HTMLButtonElement>('.chapter-switch');
+  const panels=document.querySelectorAll<HTMLElement>('.study-panel');
+  const study=document.querySelector<HTMLElement>('.study')!;
+  switches.forEach((button,i)=>button.addEventListener('click',()=>{
+    switches.forEach((item,j)=>{
+      item.setAttribute('aria-expanded',String(i===j));
+      item.setAttribute('aria-disabled',String(i===j));
+      panels[j].hidden=i!==j;
+    });
+    study.dataset.view=String(i);
+  }));
+</script>
+<style>
+.feature{
+  background:var(--deep);color:var(--deep-ink);
+  --action:var(--deep-link);--text:var(--deep-copy);
+  --line:color-mix(in srgb,var(--deep-ink) 20%,transparent)
+}
+.guide{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:9%;padding-block:var(--space)}
+.feature .kicker{color:var(--deep-link)}
+.chapters h2{margin:18px 0 37px}
+.chapter{border-top:1px solid var(--line)}
+.chapter-switch{display:flex;align-items:center;gap:17px;color:inherit;text-align:start;width:100%;font-size:clamp(18px,1.5vw,22px);min-height:73px;padding:9px 0;line-height:1.4}
+.chapter-switch[aria-disabled=true]{cursor:default}
+.chapter-switch bdi{font-size:14px;color:var(--action)}
+.chapter-switch i{margin-inline-start:auto;display:grid;place-items:center;width:20px;height:20px;flex:none}
+.chapter-switch i:before,.chapter-switch i:after{content:'';height:2px;width:14px;background:currentColor;grid-area:1/1}
+.chapter-switch i:after{transform:rotate(90deg)}
+.chapter-switch[aria-expanded=true] i:after{display:none}
+:global(.interactive) h3:has(button[aria-expanded=false]) + .chapter-copy{display:none}
+.chapter-copy{padding-inline-start:33px;padding-bottom:16px}
+.chapter-copy p{font-size:17px;color:var(--text);margin-bottom:5px;line-height:1.8;text-wrap:pretty}
+.chapter-copy a{color:var(--action);font-weight:700;display:inline-flex;gap:12px;min-height:44px;align-items:center;font-size:16px}
+.chapter-copy a span{font-family:Arial;font-size:22px}
+.study{display:grid;grid-area:1/1;align-items:center;padding-inline:5%;isolation:isolate}
+.study:before,.sheet{grid-area:1/1}
+.study:before{content:"";height:100%;background:var(--deep-button);transform:translate(-2%,1%) rotate(-3deg);z-index:-1;opacity:.88}
+.sheet{width:100%;background:var(--receipt);color:var(--receipt-ink);padding:clamp(24px,3vw,46px);border-top:3px solid var(--deep-button)}
+.letterhead,.line,.result{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.letterhead{padding-bottom:18px;border-bottom:1px solid #bac9c2}
+.letterhead span,.sheet-body>span{font-size:14px;color:#48635e}
+.sheet-body{padding-top:24px}.sheet h3{font-size:25px;margin-bottom:12px}
+.line{min-height:48px;border-bottom:1px dashed #becac1;font-size:16px}
+.result{border-top:1px solid var(--receipt-ink);min-height:60px;padding:8px 0;font-weight:700;font-size:17px;margin-top:20px}
+.result b,.result bdi{font-size:23px}
+@media(prefers-reduced-motion:no-preference){.study-panel:not([hidden]){animation:turn .27s ease-out}@keyframes turn{from{opacity:.25;transform:translateY(6px)}}}
+@media(max-width:900px){.guide{grid-template-columns:1fr;gap:32px}.study{grid-area:auto;max-width:520px;width:100%;margin:8px auto}.chapter-switch{min-height:58px}.chapters h2{margin-bottom:24px}}
+@media(max-width:540px){.guide{padding-block:50px}.sheet{padding:18px}.sheet-body{padding-top:16px}.letterhead{padding-bottom:12px}.sheet h3{font-size:21px}.chapter-copy{padding-inline-start:0}.chapter-copy p{font-size:16px}.line{font-size:14px;min-height:43px}.result{font-size:14px;padding-inline:0}.result b,.result bdi{font-size:18px}.letterhead span,.sheet-body>span{font-size:12px}.letterhead img{width:86px}.chapter-switch{gap:10px}}
+</style>

@@ -1,14 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import {
-  articleUrl,
   publicResourceArticles,
   resourcesIndexJsonLd,
   PUBLIC_SITE_NAME,
 } from '../../content/resources';
-import { articlesForTopic, resourceTopics, topicUrl } from '../../content/resource-topics';
-import { publicResourceTemplates, templateUrl } from '../../content/resource-templates';
-import { solutionPages, solutionUrl } from '../../content/resource-solutions';
+import { articlesForTopic, resourceTopics } from '../../content/resource-topics';
+import { publicResourceTemplates } from '../../content/resource-templates';
+import { solutionPages } from '../../content/resource-solutions';
+import { capabilities } from '../../config/site';
+import Shelf from '../../components/Shelf.astro';
+import { topicEntry, guideEntry, templateEntry, solutionEntry } from '../../components/entries';
 
 const description =
   'مقالات عربية عملية تساعد المكاتب العقارية على تنظيم التشغيل اليومي، التحصيل، العقود، دفتر المكتب، الذاكرة، والتقارير.';
@@ -27,206 +29,64 @@ const guideArticles = publicResourceArticles.filter((article) => !article.isPill
   canonical="/resources"
   jsonLd={resourcesIndexJsonLd()}
 >
-  <section class="relative py-20 md:py-28 overflow-hidden">
-    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-      <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-brand-primary/30 to-transparent"></div>
-      <div class="absolute -top-40 -left-40 w-96 h-96 bg-brand-primary/5 rounded-full blur-3xl"></div>
-    </div>
-    <div class="container relative">
-      <div class="max-w-3xl">
-        <p class="text-brand-primary font-semibold mb-4">مركز معرفة عملي</p>
-        <h1 class="text-4xl md:text-6xl font-bold text-white leading-tight mb-6">
-          مرجع عربي لتشغيل المكتب العقاري بوضوح
-        </h1>
-        <p class="text-text-muted text-lg md:text-xl leading-relaxed">
-          مقالات مبنية حول الأسئلة اليومية للمكتب العقاري: كيف نتابع المتأخرات؟ كيف نفصل دفتر المكتب؟
-          كيف نحفظ ذاكرة الفريق؟ وكيف نقرأ التقارير قبل اتخاذ القرار؟
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="pb-20 md:pb-28">
-    <div class="container">
-      <div class="mb-10 max-w-3xl">
-        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">مسارات التعلم</h2>
-        <p class="text-text-muted text-lg leading-relaxed">
-          ابدأ من المسار الأقرب لسؤالك، ثم انتقل إلى الأدلة والمصطلحات المرتبطة به. هذه البنية تساعد
-          الزائر على الفهم المتدرج، وتوضح علاقة كل دليل ببقية تشغيل المكتب العقاري.
-        </p>
-      </div>
-
-      <div class="mb-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {topicCards.map(({ topic, articleCount }) => (
-          <article class="card-hover rounded-2xl bg-[#0f1729] border border-[#1f2937] p-6 flex flex-col">
-            <p class="text-brand-primary text-sm font-semibold mb-3">{topic.eyebrow}</p>
-            <h3 class="text-white font-bold text-xl leading-snug mb-4">
-              <a href={topicUrl(topic)} class="hover:text-brand-primary transition-colors">
-                {topic.title}
-              </a>
-            </h3>
-            <p class="text-text-muted text-sm leading-relaxed flex-1">{topic.description}</p>
-            <div class="mt-6 flex items-center justify-between gap-4">
-              <span class="text-text-muted text-xs">{articleCount} أدلة مرتبطة</span>
-              <a
-                href={topicUrl(topic)}
-                class="inline-flex text-brand-primary text-sm font-semibold hover:underline"
-                aria-label={`افتح مسار: ${topic.title}`}
-              >
-                فتح المسار ←
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {pillarArticles.length > 0 && (
-        <div class="mb-14">
-          <div class="mb-6 max-w-3xl">
-            <p class="text-brand-primary text-sm font-semibold mb-2">أدلة مرجعية كبرى</p>
-            <h2 class="text-white font-bold text-2xl md:text-3xl mb-2">ابدأ من الصفحة الأم</h2>
-            <p class="text-gray-300 leading-relaxed">
-              صفحات طويلة تربط المسارات والقوالب والمقالات في مرجع واحد يمكن العودة إليه عند بناء طريقة عمل المكتب.
-            </p>
-          </div>
-          <div class="grid grid-cols-1 gap-6">
-            {pillarArticles.map((article) => (
-              <article class="card-hover rounded-2xl bg-[#0f1729] border border-brand-primary/30 p-6 md:p-8">
-                <div class="flex flex-wrap items-center gap-3 mb-5">
-                  <span class="px-3 py-1 bg-brand-primary/10 text-brand-primary text-xs rounded-full border border-brand-primary/20 font-semibold">
-                    {article.category}
-                  </span>
-                  <span class="text-text-muted text-xs">{article.readingTime}</span>
-                </div>
-                <h3 class="text-white font-bold text-2xl md:text-3xl leading-snug mb-4">
-                  <a href={articleUrl(article)} class="hover:text-brand-primary transition-colors">
-                    {article.title}
-                  </a>
-                </h3>
-                <p class="text-text-muted leading-relaxed max-w-4xl">{article.description}</p>
-                <a
-                  href={articleUrl(article)}
-                  class="mt-6 inline-flex text-brand-primary text-sm font-semibold hover:underline"
-                  aria-label={`افتح الدليل المرجعي: ${article.title}`}
-                >
-                  فتح الدليل المرجعي ←
-                </a>
-              </article>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div class="mb-14 rounded-2xl border border-brand-primary/30 bg-[#0f1729] p-6 md:p-8">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-6">
+  <section class="warm library">
+    <div class="frame">
+      <a href="/" class="backlink"><span aria-hidden="true">→</span>الرئيسية</a>
+      <div class="library-top">
+        <div><p class="kicker">مركز المعرفة</p><h1>أدلة <em>المكتب العقاري</em></h1></div>
+        <div class="finder" hidden={!capabilities.guideSearch}>
+          <label for="find-guide">ابحث في الأدلة والقوالب والمسارات</label>
           <div>
-            <p class="text-brand-primary text-sm font-semibold mb-2">قوالب عملية</p>
-            <h2 class="text-white font-bold text-2xl md:text-3xl mb-2">حوّل القراءة إلى تطبيق داخل المكتب</h2>
-            <p class="text-gray-300 leading-relaxed">
-              قوالب مختصرة لسياسة التحصيل، تقرير المالك، تجديد العقد، افتتاح اليوم، الأرشفة، ومراجعة المصروفات.
-            </p>
+            <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+            <input id="find-guide" type="search" placeholder="جرّب «إيجار» أو «تحصيل»" autocomplete="off" aria-controls="library-list"/>
           </div>
-          <a
-            href="/resources/templates"
-            class="shrink-0 inline-flex justify-center rounded-xl border border-brand-primary/40 px-5 py-3 text-brand-primary font-semibold hover:bg-brand-primary/10 transition-colors"
-          >
-            عرض كل القوالب
-          </a>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {publicResourceTemplates.slice(0, 3).map((template) => (
-            <a
-              href={templateUrl(template)}
-              class="rounded-xl border border-[#273449] bg-background/50 p-4 hover:border-brand-primary/50 transition-colors"
-            >
-              <p class="text-brand-primary text-xs font-semibold mb-2">{template.category}</p>
-              <h3 class="text-white font-bold leading-snug">{template.title}</h3>
-              <p class="mt-2 text-text-muted text-sm leading-relaxed">{template.description}</p>
-            </a>
-          ))}
         </div>
       </div>
-
-      <div class="mb-14 rounded-2xl border border-[#1f2937] bg-[#0f1729] p-6 md:p-8">
-        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5 mb-6">
-          <div>
-            <p class="text-brand-primary text-sm font-semibold mb-2">حلول حسب نية البحث</p>
-            <h2 class="text-white font-bold text-2xl md:text-3xl mb-2">لمن يبحث عن برنامج أو بديل إكسل</h2>
-            <p class="text-gray-300 leading-relaxed">
-              صفحات موجهة للأسئلة التجارية القريبة من قرار التجربة والشراء.
-            </p>
-          </div>
-          <a
-            href="/resources/solutions"
-            class="shrink-0 inline-flex justify-center rounded-xl border border-brand-primary/40 px-5 py-3 text-brand-primary font-semibold hover:bg-brand-primary/10 transition-colors"
-          >
-            عرض الحلول
-          </a>
-        </div>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {solutionPages.map((page) => (
-            <a
-              href={solutionUrl(page)}
-              class="rounded-xl border border-[#273449] bg-background/50 p-4 hover:border-brand-primary/50 transition-colors"
-            >
-              <h3 class="text-white font-bold leading-snug">{page.title}</h3>
-              <p class="mt-2 text-text-muted text-sm leading-relaxed">{page.description}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-
-      <div class="mb-14 rounded-2xl border border-brand-primary/30 bg-brand-primary/10 p-6 md:p-8">
-        <p class="text-brand-primary text-sm font-semibold mb-2">مرجع سريع</p>
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-5">
-          <div>
-            <h2 class="text-white font-bold text-2xl mb-2">قاموس تشغيل المكتب العقاري</h2>
-            <p class="text-gray-300 leading-relaxed">
-              مصطلحات مختصرة تربط اللغة اليومية للمكتب بالسجلات والتقارير والمتابعات.
-            </p>
-          </div>
-          <a
-            href="/resources/terms"
-            class="shrink-0 inline-flex justify-center rounded-xl border border-brand-primary/40 px-5 py-3 text-brand-primary font-semibold hover:bg-brand-primary/10 transition-colors"
-          >
-            افتح القاموس
-          </a>
-        </div>
-      </div>
-
-      <div class="mb-10 max-w-3xl">
-        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">الأدلة المنشورة</h2>
-        <p class="text-text-muted text-lg leading-relaxed">
-          كل دليل مصمم ليجيب عن سؤال تشغيلي محدد، لا ليضيف كلمات مفتاحية فقط. هذا يجعل المحتوى مفيداً
-          للزائر، ومفهوماً لمحركات البحث وأنظمة الإجابة التي تعتمد على مصادر واضحة.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {guideArticles.map((article) => (
-          <article class="card-hover rounded-2xl bg-[#0f1729] border border-[#1f2937] p-6 flex flex-col">
-            <div class="flex items-center justify-between gap-3 mb-5">
-              <span class="px-3 py-1 bg-brand-primary/10 text-brand-primary text-xs rounded-full border border-brand-primary/20 font-semibold">
-                {article.category}
-              </span>
-              <span class="text-text-muted text-xs">{article.readingTime}</span>
-            </div>
-            <h3 class="text-white font-bold text-xl leading-snug mb-4">
-              <a href={articleUrl(article)} class="hover:text-brand-primary transition-colors">
-                {article.title}
-              </a>
-            </h3>
-            <p class="text-text-muted text-sm leading-relaxed flex-1">{article.description}</p>
-            <a
-              href={articleUrl(article)}
-              class="mt-6 inline-flex text-brand-primary text-sm font-semibold hover:underline"
-              aria-label={`اقرأ الدليل: ${article.title}`}
-            >
-              قراءة الدليل ←
-            </a>
-          </article>
-        ))}
+      <div class="directory">
+        <a href="/resources/templates">القوالب العملية <span aria-hidden="true">←</span></a>
+        <a href="/resources/solutions">حلول المكتب <span aria-hidden="true">←</span></a>
+        <a href="/resources/terms">قاموس المصطلحات <span aria-hidden="true">←</span></a>
       </div>
     </div>
   </section>
+  <div class="frame collection" id="library-list">
+    <div class="results" hidden>
+      <span role="status"></span>
+      <button type="button" class="text-link">مسح البحث</button>
+    </div>
+    <Shelf title="حسب مهام المكتب" items={topicCards.map(({topic,articleCount})=>({
+      ...topicEntry(topic),meta:'الأدلة المتاحة · '+articleCount
+    }))}/>
+    <Shelf title="الأدلة المرجعية" items={pillarArticles.map(guideEntry)}/>
+    <Shelf title="قوالب للعمل اليومي" compact items={publicResourceTemplates.map(templateEntry)} more={{href:'/resources/templates',label:'صفحة القوالب'}}/>
+    <Shelf title="حلول للمكتب" items={solutionPages.map(solutionEntry)} more={{href:'/resources/solutions',label:'استكشف الحلول'}}/>
+    <Shelf title="أدلة عملية" compact items={guideArticles.map(guideEntry)}/>
+  </div>
+  <script>
+    const search = document.querySelector<HTMLInputElement>('#find-guide')!;
+    const message = document.querySelector<HTMLElement>('.results')!;
+    const normalize = (s:string) => s.normalize('NFKD').replace(/[\u0640\u064b-\u065f\u0670]/g,'').replace(/ى/g,'ي').toLowerCase();
+    const records = Array.from(document.querySelectorAll<HTMLElement>('[data-record]'), el=>({
+      el, text:normalize(el.textContent||'')
+    }));
+    function filter() {
+      const value = normalize(search.value.trim());
+      const words = value.split(/\s+/);
+      let total = 0;
+      for(const {el,text} of records){
+        el.hidden = !words.every(word => text.includes(word));
+        if(!el.hidden) total++;
+      }
+      for(const shelf of document.querySelectorAll<HTMLElement>('[data-shelf]')){
+        shelf.hidden = !shelf.querySelector('[data-record]:not([hidden])');
+      }
+      message.hidden = !value;
+      message.querySelector('span')!.textContent = total ? 'عدد النتائج المطابقة '+total : 'لم نجد نتيجة. جرّب كلمة أخرى أو افتح القاموس.';
+    }
+    search.addEventListener('input',filter);
+    message.querySelector('button')!.addEventListener('click',()=>{
+      search.value='';filter();search.focus();
+    });
+    window.addEventListener('pageshow',filter);
+  </script>
 </BaseLayout>

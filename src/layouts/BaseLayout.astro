@@ -1,10 +1,17 @@
 ---
 import SEO from '../components/SEO.astro';
-import Navbar from '../components/Navbar.astro';
-import Footer from '../components/Footer.astro';
-import '../styles/global.css';
+import { login, localize, type Language } from '../components/home/source';
+import { navigation, identity } from '../config/site';
+import '../styles/theme.css';
+import '../styles/landing.css';
+import '../styles/inside.css';
+import '../styles/overrides.css';
 
 export interface Props {
+  lang?: Language;
+  home?: boolean;
+  ogImageAlt?: string;
+  locale?: 'ar_SA' | 'en_SA';
   title: string;
   description: string;
   canonical?: string;
@@ -15,40 +22,108 @@ export interface Props {
   jsonLd?: object | object[];
 }
 
-const props = Astro.props;
+const { lang='ar', home=false, ...metadata } = Astro.props;
+const t = localize(lang);
+const path = Astro.url.pathname.replace(/\/$/,'');
+const {links,pages} = navigation(lang);
+const brand = t('قيد العقار','Qayd Al-Aqar');
+const section = (url: string) => path === url ? 'page' : path.startsWith(url+'/') ? 'location' : undefined;
+const route = (href: string) => !home && href.startsWith('#') ? '/'+href : href;
 ---
-
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang={lang} dir={t('rtl','ltr')}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="generator" content={Astro.generator} />
-
-    <!-- Preload font -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-    <SEO {...props} />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <SEO {...metadata} />
+    {home && <>
+      <link rel="alternate" hreflang="ar" href="https://qaydalaqar.com/" />
+      <link rel="alternate" hreflang="en" href="https://qaydalaqar.com/en/" />
+    </>}
+    <link rel="icon" type="image/svg+xml" href={identity.icon} />
+    <link rel="preload" as="font" href="/fonts/ibmplex-700.woff2" crossorigin/>
+    <script is:inline>
+      document.documentElement.classList.add('interactive');
+      let dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      try { dark = (localStorage.getItem('qayd-theme') || (dark ? 'dark' : 'light')) === 'dark'; } catch {}
+      document.documentElement.classList.toggle('dark',dark);
+    </script>
   </head>
-  <body class="bg-[#0b1220] text-gray-200 font-arabic">
-    <Navbar />
-    <main>
+  <body>
+    <a class="skip" href="#main">{t('تخطّ إلى المحتوى','Skip to content')}</a>
+    <header class="masthead">
+      <div class="frame bar">
+        <a class="logo" href={t('/','/en/')} aria-label={brand}>
+          <img class="light-logo" src={identity.logoLight} alt={brand} width="120" height="50" />
+          <span class="dark-logo" dir="ltr">
+            <img src={identity.logoDark} alt={brand} width="71" height="31" />
+            <img src={identity.markDark} alt="" width="36" height="36" />
+          </span>
+        </a>
+        <nav id="main-nav" aria-label={t('التنقل الرئيسي','Main')}>
+          {links.map(([href,text])=><a href={route(href)} aria-current={section(href)}>{text}</a>)}
+        </nav>
+        <div class="tools">
+          <a href={t('/en/','/')} lang={t('en','ar')} hreflang={t('en','ar')} title={home ? undefined : 'الرئيسية بالإنجليزية'} aria-label={home ? undefined : 'EN · الرئيسية بالإنجليزية'}>{t('EN','عربي')}</a>
+          <button type="button" id="theme" aria-pressed="false" aria-label={t('الوضع الداكن','Dark mode')} title={t('تغيير المظهر','Switch theme')}>
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+              <path class="moon" d="M20 15A9 9 0 0 1 9 4a8.5 8.5 0 1 0 11 11Z"/>
+              <g class="sun-icon"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
+            </svg>
+          </button>
+          <a class="login" href={login} aria-label={t('تسجيل الدخول','Sign in')}>
+            <span>{t('تسجيل الدخول','Sign in')}</span><span>{t('دخول','Sign in')}</span>
+          </a>
+        </div>
+        <button id="menu" type="button" aria-expanded="false" aria-controls="main-nav" aria-label={t('القائمة','Menu')}>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M2 5h20M2 12h20M2 19h20"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <main id="main" class:list={{inside: !home}}>
       <slot />
     </main>
-    <Footer />
+    <footer class="frame" aria-label={t('صفحات الموقع','Site links')}>
+      <p>{t('صفحات قيد العقار','Explore Qayd in Arabic')}</p>
+      <div>{pages.map(([href,text])=><a href={route(href)} aria-current={section(href)}>{text}</a>)}</div>
+      <div class="base">
+        <small>© {new Date().getUTCFullYear()} {brand}</small>
+        <a href={'mailto:'+identity.contact} dir="ltr">{identity.contact}</a>
+      </div>
+    </footer>
+    <script>
+      const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+      const nav = document.querySelector<HTMLElement>('#main-nav')!;
+      const closeMenu = () => {
+        nav.classList.remove('open');
+        menu.setAttribute('aria-expanded','false');
+      };
+      menu.addEventListener('click', () => {
+        if (nav.classList.contains('open')) return closeMenu();
+        nav.classList.add('open');
+        menu.setAttribute('aria-expanded','true');
+        nav.querySelector('a')?.focus({ preventScroll: true });
+      });
+      nav.addEventListener('click', closeMenu);
+      document.addEventListener('click', event => {
+        if (event.target instanceof Element && !event.target.closest('.masthead')) closeMenu();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && nav.classList.contains('open')) {
+          closeMenu();
+          menu.focus();
+        }
+      });
+      const theme = document.querySelector('#theme')!;
+      const classes = document.documentElement.classList;
+      theme.setAttribute('aria-pressed',String(classes.contains('dark')));
+      theme.addEventListener('click',()=>{
+        const dark = classes.toggle('dark');
+        theme.setAttribute('aria-pressed', String(dark));
+        try { localStorage.setItem('qayd-theme',dark ? 'dark' : 'light'); } catch {}
+      });
+    </script>
   </body>
 </html>

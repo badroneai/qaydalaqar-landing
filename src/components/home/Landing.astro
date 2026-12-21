@@ -1,0 +1,46 @@
+---
+import OfficeGuide from './OfficeGuide.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../Hero.astro';
+import { softwareSchema, orgSchema, localize, signup, type Language } from './source';
+import { landingFaqs, englishFaqs } from './questions';
+
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const t = localize(lang);
+const questions = lang === 'ar'
+  ? landingFaqs.map(({q,a}) => ({q: q.replace(' — ', '، '), a: a.replace(' — ', '، ')}))
+  : englishFaqs;
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: questions.map(({q, a}) => ({
+    '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+};
+const title = t('قيد العقار | نظام التشغيل اليومي لمكاتب العقار السعودية', 'Qayd Al-Aqar | Daily operations for Saudi real estate offices');
+const description = t('ارفع عقد «إيجار» وراجع بياناته، ثم تابع الاستحقاقات وسجّل الدفعات من جوالك. اكتشف قيد العقار للمكاتب السعودية في تجربة تفاعلية ببيانات افتراضية.', 'Import an Ejar PDF, review the lease and track rent payments from your phone. Try a sample collection workflow for Saudi real estate offices.');
+---
+<BaseLayout home lang={lang} title={title} description={description} canonical={t('/','/en/')} locale={lang==='ar'?'ar_SA':'en_SA'}
+      ogImage={`/qayd-office-${lang}.png`}
+      ogImageAlt={t('قيد العقار للمكاتب السعودية. من عقد الإيجار إلى آخر دفعة. مثال لدفعة من عقد إيجار.',
+                    'Qayd Al-Aqar for Saudi real estate offices. From the lease to the final payment. Sample lease instalment.')}
+      jsonLd={[softwareSchema,orgSchema,faqSchema]}>
+
+  <Hero lang={lang}/>
+  <OfficeGuide lang={lang}/>
+  <section class="frame split" id="faq">
+    <h2>{t('أسئلة شائعة','Common questions')}</h2>
+    <div>
+      {questions.map(({q,a})=><details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
+  <section id="access" class="frame access">
+    <div>
+      <p class="kicker">{t('إطلاق تجريبي','Pilot access')}</p>
+      <h2>{t('سجّل وابدأ مباشرة','Get started with Qayd')}</h2>
+      <p>{t('الاستخدام بلا رسوم خلال الإطلاق التجريبي. نعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام.', 'There is no fee during the pilot. Pricing will be announced later. Existing users will be informed first, before any commitment.')}</p>
+    </div>
+    <a class="primary" href={signup}>{t('أنشئ حساب مكتبك','Create account')}</a>
+  </section>
+</BaseLayout>

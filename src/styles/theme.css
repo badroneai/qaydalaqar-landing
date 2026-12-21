@@ -1,0 +1,63 @@
+/* Palette, typography and shape shared by both homepages and every article.
+   Keep project defaults here. Import approved designer exports via overrides.css. */
+:root {
+  color-scheme: light;
+  --paper: #fffdf9;
+  --hero: #faf6ec;
+  --sky-wash: #e3ba8c;
+  --panel: #ffffff;
+  --wash: #f7f3e9;
+  --ink: #102d32;
+  --text: #40585a;
+  --action: #096755;
+  --button: #075c50;
+  --on-button: #ffffff;
+  --gold: #bc8636;
+  --line: #dfdfd4;
+  --photo: url('/riyadh-dusk.webp');
+  --editorial-photo: url('/riyadh-night.webp');
+  --font: "IBM Plex Sans Arabic", sans-serif;
+  --type-scale: 1;
+  --corner: 9px;
+  --measure: 1216px;
+  --reading-width: 46rem;
+  --space: clamp(48px, 6vw, 90px);
+  --phone-width: 326px;
+  --statement-gap: 14px;
+  --alert: #99482f;
+  /* Fixed-contrast surfaces for forms, on-paper previews and invitations. */
+  --deep: #0e2f32;
+  --deep-ink: #ffffff;
+  --deep-copy: #d5e4df;
+  --deep-link: #ffda89;
+  --deep-button: #f2ca82;
+
+  --receipt: #fcfaf4;
+  --receipt-ink: #113435;
+  --sample-screen: #0d3435;
+  --sample-button: #0a6658;
+  --sample-paid: #ffffff;
+  --sample-late: #ffcd94;
+  --sample-meter: #f4c56c;
+}
+:root.dark {
+  color-scheme: dark;
+  --paper: #0c1e22;
+  --hero: #071a1e;
+  --sky-wash: #183940;
+  --panel: #152d31;
+  --wash: #152d31;
+  --ink: #f9f6ed;
+  --text: #c4d3ce;
+  --action: #8bdfc6;
+  --button: #f2ca82;
+  --on-button: #0d2c2e;
+  --gold: #e2ae53;
+  --line: #314549;
+  --alert: #fab498;
+  --photo: url('/riyadh-night.webp');
+}
+html {
+  font-size: calc(100% * var(--type-scale));
+  scroll-padding: 1.5rem;
+}
