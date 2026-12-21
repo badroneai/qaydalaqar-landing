@@ -1,0 +1,8 @@
+---
+interface Props { items:{ id:string; label:string }[]; title?:string; }
+const { items, title='في هذه الصفحة' }=Astro.props;
+---
+<nav class="toc" aria-label={title}>
+  <p class="kicker">{title}</p>
+  {items.map(({id,label})=><a href={'#'+id}>{label}</a>)}
+</nav>

@@ -1,5 +1,7 @@
 ---
 import BaseLayout from './BaseLayout.astro';
+import PageIntro from '../components/PageIntro.astro';
+import CtaBanner from '../components/CtaBanner.astro';
 
 export interface Props {
   title: string;
@@ -30,7 +32,8 @@ const articleSchema = {
   url: `https://qaydalaqar.com/blog/${slug}`,
 };
 
-const formattedDate = new Date(pubDate).toLocaleDateString('ar-SA', {
+const formattedDate = new Date(pubDate).toLocaleDateString('ar-SA-u-ca-gregory', {
+  timeZone: 'UTC',
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -46,62 +49,17 @@ const formattedDate = new Date(pubDate).toLocaleDateString('ar-SA', {
   articleDate={pubDate}
   jsonLd={articleSchema}
 >
-  <article class="py-20 md:py-28">
-    <div class="container max-w-3xl">
-      <!-- Breadcrumb -->
-      <nav class="mb-8 text-sm text-text-muted" aria-label="breadcrumb">
-        <a href="/" class="hover:text-brand-primary transition-colors">الرئيسية</a>
-        <span class="mx-2">/</span>
-        <a href="/blog" class="hover:text-brand-primary transition-colors">المدونة</a>
-        <span class="mx-2">/</span>
-        <span class="text-gray-300">{title}</span>
-      </nav>
-
-      <!-- Tags -->
-      {tags.length > 0 && (
-        <div class="flex flex-wrap gap-2 mb-6">
-          {tags.map((tag) => (
-            <span class="px-3 py-1 bg-brand-primary/10 text-brand-primary rounded-full text-xs font-medium border border-brand-primary/20">
-              {tag}
-            </span>
-          ))}
-        </div>
-      )}
-
-      <!-- Title -->
-      <h1 class="text-3xl md:text-4xl font-bold text-white mb-6 leading-tight">{title}</h1>
-
-      <!-- Meta -->
-      <div class="flex items-center gap-4 text-text-muted text-sm mb-10 pb-8 border-b border-border">
-        <span>بقلم {author}</span>
-        <span>·</span>
-        <time datetime={pubDate}>{formattedDate}</time>
-      </div>
-
-      <!-- Content -->
-      <div class="prose prose-invert prose-lg max-w-none
-        prose-headings:font-bold prose-headings:text-white
-        prose-p:text-gray-300 prose-p:leading-relaxed
-        prose-a:text-brand-primary prose-a:no-underline hover:prose-a:underline
-        prose-strong:text-white prose-strong:font-semibold
-        prose-li:text-gray-300
-        prose-code:text-brand-primary prose-code:bg-bg-muted prose-code:px-1 prose-code:rounded
-        prose-blockquote:border-r-4 prose-blockquote:border-brand-primary prose-blockquote:border-l-0 prose-blockquote:pr-4 prose-blockquote:pl-0
-      ">
-        <slot />
-      </div>
-
-      <!-- CTA -->
-      <div class="mt-16 p-8 bg-bg-soft rounded-2xl border border-border text-center">
-        <h3 class="text-xl font-bold text-white mb-3">اجعل مكتبك من أوائل المنضمين</h3>
-        <p class="text-text-muted mb-6">قيد العقار في مرحلة إطلاق تجريبي — سجّل وابدأ مباشرة.</p>
-        <a
-          href="https://app.qaydalaqar.com/auth/signup"
-          class="inline-block px-8 py-3 bg-brand-primary hover:bg-brand-dark text-[#0F172D] font-semibold rounded-xl transition-colors"
-        >
-          أنشئ حساب مكتبك
-        </a>
-      </div>
-    </div>
-  </article>
+  <PageIntro label={tags[0]||'مدونة قيد العقار'} title={title} parent="المدونة" to="/blog">
+    <div class="byline"><span>بقلم {author}</span><time datetime={pubDate}>{formattedDate}</time></div>
+  </PageIntro>
+  <div class="frame reading">
+    <aside class="toc">
+      <p class="kicker">موضوعات المقال</p>
+      <div class="tags">{tags.map(tag=><span>{tag}</span>)}</div>
+      <a href="/blog">كل المقالات ←</a>
+      <a href="/resources">الأدلة العملية ←</a>
+    </aside>
+    <article class="prose"><slot/></article>
+  </div>
+  <CtaBanner/>
 </BaseLayout>
