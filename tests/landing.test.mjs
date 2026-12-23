@@ -51,7 +51,10 @@ for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
     assert.match(html, lang === 'ar' ? /خلال مرحلة الإطلاق التجريبي الحالية الاستخدام متاح بلا رسوم/ : /no fee during the current pilot/);
     assert.match(html, lang === 'ar' ? /الأسعار تُعلن لاحقاً/ : /Pricing will be announced later/);
     assert.match(html, lang === 'ar' ? /دون ربط آلي/ : /no automatic Ejar connection/);
-    assert.doesNotMatch(html, /<form\b|<iframe\b|<script[^>]*src="https?:/);
+    // The only external script is our own cookie-less visit counter (DV 335), exactly once and for the live hosts only.
+    const counter = '<script defer src="https://umami-ten-orpin.vercel.app/script.js" data-website-id="a48475d7-0961-44b5-88f2-95cd124b2308" data-domains="qaydalaqar.com,www.qaydalaqar.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>';
+    assert.equal(html.split(counter).length, 2);
+    assert.doesNotMatch(html.replace(counter, ''), /<form\b|<iframe\b|<script[^>]*src="https?:/);
   });
 }
 
