@@ -49,7 +49,7 @@ const route = (href: string) => !home && href.startsWith('#') ? '/'+href : href;
       document.documentElement.classList.toggle('dark',dark);
     </script>
     <!-- Our own cookie-less visit counter (DV 335). The website id is public; data-domains keeps previews and localhost out. -->
-    <script is:inline defer src="https://umami-ten-orpin.vercel.app/script.js" data-website-id="a48475d7-0961-44b5-88f2-95cd124b2308" data-domains="qaydalaqar.com,www.qaydalaqar.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
+    <script is:inline async src="https://umami-ten-orpin.vercel.app/script.js" data-website-id="a48475d7-0961-44b5-88f2-95cd124b2308" data-domains="qaydalaqar.com,www.qaydalaqar.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>
   </head>
   <body>
     <a class="skip" href="#main">{t('تخطّ إلى المحتوى','Skip to content')}</a>
