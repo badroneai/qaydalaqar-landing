@@ -87,3 +87,16 @@ test('share images and alternative text belong only to their localized homepages
     assert.match(meta('og:image:alt'), lang === 'ar' ? /قيد العقار/ : /Qayd Al-Aqar/);
   }
 });
+
+test('every number on every page is written in Latin digits', () => {
+  for (const url of locations) {
+    const page = read(join(new URL(url).pathname, 'index.html'));
+    const found = page.match(/.{0,24}[\u0660-\u0669\u06F0-\u06F9]+.{0,12}/u);
+    assert.equal(found, null, `${url}: ${found?.[0]}`);
+  }
+});
+
+test('the mark used by the sign-in emails is served as a PNG', () => {
+  const file = readFileSync(join('dist', 'email', 'qayd-mark.png'));
+  assert.equal(file.subarray(1, 4).toString(), 'PNG');
+});

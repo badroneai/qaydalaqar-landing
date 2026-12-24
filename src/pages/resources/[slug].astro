@@ -50,7 +50,7 @@ const relatedTemplates = article.relatedTemplateSlugs
   jsonLd={articleJsonLd(article)}
 >
   <PageIntro to="/resources" parent="مركز المعرفة" label={article.category} title={article.title} detail={article.description}>
-    <div class="byline"><span>{article.readingTime}</span><time datetime={article.updatedAt}>آخر تحديث {new Date(article.updatedAt).toLocaleDateString('ar-SA-u-ca-gregory',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time></div>
+    <div class="byline"><span>{article.readingTime}</span><time datetime={article.updatedAt}>آخر تحديث {new Date(article.updatedAt).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'})}</time></div>
   </PageIntro>
   <article class="frame reading">
     <Contents items={article.sections.map((s,i)=>({id:'part-'+i,label:s.heading}))} title="في هذا الدليل"/>
