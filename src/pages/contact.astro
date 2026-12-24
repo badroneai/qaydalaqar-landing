@@ -7,7 +7,7 @@ const matters = [
   ['طلب التجربة والاشتراك', 'sales@qaydalaqar.com'],
   ['دعم المكاتب المشتركة', 'support@qaydalaqar.com'],
   ['الفواتير والسداد', 'billing@qaydalaqar.com'],
-  ['البيانات والخصوصية', 'privacy@qaydalaqar.com'],
+  ['البيانات والخصوصية', 'info@qaydalaqar.com'],
 ];
 ---
 <BaseLayout title="تواصل معنا | قيد العقار" description="راسل فريق قيد العقار بخصوص حساب مكتبك أو أيّ سؤال أو اقتراح." canonical="/contact">
@@ -16,7 +16,7 @@ const matters = [
       <div>
         <p class="kicker">فريق قيد العقار</p>
         <h1>تواصل <em>معنا</em></h1>
-        <p class="standfirst">عندك سؤال قبل البدء، أو ملاحظة من يومك في المكتب؟ اكتب لنا وسنردّ خلال يوم عمل واحد.</p>
+        <p class="standfirst">عندك سؤال قبل البدء، أو ملاحظة من يومك في المكتب؟ اكتب لنا ونرد خلال 7 أيام.</p>
         <p class="safe">حفاظًا على الخصوصية، تجنّب إرفاق العقود أو بيانات المستأجرين.</p>
       </div>
       <div class="correspondence">
@@ -36,7 +36,7 @@ const matters = [
     <ul>
       {matters.map(([matter,mail])=><li><span>{matter}</span><a href={'mailto:'+mail} dir="ltr">{mail}</a></li>)}
     </ul>
-    <p>نرد خلال يوم عمل واحد، من الأحد إلى الخميس.</p>
+    <p>نرد خلال 7 أيام.</p>
     <p>الأمر العاجل: إذا توقف عملك في قيد، فاكتب «عاجل» في عنوان رسالتك إلى <a href="mailto:support@qaydalaqar.com" dir="ltr">support@qaydalaqar.com</a>.</p>
   </section>
   <div class="frame shortcuts" hidden={!capabilities.contactShortcuts}>
