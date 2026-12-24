@@ -49,7 +49,7 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
           <div class="panel">
             <div class="devicebar" dir="ltr" aria-hidden="true"><b data-clock>{steps[0].time}</b><i></i><svg viewBox="0 0 56 14" width="52" fill="currentColor"><path d="M0 12V9h2v3zm4 0V7h2v5zm4 0V4h2v8zm4 0V2h2v10z"/><path d="M18 5Q25 -2 32 5l-1.5 1.5q-5.5-5-11 0zm3 3q4-4 8 0l-1.5 1.5q-2.5-2-5 0zm2.4 3q1.6-2 3.2 0L25 13z"/><rect x="36" y="2.5" width="17" height="9" rx="2" fill="none" stroke="currentColor"/><rect x="37.5" y="4" rx="1" width="14" height="6"/><rect x="54" y="5" width="1.4" height="4"/></svg></div>
             <div class="appbar"><img width="24" height="24" src={identity.markDark} alt=""/><b>{t('قيد العقار','Qayd Al-Aqar')}</b><span>{t('بيانات افتراضية','Sample data')}</span></div>
-            <div class="property">{t('الوحدة ٣٠٢','Unit 302')} <i aria-hidden="true"></i> {t('القسط الثالث','Instalment 3')}</div>
+            <div class="property">{t('الوحدة 302','Unit 302')} <i aria-hidden="true"></i> {t('القسط الثالث','Instalment 3')}</div>
             <h2>{t('ملخّص التحصيل','Collection summary')}</h2>
             <div class="amounts">
               <div>{t('المحصّل من العقد','Lease collected')}<b data-sum><CurrencyAmount value={fmt(2*due)}/></b></div>
@@ -82,11 +82,11 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
   <div class="explain">
     <p class="kicker">{t('يوم في المكتب','A day at the office')}</p>
     <h2 id="day-heading">{t('كم تبقّى من','What’s left of')} <br/>{t('القسط الثالث؟','instalment 3?')}</h2>
-    <p>{t('اختر ساعة لترى كيف تغيّر رصيد الوحدة ٣٠٢ مع كل دفعة.', 'Select a time to see the balance for unit 302 after each payment.')}</p>
+    <p>{t('اختر ساعة لترى كيف تغيّر رصيد الوحدة 302 مع كل دفعة.', 'Select a time to see the balance for unit 302 after each payment.')}</p>
   </div>
   <div class="desk">
     <div class="ledger">
-      <div class="caption"><b>{t('الوحدة ٣٠٢','Unit 302')}</b><span>{t('بيانات افتراضية','Sample data')}</span></div>
+      <div class="caption"><b>{t('الوحدة 302','Unit 302')}</b><span>{t('بيانات افتراضية','Sample data')}</span></div>
       <div class="times" role="group" aria-label={t('اختر وقتًا في يوم العمل','Choose a time of day')}>
         {steps.map(({time,name},i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls="entries"><bdi dir="ltr">{time}</bdi> {name}</button>)}
       </div>
