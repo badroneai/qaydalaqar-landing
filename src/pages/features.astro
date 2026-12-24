@@ -7,11 +7,11 @@ import PageIntro from '../components/PageIntro.astro';
 ---
 
 <BaseLayout
-  title="مميزات قيد العقار | وحدات المكتب في مكان واحد"
-  description="تعرف على وحدات قيد العقار: الرادار والمتابعات، عقود الإيجار والاستحقاقات، التحصيل، دفتر المكتب، التقارير، والمستندات والذاكرة."
+  title="مميزات قيد العقار | إدارة العقارات والعقود والتحصيل"
+  description="إدارة العقارات والعقود والتحصيل في قيد: قائمة اليوم والمتابعات، الاستفسارات والمعاينات، دفتر المكتب والتقارير والمستندات."
   canonical="/features"
 >
-  <PageIntro label="المميزات" title="ما الذي يديره مكتبك في قيد؟" detail="ابدأ بما يحتاج انتباهك اليوم، وانتقل إلى العقود والتحصيل وحسابات المكتب."/>
+  <PageIntro label="المميزات" title="إدارة العقارات والعقود والتحصيل" detail="ابدأ بما يحتاج انتباهك اليوم، وانتقل من الاستفسار والعقد إلى التحصيل وحسابات المكتب."/>
   <div class="frame reading">
     <Contents title="أعمال المكتب" items={features.map(f=>({label:f.title,id:f.id}))}/>
     <div class="prose features-list">
@@ -21,6 +21,16 @@ import PageIntro from '../components/PageIntro.astro';
           <h2>{feature.subtitle}</h2>
           <p>{feature.desc}</p>
           <ul>{feature.details.map(item=><li>{item}</li>)}</ul>
+          {feature.id === 'collection' && <aside class="inset" aria-labelledby="unit-302-example">
+            <p class="kicker">مثال توضيحي ببيانات تجريبية</p>
+            <h3 id="unit-302-example">عقد الوحدة <bdi dir="ltr">302</bdi></h3>
+            <p>قيمة العقد <bdi dir="ltr">18,000</bdi> ريال، موزعة على <bdi dir="ltr">4</bdi> أقساط ربع سنوية، قيمة كل قسط <bdi dir="ltr">4,500</bdi> ريال.</p>
+            <ol>
+              <li>تسجّل سدادًا جزئيًا من القسط الثالث: <bdi dir="ltr">3,000</bdi> ريال. يبقى من القسط <bdi dir="ltr">1,500</bdi> ريال وتظهر حالته جزئية.</li>
+              <li>تسجّل الدفعة الثانية لإكمال القسط الثالث: <bdi dir="ltr">1,500</bdi> ريال. يصبح القسط مسددًا وتبقى الدفعتان في سجل العقد.</li>
+            </ol>
+            <p><a href="/#collection">جرّب دفعة جزئية دون حساب ←</a></p>
+          </aside>}
         </section>
       ))}
     </div>

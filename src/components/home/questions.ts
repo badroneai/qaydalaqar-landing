@@ -49,7 +49,7 @@ export const landingFaqs = [
   team,
   {
     q: 'هل أحتاج خبرة محاسبية لاستخدامه؟',
-    a: 'لا. يرتّب رادار اليوم أولوياتك، ويمكنك تسجيل الدفعات مباشرة من شاشة المتابعة.',
+    a: 'لا. صفحة «اليوم» تعرض ما ينتظر متابعتك، ويمكنك تسجيل الدفعات مباشرة من شاشة المتابعة.',
   },
 ];
 
@@ -61,5 +61,5 @@ export const englishFaqs = [
   { q: 'Does Qayd support Hijri dates?', a: 'Yes. Lease and payment dates appear in both Hijri and Gregorian.' },
   { q: 'Do I need to retype an Ejar lease?', a: 'Upload your Ejar PDF, check the extracted fields and confirm to create a lease and its schedule. Qayd imports the file. There is no automatic connection to Ejar.' },
   { q: 'Can my team use Qayd?', a: 'Not yet. Each office has one account during the pilot. We will announce staff accounts here when they are available.' },
-  { q: 'Do I need accounting experience?', a: 'No. The radar highlights priorities and you can record a payment from its follow-up.' },
+  { q: 'Do I need accounting experience?', a: 'No. The Today page lists what needs follow-up, and you can record a payment from its follow-up.' },
 ];

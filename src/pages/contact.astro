@@ -2,6 +2,13 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { capabilities, identity } from '../config/site';
 const address = identity.contact;
+const matters = [
+  ['الأسئلة العامة', 'info@qaydalaqar.com'],
+  ['طلب التجربة والاشتراك', 'sales@qaydalaqar.com'],
+  ['دعم المكاتب المشتركة', 'support@qaydalaqar.com'],
+  ['الفواتير والسداد', 'billing@qaydalaqar.com'],
+  ['البيانات والخصوصية', 'privacy@qaydalaqar.com'],
+];
 ---
 <BaseLayout title="تواصل معنا | قيد العقار" description="راسل فريق قيد العقار بخصوص حساب مكتبك أو أيّ سؤال أو اقتراح." canonical="/contact">
   <section class="warm">
@@ -24,8 +31,16 @@ const address = identity.contact;
       </div>
     </div>
   </section>
+  <section class="frame matters" aria-labelledby="matters-title">
+    <h2 id="matters-title">لكل شأن عنوانه</h2>
+    <ul>
+      {matters.map(([matter,mail])=><li><span>{matter}</span><a href={'mailto:'+mail} dir="ltr">{mail}</a></li>)}
+    </ul>
+    <p>نرد خلال يوم عمل واحد، من الأحد إلى الخميس.</p>
+    <p>الأمر العاجل: إذا توقف عملك في قيد، فاكتب «عاجل» في عنوان رسالتك إلى <a href="mailto:support@qaydalaqar.com" dir="ltr">support@qaydalaqar.com</a>.</p>
+  </section>
   <div class="frame shortcuts" hidden={!capabilities.contactShortcuts}>
-    <a href="/pricing">البدء مع قيد <span aria-hidden="true">←</span></a>
+    <a href="/pricing">خطوات بدء المكتب <span aria-hidden="true">←</span></a>
     <a href="/resources">الأدلة العملية <span aria-hidden="true">←</span></a>
     <a href="/#faq">الأسئلة الشائعة <span aria-hidden="true">←</span></a>
   </div>

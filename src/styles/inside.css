@@ -37,6 +37,12 @@
 .story h2 {margin-top:16px;max-width:17ch}
 .story-links {margin-top:25px}
 .contact .safe {color:var(--text);margin-top:24px;max-width:41ch;font-size:1rem}
+.matters {padding-block:clamp(36px,5vw,64px)}
+.matters ul {list-style:none;margin:20px 0;padding:0;border-top:2px solid var(--ink)}
+.matters li {display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent)}
+.matters li a {font-weight:bold;overflow-wrap:anywhere}
+.matters p {color:var(--text);margin-top:8px}
+.matters p a {font-weight:bold}
 .correspondence {isolation:isolate;position:relative;overflow:hidden;background:var(--deep);border:0;color:var(--deep-ink);--action:var(--deep-link);--button:var(--deep-button);--on-button:var(--deep);padding:clamp(28px,4vw,60px)}
 .correspondence h2 {font-size:1rem;margin:32px 0 4px;color:var(--deep-copy);font-weight:400}
 .address {display:inline-block;font-size:clamp(1.44rem,2.45vw,2.36rem);font-weight:bold;letter-spacing:-.024em}
