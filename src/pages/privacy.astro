@@ -2,12 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Contents from '../components/Contents.astro';
 const headings = [
-  "١. ما البيانات التي نجمعها؟",
-  "٢. كيف نستخدم بياناتك؟",
-  "٣. أمان البيانات",
-  "٤. حقوقك",
-  "٥. ملفات تعريف الارتباط (Cookies)",
-  "٦. التواصل"
+  "1. ما البيانات التي نجمعها؟",
+  "2. كيف نستخدم بياناتك؟",
+  "3. أمان البيانات",
+  "4. حقوقك",
+  "5. ملفات تعريف الارتباط (Cookies)",
+  "6. التواصل"
 ];
 const items = headings.map((label,i)=>({label, id:'section-'+(i+1)}));
 
@@ -43,7 +43,7 @@ const items = headings.map((label,i)=>({label, id:'section-'+(i+1)}));
       </section>
       <section id={items[3].id}>
         <h2>{headings[3]}</h2>
-        <p>لك الحق في طلب نسخة من بياناتك، تعديلها، أو حذفها في أي وقت. تواصل معنا على <a href="mailto:info@qaydalaqar.com">info@qaydalaqar.com</a> وسنعالج طلبك خلال ٧ أيام.</p>
+        <p>لك الحق في طلب نسخة من بياناتك، تعديلها، أو حذفها في أي وقت. تواصل معنا على <a href="mailto:info@qaydalaqar.com">info@qaydalaqar.com</a> وسنعالج طلبك خلال 7 أيام.</p>
       </section>
       <section id={items[4].id}>
         <h2>{headings[4]}</h2>

@@ -11,7 +11,7 @@ const styles = `
   .hero .opening { width: 1088px; min-height:630px; height:630px; padding:0 }
   .intro .logo, .intro .light-logo { width:155px; height:auto; display:block }
   .kicker { margin-top: 23px; font-size:18px }
-  h1 { margin:12px 0 18px; font-size:66px }
+  html[lang=ar] .intro h1 { margin:12px 0 18px; font-size:63px }
   html:lang(en) h1 { margin:18px 0 22px; font-size:53px }
   .lead { font-size:20px; line-height:1.65 }
   .domain { display:block; width:fit-content; margin-top:22px; font-size:20px; font-weight:bold; color:var(--action) }

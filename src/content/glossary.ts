@@ -26,7 +26,7 @@ export const glossaryTerms: GlossaryTerm[] = [
   {
     term: 'أعمار الديون',
     category: 'التحصيل',
-    summary: 'تقسيم المتأخرات حسب مدة التأخر، مثل ١-٣٠ و٣١-٦٠ و٦١-٩٠ يوماً.',
+    summary: 'تقسيم المتأخرات حسب مدة التأخر، مثل 1-30 و31-60 و61-90 يوماً.',
     officeUse: 'يساعد المكتب على معرفة أين يبدأ التحصيل، وما الذي يحتاج تصعيداً أو مراجعة عقد.',
     relatedSlug: 'rent-collection-aging-guide',
   },

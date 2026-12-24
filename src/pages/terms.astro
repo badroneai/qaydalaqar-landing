@@ -2,12 +2,12 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Contents from '../components/Contents.astro';
 const headings = [
-  "١. قبول الشروط",
-  "٢. استخدام النظام",
-  "٣. البيانات والملكية",
-  "٤. توقف الخدمة والتعديلات",
-  "٥. إخلاء المسؤولية",
-  "٦. التواصل"
+  "1. قبول الشروط",
+  "2. استخدام النظام",
+  "3. البيانات والملكية",
+  "4. توقف الخدمة والتعديلات",
+  "5. إخلاء المسؤولية",
+  "6. التواصل"
 ];
 const items = headings.map((label,i)=>({label, id:'section-'+(i+1)}));
 
@@ -23,7 +23,7 @@ const items = headings.map((label,i)=>({label, id:'section-'+(i+1)}));
       <a href="/" class="backlink"><span aria-hidden="true">→</span>الرئيسية</a>
       <p class="kicker">وثائق قيد العقار</p>
       <h1>شروط الاستخدام</h1>
-      <p class="doc-date">آخر تحديث: أبريل ٢٠٢٦</p>
+      <p class="doc-date">آخر تحديث: أبريل 2026</p>
     </div>
   </div>
   <div class="frame reading">
@@ -43,7 +43,7 @@ const items = headings.map((label,i)=>({label, id:'section-'+(i+1)}));
       </section>
       <section id={items[3].id}>
         <h2>{headings[3]}</h2>
-        <p>نحتفظ بحق تعديل الخدمة مع إشعار مسبق لا يقل عن ٣٠ يوماً للمستخدمين الحاليين. الأسعار لم تُعلن بعد؛ وعند اعتمادها يُبلَّغ المستخدمون الحاليون بها أولاً قبل أي التزام.</p>
+        <p>نحتفظ بحق تعديل الخدمة مع إشعار مسبق لا يقل عن 30 يوماً للمستخدمين الحاليين. الأسعار لم تُعلن بعد؛ وعند اعتمادها يُبلَّغ المستخدمون الحاليون بها أولاً قبل أي التزام.</p>
       </section>
       <section id={items[4].id}>
         <h2>{headings[4]}</h2>

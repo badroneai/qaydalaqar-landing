@@ -32,7 +32,7 @@ const articleSchema = {
   url: `https://qaydalaqar.com/blog/${slug}`,
 };
 
-const formattedDate = new Date(pubDate).toLocaleDateString('ar-SA-u-ca-gregory', {
+const formattedDate = new Date(pubDate).toLocaleDateString('ar-SA-u-ca-gregory-nu-latn', {
   timeZone: 'UTC',
   year: 'numeric',
   month: 'long',

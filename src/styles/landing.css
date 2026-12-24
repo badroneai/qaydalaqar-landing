@@ -101,7 +101,9 @@ footer>p{font-weight:700}footer>div,.base{display:flex;flex-wrap:wrap;gap:4px 28
 h1{font-size:clamp(3.25rem,5.56vw,5.25rem);letter-spacing:-.023em;line-height:1.22;margin:18px 0 26px}
 em{font-style:normal}
 .hero h1 em{color:var(--action)}
-.hero h1 em:after{content:'';display:inline-block;width:.125em;height:.125em;background:var(--gold);margin-inline-start:.12em}
+:lang(ar) h1{letter-spacing:normal;line-height:1.32}
+.hero .primary b{font:inherit}
+.hero .signup-link{display:inline-flex;align-items:center;min-height:44px}
 .lead{font-size:clamp(1.125rem,1.45vw,1.375rem);max-width:480px;line-height:1.85;color:var(--text);text-wrap:pretty}
 :lang(en) h1{font-size:clamp(2.5rem,4.15vw,4.1rem);letter-spacing:-.045em;line-height:1.12}
 .actions{gap:26px;margin:32px 0 10px;flex-wrap:wrap}
@@ -277,4 +279,9 @@ main:not(.inside) .access .primary{background:var(--deep-button);color:var(--dee
  .balance{padding-inline-start:9px}
  .entry dd{font-size:1rem}
  .ledger{padding:14px}
+}
+/* Keep both lines within the text column, including at large desktop widths. */
+@media(min-width:761px){
+  .intro{container-type:inline-size}
+  html[lang=ar] .intro h1{font-size:min(5.56vw,12.9cqi,5.25rem)}
 }

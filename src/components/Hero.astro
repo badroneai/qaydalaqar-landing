@@ -10,21 +10,21 @@ const fmt = (v:number) => v.toLocaleString('en-US');
 const pay = (v:number) => t('سجّل ' + fmt(v) + ' ريال','Record SAR ' + fmt(v));
 const steps = [
   {
-    time:'08:00', name:t('الرادار','Radar'), paid:0, label:t('متأخر','Overdue'),
-    title:t('تأخّر القسط يومين','Two days past the due date'),
-    detail:t('يعرض رادار اليوم القسط المتأخر. حدّد من سيتواصل مع المستأجر، وتابع ما وصلك من الإيجار.', 'The overdue instalment appears on the daily radar. Assign someone to follow up with the tenant.'),
+    time:'08:00', name:t('الصباح','Morning'), paid:0, label:t('متأخر','Overdue'),
+    title:t('ما الذي ينتظرك في الوحدة 302؟','What needs attention in unit 302?'),
+    detail:t('مرّ يومان على موعد السداد، فظهر القسط في قائمة اليوم. اتصلت بالمستأجر وسجّلت تاريخ وعده بالسداد', 'Rent is two days overdue, so it appears on today’s list. You call the tenant and record the promised payment date.'),
     action:pay(partial),
   },
   {
-    time:'12:00', name:t('المتابعة','Follow-up'), paid:partial, label:t('جزئي','Partial'),
-    title:t('وصل جزء من المبلغ','Part of the rent has arrived'),
-    detail:t('سجّل المكتب دفعة جزئية. يبقى القسط في المتابعة حتى يكتمل السداد.', 'The office recorded a partial payment. The instalment stays open until the balance is paid.'),
+    time:'12:00', name:t('الظهر','Midday'), paid:partial, label:t('جزئي','Partial'),
+    title:t('هل انتهت المتابعة؟','Is the follow-up finished?'),
+    detail:t('سجّلت الدفعة الأولى، وبقي القسط في قائمة المتابعة لأن المستأجر سدّد جزءًا منه فقط', 'You record the partial payment. The outstanding balance keeps the instalment on your list.'),
     action:pay(due-partial),
   },
   {
-    time:'16:00', name:t('التحصيل','Collection'), paid:due, label:t('مدفوع','Paid'),
-    title:t('اكتمل سداد القسط','The instalment is settled'),
-    detail:t('راجع الدفعتين قبل إغلاق المتابعة. بقي في العقد قسط واحد لم يحل موعده بعد.', 'Check both entries before closing the follow-up. One future instalment remains on this lease.'),
+    time:'16:00', name:t('العصر','Afternoon'), paid:due, label:t('مدفوع','Paid'),
+    title:t('اكتمل سداد القسط','The instalment is paid in full'),
+    detail:t('سجّلت بقية المبلغ، فخرج القسط من قائمة المتأخرات وبقيت الدفعتان في سجل العقد', 'The balance is paid. The instalment leaves the overdue list and both entries remain on the lease.'),
     action:t('أعد التجربة','Replay the example'),
   },
 ];
@@ -34,22 +34,22 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
   <div class="frame opening">
     <div class="intro">
       <p class="kicker">{t('للمكاتب العقارية في السعودية','For real estate offices in Saudi Arabia')}</p>
-      <h1 id="headline">{t('من عقد الإيجار','From the lease')}<br/><em>{t('إلى آخر دفعة','to the last payment')}</em></h1>
-      <p class="lead">{t('ارفع عقد «إيجار» بصيغة PDF، وراجع مواعيد السداد. تابع المتأخرات وسجّل الدفعات من جوالك.', 'Upload an Ejar PDF, check due dates and record rent payments from your phone.')}</p>
+      <h1 id="headline">{t('إدارة العقارات','Manage leases')}<br/><em>{t('والعقود والتحصيل','and track rent')}</em></h1>
+      <p class="lead">{t('يستخرج قيد بيانات المستأجر ومواعيد السداد من عقد «إيجار» لتراجعها وتسجّل الدفعات من جوالك', 'Track your rental units, review tenant details and due dates from an Ejar PDF, and record payments from your phone.')}</p>
       <div class="actions">
-        <button class="primary secondary" aria-controls="collection" type="button">{t('جرّب تسجيل دفعة','Try a payment')}<span aria-hidden="true">{t('←','→')}</span></button>
+        <button class="primary secondary" aria-controls="collection" type="button"><b data-next>{t('جرّب دفعة جزئية','Try a partial payment')}</b><span aria-hidden="true">{t('←','→')}</span></button>
         <a class="signup-link" href={signup}>{t('أنشئ حساب مكتبك','Create account')}</a>
       </div>
-      <p class="note">{t('بيانات افتراضية، دون تسجيل.','Sample data, no sign-up.')}</p>
+      <p class="note">{t('جرّب بمبالغ تجريبية دون حساب','Sample data, no sign-up required')}</p>
     </div>
     <div class="stage">
       <div class="sky-edge" aria-hidden="true"></div>
-      <section class="device" id="collection" aria-label={t('تجربة التحصيل على الجوال ببيانات افتراضية','Mobile collection demo with sample data')}>
+      <section class="device" id="collection" aria-label={t('تجربة التحصيل على الجوال ببيانات تجريبية','Mobile collection demo with sample data')}>
         <div class="screen">
           <div class="panel">
             <div class="devicebar" dir="ltr" aria-hidden="true"><b data-clock>{steps[0].time}</b><i></i><svg viewBox="0 0 56 14" width="52" fill="currentColor"><path d="M0 12V9h2v3zm4 0V7h2v5zm4 0V4h2v8zm4 0V2h2v10z"/><path d="M18 5Q25 -2 32 5l-1.5 1.5q-5.5-5-11 0zm3 3q4-4 8 0l-1.5 1.5q-2.5-2-5 0zm2.4 3q1.6-2 3.2 0L25 13z"/><rect x="36" y="2.5" width="17" height="9" rx="2" fill="none" stroke="currentColor"/><rect x="37.5" y="4" rx="1" width="14" height="6"/><rect x="54" y="5" width="1.4" height="4"/></svg></div>
-            <div class="appbar"><img width="24" height="24" src={identity.markDark} alt=""/><b>{t('قيد العقار','Qayd Al-Aqar')}</b><span>{t('بيانات افتراضية','Sample data')}</span></div>
-            <div class="property">{t('الوحدة ٣٠٢','Unit 302')} <i aria-hidden="true"></i> {t('القسط الثالث','Instalment 3')}</div>
+            <div class="appbar"><img width="24" height="24" src={identity.markDark} alt=""/><b>{t('قيد العقار','Qayd Al-Aqar')}</b><span>{t('بيانات تجريبية','Sample data')}</span></div>
+            <div class="property">{t('الوحدة 302','Unit 302')} <i aria-hidden="true"></i> {t('القسط الثالث','Instalment 3')}</div>
             <h2>{t('ملخّص التحصيل','Collection summary')}</h2>
             <div class="amounts">
               <div>{t('المحصّل من العقد','Lease collected')}<b data-sum><CurrencyAmount value={fmt(2*due)}/></b></div>
@@ -81,12 +81,12 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
 <section class="frame day-demo" id="day" data-step="0" aria-labelledby="day-heading">
   <div class="explain">
     <p class="kicker">{t('يوم في المكتب','A day at the office')}</p>
-    <h2 id="day-heading">{t('كم تبقّى من','What’s left of')} <br/>{t('القسط الثالث؟','instalment 3?')}</h2>
-    <p>{t('اختر ساعة لترى كيف تغيّر رصيد الوحدة ٣٠٢ مع كل دفعة.', 'Select a time to see the balance for unit 302 after each payment.')}</p>
+    <h2 id="day-heading">{t('كيف تتابع','How do you')} <br/>{t('الإيجار المتأخر؟','follow up on late rent?')}</h2>
+    <p>{t('اختر وقتًا لترى كيف يتغيّر القسط من أول النهار إلى آخره', 'Select a time to see how the instalment changes during the day.')}</p>
   </div>
   <div class="desk">
     <div class="ledger">
-      <div class="caption"><b>{t('الوحدة ٣٠٢','Unit 302')}</b><span>{t('بيانات افتراضية','Sample data')}</span></div>
+      <div class="caption"><b>{t('الوحدة 302','Unit 302')}</b><span>{t('بيانات تجريبية','Sample data')}</span></div>
       <div class="times" role="group" aria-label={t('اختر وقتًا في يوم العمل','Choose a time of day')}>
         {steps.map(({time,name},i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls="entries"><bdi dir="ltr">{time}</bdi> {name}</button>)}
       </div>
@@ -108,6 +108,8 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
   const entries = day.querySelectorAll<HTMLElement>('.entry');
   const statement = document.querySelector<HTMLElement>('.device')!;
   const advance = statement.querySelector<HTMLButtonElement>('#advance')!;
+  const nextLabel=document.querySelector<HTMLElement>('[data-next]')!;
+  const startLabel=nextLabel.textContent!;
   const amount = Number(entries[entries.length-1].dataset.paid);
   const balance = statement.querySelector<HTMLElement>('[data-due] span[dir] span')!;
   const received = statement.querySelector<HTMLElement>('[data-sum] span[dir] span')!;
@@ -118,7 +120,7 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
     day.dataset.step=String(step);
     statement.querySelector('[data-clock]')!.textContent=tabs[step].querySelector('bdi')!.textContent;
     const entry=entries[step], paid=Number(entry.dataset.paid);
-    const ratio = Math.round(100 * (2*amount + paid) / (4*amount)) + '%';
+    const ratio = Math.floor(100 * (2*amount + paid) / (4*amount)) + '%';
     tabs.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===step));entries[i].hidden=i!==step});
     statement.style.setProperty('--paid',ratio);
     day.style.setProperty('--paid',100*paid/amount+'%');
@@ -129,11 +131,18 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
     mark.dataset.status=['late','partial','paid'][step];
     mark.textContent=entry.dataset.label!;
     advance.textContent=entry.dataset.action!;
+    nextLabel.textContent=step===0 ? startLabel : entry.dataset.action!;
+    const contractTotal=received.textContent;
+    const setValue=(key:string, text:string)=>{const field=document.querySelector('[data-guide="'+key+'"], [data-money="'+key+'"] span[dir] span');if(field)field.textContent=text};
+    setValue('total',contractTotal!);
+    setValue('due',balance.textContent!);
+    setValue('rate',ratio);
+    setValue('status',mark.textContent!);
     statement.querySelector('#sim-status')!.textContent=entry.querySelector('h3')!.textContent+' '+statement.querySelector('.balance')!.textContent+' '+ratio;
   }
   tabs.forEach((tab,i)=>tab.addEventListener('click',()=>show(i)));
   document.querySelector('.secondary')!.addEventListener('click',()=>{
-    show(1);
+    show((index+1)%tabs.length);
     statement.scrollIntoView({block:'center'});
     advance.focus({preventScroll:true});
   });

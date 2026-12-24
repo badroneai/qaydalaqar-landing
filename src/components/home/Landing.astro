@@ -18,13 +18,13 @@ const faqSchema = {
     '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a },
   })),
 };
-const title = t('قيد العقار | نظام التشغيل اليومي لمكاتب العقار السعودية', 'Qayd Al-Aqar | Daily operations for Saudi real estate offices');
-const description = t('ارفع عقد «إيجار» وراجع بياناته، ثم تابع الاستحقاقات وسجّل الدفعات من جوالك. اكتشف قيد العقار للمكاتب السعودية في تجربة تفاعلية ببيانات افتراضية.', 'Import an Ejar PDF, review the lease and track rent payments from your phone. Try a sample collection workflow for Saudi real estate offices.');
+const title = t('قيد العقار | إدارة العقارات والعقود والتحصيل للمكاتب العقارية', 'Qayd Al-Aqar | Daily operations for Saudi real estate offices');
+const description = t('أدِر عقارات مكتبك ووحداته، وراجع بيانات المستأجر وجدول السداد من ملف عقد «إيجار». جرّب تسجيل دفعة ومتابعة الرصيد من جوالك دون حساب.', 'Import an Ejar PDF, review the lease and track rent payments from your phone. Try a sample collection workflow for Saudi real estate offices.');
 ---
 <BaseLayout home lang={lang} title={title} description={description} canonical={t('/','/en/')} locale={lang==='ar'?'ar_SA':'en_SA'}
       ogImage={`/qayd-office-${lang}.png`}
-      ogImageAlt={t('قيد العقار للمكاتب السعودية. من عقد الإيجار إلى آخر دفعة. مثال لدفعة من عقد إيجار.',
-                    'Qayd Al-Aqar for Saudi real estate offices. From the lease to the final payment. Sample lease instalment.')}
+      ogImageAlt={t('قيد العقار للمكاتب السعودية، إدارة العقارات والعقود والتحصيل مع مثال لقسط من عقد إيجار',
+                    'Qayd Al-Aqar for Saudi real estate offices. Manage leases and track rent. Sample lease instalment.')}
       jsonLd={[softwareSchema,orgSchema,faqSchema]}>
 
   <Hero lang={lang}/>
@@ -38,8 +38,8 @@ const description = t('ارفع عقد «إيجار» وراجع بياناته�
   <section id="access" class="frame access">
     <div>
       <p class="kicker">{t('إطلاق تجريبي','Pilot access')}</p>
-      <h2>{t('سجّل وابدأ مباشرة','Get started with Qayd')}</h2>
-      <p>{t('الاستخدام بلا رسوم خلال الإطلاق التجريبي. نعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام.', 'There is no fee during the pilot. Pricing will be announced later. Existing users will be informed first, before any commitment.')}</p>
+      <h2>{t('ابدأ بعقار واحد','Start with one property')}</h2>
+      <p>{t('أنشئ حساب مكتبك، ثم أضف العقار وأول وحدة فيه. الاستخدام بلا رسوم خلال الإطلاق التجريبي، وسنبلغك بالأسعار قبل أي التزام', 'There is no fee during the pilot. Pricing will be announced later. Existing users will be informed first, before any commitment.')}</p>
     </div>
     <a class="primary" href={signup}>{t('أنشئ حساب مكتبك','Create account')}</a>
   </section>
