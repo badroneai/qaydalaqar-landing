@@ -153,6 +153,15 @@ test('32 public landing keeps the exact one-account boundary in all four interna
   assert.match(contact,/info@qaydalaqar\.com/);
 });
 
+test('32 contact page puts one mailto address beside each of the five matters',()=>{
+  const list=read(join('contact','index.html')).match(/<section\b[^>]*class="frame matters"[\s\S]*?<ul\b[^>]*>([\s\S]*?)<\/ul>/)?.[1]??'';
+  const rows=[...list.matchAll(/<li\b[^>]*>\s*<span\b[^>]*>([^<]+)<\/span>\s*<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([,matter,href,text])=>[matter,href,text]);
+  assert.deepEqual(rows,[
+    ['الأسئلة العامة','info'],['طلب التجربة والاشتراك','sales'],['دعم المكاتب المشتركة','support'],
+    ['الفواتير والسداد','billing'],['البيانات والخصوصية','privacy'],
+  ].map(([matter,box])=>[matter,`mailto:${box}@qaydalaqar.com`,`${box}@qaydalaqar.com`]));
+});
+
 test('32 Unit 302 illustration agrees with existing home example and is never actual collection',()=>{
   const features=main32(read(join('features','index.html')));
   const about=main32(read(join('about','index.html')));
