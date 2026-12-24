@@ -28,7 +28,8 @@ const steps = [
     action:t('أعد التجربة','Replay the example'),
   },
 ];
-const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
+// Gregorian date and its Umm al-Qura equivalent.
+const dates = [['15/06/2026','29/12/1447'],['15/09/2026','04/04/1448'],['15/12/2026','06/07/1448'],['15/03/2027','07/10/1448']];
 ---
 <section class="hero" aria-labelledby="headline">
   <div class="frame opening">
@@ -63,8 +64,8 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
           </div>
           <div class="schedule">
             <h3>{t('جدول الاستحقاقات','Payment schedule')}</h3>
-            {dates.map((date,i)=><div class="instalment" data-current={i===2?true:undefined}>
-              <bdi dir="ltr">{date}</bdi>
+            {dates.map(([date,hijri],i)=><div class="instalment" data-current={i===2?true:undefined}>
+              <span class="when"><bdi dir="ltr">{date}</bdi><small><bdi dir="ltr">{hijri}</bdi> {t('هـ','AH')}</small></span>
               <CurrencyAmount value={fmt(due)}/>
               <span class="tag" data-status={i<2?'paid':i===2?'late':'open'}>{i<2?steps[2].label:i===2?steps[0].label:t('مقبل','Next')}</span>
             </div>)}
@@ -120,7 +121,7 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
     day.dataset.step=String(step);
     statement.querySelector('[data-clock]')!.textContent=tabs[step].querySelector('bdi')!.textContent;
     const entry=entries[step], paid=Number(entry.dataset.paid);
-    const ratio = Math.floor(100 * (2*amount + paid) / (4*amount)) + '%';
+    const ratio = Math.round(100 * (2*amount + paid) / (4*amount)) + '%';
     tabs.forEach((button,i)=>{button.setAttribute('aria-pressed',String(i===step));entries[i].hidden=i!==step});
     statement.style.setProperty('--paid',ratio);
     day.style.setProperty('--paid',100*paid/amount+'%');
@@ -136,6 +137,7 @@ const dates = ['15/06/2026','15/09/2026','15/12/2026','15/03/2027'];
     const setValue=(key:string, text:string)=>{const field=document.querySelector('[data-guide="'+key+'"], [data-money="'+key+'"] span[dir] span');if(field)field.textContent=text};
     setValue('total',contractTotal!);
     setValue('due',balance.textContent!);
+    setValue('balance',balance.textContent!);
     setValue('rate',ratio);
     setValue('status',mark.textContent!);
     statement.querySelector('#sim-status')!.textContent=entry.querySelector('h3')!.textContent+' '+statement.querySelector('.balance')!.textContent+' '+ratio;

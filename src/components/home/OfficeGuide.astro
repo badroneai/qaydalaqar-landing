@@ -14,8 +14,8 @@ const chapters = [
   },
   {
     name: t('ما الذي ينتظرك اليوم؟','What needs your attention today?'),
-    body: t('افتح قائمة اليوم لمعرفة الدفعات المتأخرة والعقود التي قاربت نهايتها، ثم أنشئ متابعة وسجّل ما دار مع المستأجر وتاريخ وعده بالسداد',
-            'The daily radar flags overdue rent and expiring leases. Create a follow-up, then record the conversation with the tenant and the promised payment date.'),
+    body: t('صفحة «اليوم» تجمع الدفعات المتأخرة والعقود التي قاربت نهايتها. افتحها، ثم أنشئ متابعة للدفعة المتأخرة وسجّل ما دار مع المستأجر وتاريخ وعده بالسداد',
+            'The Today page lists overdue rent and expiring leases. Open it, create a follow-up for an overdue payment, then record the conversation with the tenant and the promised payment date.'),
     link: '/resources/daily-real-estate-office-checklist/',
     action: t('قائمة مهام المكتب اليومية', 'Daily office checklist (AR)'),
   },
@@ -60,13 +60,13 @@ const chapters = [
             <div class="line"><span>{t('تاريخ الاستحقاق','Due date')}</span><bdi dir="ltr">15/12/2026</bdi></div>
             <div class="line"><span>{t('الحالة','Status')}</span><b data-guide="status">{t('متأخر','Overdue')}</b></div>
             <div class="line"><span>{t('وعد بالسداد','Promised payment')}</span><bdi dir="ltr">20/12/2026</bdi></div>
-            <div class="result">{t('المطلوب صباحًا','Due this morning')}<b><CurrencyAmount value="4,500"/></b></div>
+            <div class="result">{t('المتبقي من القسط','Instalment balance')}<b data-money="balance"><CurrencyAmount value="4,500"/></b></div>
           </div>
           <div class="study-panel" hidden>
             <h3>{t('تحصيل العقد حتى الآن','Lease payments to date')}</h3>
             <div class="line"><span>{t('إجمالي المحصّل','Total received')}</span><b data-money="total"><CurrencyAmount value="9,000"/></b></div>
             <div class="line"><span>{t('المتبقي من القسط','Instalment balance')}</span><b data-money="due"><CurrencyAmount value="4,500"/></b></div>
-            <div class="line"><span>{t('موعد القسط الرابع','Instalment 4 due')}</span><bdi dir="ltr">15/03/2027</bdi></div>
+            <div class="line"><span>{t('موعد القسط الرابع','Instalment 4 due')}</span><span><bdi dir="ltr">15/03/2027</bdi> · <bdi dir="ltr">07/10/1448</bdi> {t('هـ','AH')}</span></div>
             <div class="result">{t('نسبة التحصيل','Lease collected')}<bdi dir="ltr" data-guide="rate">50%</bdi></div>
           </div>
         </div>

@@ -54,7 +54,7 @@ async function review(browser, lang, width, mode) {
       assert.equal(await control.getAttribute('aria-pressed'), 'true');
       assert.equal(await page.locator('.times button[aria-pressed=true]').count(), 1);
       assert.equal(await page.locator('.entry:visible').count(), 1);
-      assert.equal(await page.locator('[data-rate]').innerText(), ['50%', '66%', '75%'][i]);
+      assert.equal(await page.locator('[data-rate]').innerText(), ['50%', '67%', '75%'][i]);
       assert.equal(await page.locator('[data-due] span[dir] span').innerText(), (4500-paid).toLocaleString('en-US'));
       const layout = await page.evaluate(measureHero);
       assert.ok(layout.valid, label+' '+JSON.stringify(layout));
@@ -94,7 +94,7 @@ async function review(browser, lang, width, mode) {
     await primary.click();
     assert.equal(await page.locator('#day').getAttribute('data-step'),'0');
     await primary.click();
-    assert.equal(await page.locator('[data-guide=rate]').textContent(),'66%');
+    assert.equal(await page.locator('[data-guide=rate]').textContent(),'67%');
     assert.equal(await page.locator('[data-money=due] span[dir] span').textContent(),'1,500');
     await primary.click();
     assert.equal(await page.locator('[data-money=due] span[dir] span').textContent(),'0');
@@ -105,7 +105,7 @@ async function review(browser, lang, width, mode) {
     for (const i of [1, 2, 0]) {
       if (i !== 1) await page.locator('#advance').click();
       assert.equal(await page.locator('#day').getAttribute('data-step'), String(i));
-      assert.equal(await page.locator('[data-rate]').innerText(), ['50%', '66%', '75%'][i]);
+      assert.equal(await page.locator('[data-rate]').innerText(), ['50%', '67%', '75%'][i]);
       assert.equal(await page.locator('[data-sum] span[dir] span').innerText(), ['9,000', '12,000', '13,500'][i]);
       const step = page.locator('.chapter-switch').nth(i);
       await step.press('Enter');

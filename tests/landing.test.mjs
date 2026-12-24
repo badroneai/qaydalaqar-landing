@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 
 const read = (name) => readFileSync(join('dist', name), 'utf8');
@@ -109,4 +110,142 @@ test('the homepage never promises what the product does not do yet', () => {
     assert.doesNotMatch(html, /دوره في المكتب|أسند المتابعة|محاسب المكتب|المسؤول عن كل متابعة|موعد كل متابعة|موعد الاتصال|انتهت المتابعة(?!؟)/);
     assert.doesNotMatch(html, /assign roles|Assign a team member|office accountant|Assigned to|follow-up date|time to call/i);
   }
+});
+
+// These public claims are intentionally evaluated in the built HTML,
+// including the shared FAQ and metadata, rather than scanning unused components.
+const pagesInside = ['features','about','pricing','contact'];
+const textInside = html => html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, ' ')
+  .replace(/<style\b[^>]*>[\s\S]*?<\/style>/gi,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+const claimsInside = html => textInside(html) + ' ' + [...html.matchAll(/<meta\b[^>]*\bcontent="([^"]+)"/gi)].map(([,content])=>content).join(' ');
+const mainInside = html => textInside(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? '');
+const linkInside = html => [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(([,href])=>href);
+const counterInside = '<script async src="https://umami-ten-orpin.vercel.app/script.js" data-website-id="a48475d7-0961-44b5-88f2-95cd124b2308" data-domains="qaydalaqar.com,www.qaydalaqar.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>';
+
+test('public landing keeps the exact one-account boundary in all four internal pages',()=>{
+  const staffPromise = /لها مسؤول|مسؤول[ًا]* لكل متابعة|يحد[ّ]?د مسؤول|سجل نشاط كامل لكل متابعة|من استلمها|أسند المتابعة|توزيع الصلاحيات|ملاحظات على السجلات بصلاحيات واضحة|يعرف زميله من أين يكمل|حسابات الموظفين متاحة|تعيين موظف|تعيين الدور|assign roles|assign a team member|office accountant|assigned to/i;
+  // Support staff in Contact, and a negative future-staff FAQ, are not claims
+  // of multi-account office workflow.
+  for (const route of pagesInside) {
+    const html=read(join(route,'index.html'));
+    assert.ok(mainInside(html),route+' main content');
+    assert.doesNotMatch(claimsInside(html),staffPromise,route+' unpublished account/assignment claim');
+    assert.doesNotMatch(claimsInside(html),/يتصل آلي[ًا]* بمنصة إيجار|ربط مباشر مع منصة إيجار|تكامل آلي مع إيجار|يجلب العقد تلقائي[ًا]* من إيجار|automatic Ejar integration|direct Ejar connection/i,route);
+    assert.doesNotMatch(claimsInside(html),/(?:[0-9,]+(?:\.[0-9]+)?\s*ريال\s*(?:شهري[ًا]*|سنوي[ًا]*|للاشتراك)|باقة مدفوعة|السعر الشهري|اشتراك شهري|ضمان مدى الحياة|\$[0-9]+\s*\/(?:mo|yr))/i,route+' unapproved pricing');
+  }
+  const pricing=mainInside(read(join('pricing','index.html')));
+  const about=mainInside(read(join('about','index.html')));
+  const features=mainInside(read(join('features','index.html')));
+  const contact=mainInside(read(join('contact','index.html')));
+  assert.match(pricing,/لكل مكتب حساب واحد في الإطلاق التجريبي/);
+  assert.match(pricing,/ليس بعد/);
+  assert.match(pricing,/بلا رسوم خلال الإطلاق التجريبي/);
+  assert.match(pricing,/سنعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام/);
+  assert.match(pricing,/الاستيراد من الملف دون ربط آلي بمنصة إيجار/);
+  assert.match(about,/مكان واحد يرجع إليه صاحب المكتب/);
+  assert.match(about,/العقود والدفعات والمتابعات في حساب واحد/);
+  assert.doesNotMatch(about,/الفريق|الموظف|زميله|مسؤول لكل/);
+  assert.match(features,/دون ربط آلي بمنصة إيجار/);
+  assert.match(features,/تراجع بياناته ومواعيد السداد قبل الحفظ/);
+  assert.match(features,/من الاستفسار إلى المعاينة في سجل واحد/);
+  assert.match(contact,/خلال يوم عمل واحد/);
+  assert.match(contact,/تجنّب إرفاق العقود أو بيانات المستأجرين/);
+  assert.match(contact,/info@qaydalaqar\.com/);
+});
+
+test('contact page puts one mailto address beside each of the five matters',()=>{
+  const list=read(join('contact','index.html')).match(/<section\b[^>]*class="frame matters"[\s\S]*?<ul\b[^>]*>([\s\S]*?)<\/ul>/)?.[1]??'';
+  const rows=[...list.matchAll(/<li\b[^>]*>\s*<span\b[^>]*>([^<]+)<\/span>\s*<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([,matter,href,text])=>[matter,href,text]);
+  assert.deepEqual(rows,[
+    ['الأسئلة العامة','info'],['طلب التجربة والاشتراك','sales'],['دعم المكاتب المشتركة','support'],
+    ['الفواتير والسداد','billing'],['البيانات والخصوصية','privacy'],
+  ].map(([matter,box])=>[matter,`mailto:${box}@qaydalaqar.com`,`${box}@qaydalaqar.com`]));
+});
+
+test('Unit 302 illustration agrees with existing home example and is never actual collection',()=>{
+  const features=mainInside(read(join('features','index.html')));
+  const about=mainInside(read(join('about','index.html')));
+  for(const [route,text] of [['features',features],['about',about]]) {
+    assert.match(text,/مثال توضيحي/,route);
+    for(const value of ['302','18,000','4,500','3,000','1,500']) assert.ok(text.includes(value),route+' '+value);
+  }
+  const f=features.match(/عقد الوحدة 302 قيمة العقد ([\d,]+) ريال، موزعة على (\d+) أقساط ربع سنوية، قيمة كل قسط ([\d,]+) ريال\. تسجّل سدادًا جزئيًا من القسط الثالث: ([\d,]+) ريال\. يبقى من القسط ([\d,]+) ريال/);
+  assert.ok(f,'features describes the third installment, not the first contract installment');
+  const values=f.slice(1).map(v=>Number(v.replaceAll(',','')));
+  assert.deepEqual(values,[18000,4,4500,3000,1500]);
+  const [contract,installments,each,received,remaining]=values;
+  assert.equal(contract,installments*each);
+  assert.equal(each,received+remaining);
+  assert.match(about,/18,000 ريال على أربع دفعات، قيمة كل منها 4,500 ريال\. إذا استلم صاحب المكتب 3,000 ريال من القسط الثالث، فيبقى منه 1,500 ريال/);
+  for (const home of ['index.html','en/index.html']) {
+    const html=read(home),text=textInside(html);
+    for(const value of ['302','18,000','4,500','3,000','1,500']) assert.ok(html.includes(value),home+' '+value);
+    assert.match(text,home.startsWith('en/')?/sample data|sample payment/i:/بيانات تجريبية/);
+    assert.ok(html.includes('id="collection"'));
+  }
+});
+
+test('new start workflow is exact, ordered, and all original route links survive',()=>{
+  const html=read(join('pricing','index.html'));
+  const workflow=html.match(/<ol class="workflow">([\s\S]+?)<\/ol>/)?.[1]??'';
+  const stages=[...workflow.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([,title])=>title);
+  assert.deepEqual(stages,['أنشئ حساب مكتبك','أضف أول عقار','أضف أول عقد','افتح اليوم']);
+  assert.match(textInside(workflow),/أضف وحدة أولًا/);
+  assert.match(textInside(workflow),/راجع جدول الدفعات قبل الحفظ/);
+  assert.match(textInside(workflow),/سجّل ما وصلك بالفعل/);
+  const preserved={
+    features:['#radar','#leases','#collection','#office-ledger','#reports','#documents-memory','#enquiries-viewings','/#collection','https://app.qaydalaqar.com/auth/signup'],
+    about:['/#day','/features','/contact','https://app.qaydalaqar.com/auth/signup'],
+    pricing:['/#day','/contact','https://app.qaydalaqar.com/auth/signup','https://app.qaydalaqar.com/auth/login'],
+    contact:['/pricing','/resources','/#faq','mailto:info@qaydalaqar.com'],
+  };
+  for(const route of pagesInside){
+    const page=read(join(route,'index.html')),links=linkInside(page);
+    for(const href of preserved[route])assert.ok(links.includes(href),route+' '+href);
+    assert.equal(page.match(/<h1\b/g)?.length,1,route);
+    assert.match(page,/<html lang="ar" dir="rtl"/,route);
+    assert.ok(page.includes('rel="canonical" href="'+origin+'/'+route+'/"')||
+      page.includes('rel="canonical" href="'+origin+'/'+route+'"'),route+' canonical');
+    for(const href of links){
+      if(!href.startsWith('/')&&!href.startsWith('#'))continue;
+      const target=new URL(href,origin+'/'+route+'/');
+      const file=join('dist',target.pathname,'index.html');
+      assert.ok(existsSync(file),route+' broken link '+href);
+      if(target.hash)assert.ok(readFileSync(file,'utf8').includes('id="'+target.hash.slice(1)+'"'),route+' broken anchor '+href);
+    }
+  }
+  const contact=read(join('contact','index.html'));
+  assert.match(contact,/خطوات بدء المكتب/);
+  assert.match(contact,/id="copy"/);
+  assert.match(contact,/id="copy-result"/);
+});
+
+test('keeps exactly one host-limited cookie-less counter on every sitemap route',()=>{
+  for(const url of locations){
+    const page=read(join(new URL(url).pathname,'index.html'));
+    assert.equal(page.split(counterInside).length,2,url);
+    assert.doesNotMatch(page.replace(counterInside,''),/<script[^>]*src="https?:/i,url+' extra external script');
+  }
+});
+
+test('public home source, payment demo, FAQ and localized share images are byte-identical to the reviewed baseline',()=>{
+  const pinned = {
+    "src/pages/index.astro":"ba2b6b17d434b26206067c6723922aa3d6f45b4cc9ecd8c46c0827c69cfd1769",
+    "src/pages/en.astro":"8fdf8df836c61447688802c65e01d4117c0c44a4e42a387a276439b7f24d1c01",
+    "src/components/Hero.astro":"714891767087849edecd46c99e307046992f7c2c69870d1097d69a57672b5f9b",
+    "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
+    "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
+    "src/components/home/Landing.astro":"391cfa763c4e6178f5b3d262700d7d2dda7742113ffcc301443c8a23552f16d3",
+    "src/components/home/OfficeGuide.astro":"bf7f216065e6b40e190f5ad5b7c10a75936e0728ec03213fa7660900107c3e74",
+    "src/components/home/Property.astro":"2670c7d985181c7efe9c643caf1dc8f07f394f694b2010d9aeba3359d8ad1bea",
+    "src/components/home/source.ts":"bb2ca43ae0ec75156a214e97c5b767eaccfddea5f0cf2466bd8c0baefe01307d",
+    "src/components/home/questions.ts":"d48e7204661b4ae528f91901052116ecd64bc2159f15b7562ced43d446c3c1d1",
+    "src/styles/landing.css":"995fedbb09d0a0d5f1ba6a84c97e775544e2725691770b88074926d9e2c443ce",
+    "src/styles/theme.css":"b66844ca14f0eaee792f1155e18baf6d2c5bbe64f7a19eb1b818b8b4837ce5c4",
+    "public/qayd-office-ar.png":"ed02bf9e0f42b2baf984b0b2ea1f05c67a77f3954c36f36ebef241ad7431778c",
+    "public/qayd-office-en.png":"faf518d6cd469d9a150cb9f06036717253aee40b4c6c974fc2b73d3630d8795c",
+  };
+  for(const [file,sha] of Object.entries(pinned))
+    assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),sha,file);
+  assert.match(read('index.html'),/إدارة العقارات والعقود والتحصيل/);
 });

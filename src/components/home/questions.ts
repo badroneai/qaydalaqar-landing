@@ -17,7 +17,7 @@ const security = {
   };
 const calendar = {
     q: 'هل يدعم النظام التقويم الهجري؟',
-    a: 'نعم، تظهر مواعيد العقد والدفعات بالتقويمين الهجري والميلادي',
+    a: 'نعم، العقد المستورد من ملف «إيجار» يعرض في جدول دفعاته التاريخ الهجري بجانب الميلادي',
   };
 const ejar = {
     q: 'هل أعيد كتابة بيانات عقد «إيجار»؟',
@@ -49,7 +49,7 @@ export const landingFaqs = [
   team,
   {
     q: 'هل أحتاج خبرة محاسبية لاستخدامه؟',
-    a: 'لا. يرتّب رادار اليوم أولوياتك، ويمكنك تسجيل الدفعات مباشرة من شاشة المتابعة.',
+    a: 'لا. صفحة «اليوم» تعرض ما ينتظر متابعتك، ويمكنك تسجيل الدفعات مباشرة من شاشة المتابعة.',
   },
 ];
 
@@ -58,8 +58,8 @@ export const englishFaqs = [
   { q: 'How much does Qayd cost?', a: 'There is no fee during the current pilot. Pricing will be announced later. Existing users will be informed first, before any commitment.' },
   { q: 'How do I start?', a: 'Select “Create account” and sign up with your email address. You can try recording a sample payment here without an account.' },
   { q: 'Does the payment demo transfer money?', a: 'No. The demo only changes the figures shown on this page. It uses sample data and never charges an account.' },
-  { q: 'Does Qayd support Hijri dates?', a: 'Yes. Lease and payment dates appear in both Hijri and Gregorian.' },
+  { q: 'Does Qayd support Hijri dates?', a: 'Yes. A lease imported from an Ejar file shows Hijri beside Gregorian dates in its payment schedule.' },
   { q: 'Do I need to retype an Ejar lease?', a: 'Upload your Ejar PDF, check the extracted fields and confirm to create a lease and its schedule. Qayd imports the file. There is no automatic connection to Ejar.' },
   { q: 'Can my team use Qayd?', a: 'Not yet. Each office has one account during the pilot. We will announce staff accounts here when they are available.' },
-  { q: 'Do I need accounting experience?', a: 'No. The radar highlights priorities and you can record a payment from its follow-up.' },
+  { q: 'Do I need accounting experience?', a: 'No. The Today page lists what needs follow-up, and you can record a payment from its follow-up.' },
 ];

@@ -73,7 +73,7 @@ const route = (href: string) => !home && href.startsWith('#') ? '/'+href : href;
               <g class="sun-icon"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></g>
             </svg>
           </button>
-          <a class="login" href={login} aria-label={t('تسجيل الدخول','Sign in')}>
+          <a class="login" href={login}>
             <span>{t('تسجيل الدخول','Sign in')}</span><span>{t('دخول','Sign in')}</span>
           </a>
         </div>
@@ -92,7 +92,9 @@ const route = (href: string) => !home && href.startsWith('#') ? '/'+href : href;
       <div>{pages.map(([href,text])=><a href={route(href)} aria-current={section(href)}>{text}</a>)}</div>
       <div class="base">
         <small>© {new Date().getUTCFullYear()} {brand}</small>
+        <small><a href="https://elixar.sa/?utm_source=qaydalaqar.com">{t('من إلكسار الرقمية','By Elixar Digital')}</a></small>
         <a href={'mailto:'+identity.contact} dir="ltr">{identity.contact}</a>
+        <small>{t('مؤسسة الكسار الرقمية · الرقم الوطني الموحد 7008837028','Elixar Digital · Unified National No. 7008837028')}</small>
       </div>
     </footer>
     <script>
