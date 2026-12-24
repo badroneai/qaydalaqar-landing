@@ -92,6 +92,7 @@ const route = (href: string) => !home && href.startsWith('#') ? '/'+href : href;
       <div>{pages.map(([href,text])=><a href={route(href)} aria-current={section(href)}>{text}</a>)}</div>
       <div class="base">
         <small>© {new Date().getUTCFullYear()} {brand}</small>
+        <small><a href="https://elixar.sa/?utm_source=qaydalaqar.com">{t('من إلكسار الرقمية','By Elixar Digital')}</a></small>
         <a href={'mailto:'+identity.contact} dir="ltr">{identity.contact}</a>
       </div>
     </footer>
