@@ -44,7 +44,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "مرجع عملي لصاحب المكتب العقاري: كيف تنظم العقارات والعقود والتحصيل والمستندات والتقارير وذاكرة الفريق داخل دورة تشغيل واحدة.",
     category: "دليل شامل",
-    readingTime: "١٤ دقيقة",
+    readingTime: "14 دقيقة",
     updatedAt: "2026-07-02",
     audience: "أصحاب ومديرو المكاتب العقارية في السعودية",
     keywords: [
@@ -190,7 +190,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "مرجع عملي للمكاتب العقارية يشرح كيف تنظم الاستحقاقات، تقرأ أعمار الديون، تتابع المستأجرين، وتحوّل تقرير التحصيل إلى عمل يومي.",
     category: "دليل شامل",
-    readingTime: "١٢ دقيقة",
+    readingTime: "12 دقيقة",
     updatedAt: "2026-07-02",
     audience: "أصحاب المكاتب ومديرو التحصيل",
     keywords: [
@@ -301,7 +301,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "دليل عملي يشرح كيف يتحول عقد الإيجار من ملف محفوظ إلى جدول استحقاقات، مستندات، متابعات، وتجديدات قابلة للمراجعة.",
     category: "دليل شامل",
-    readingTime: "١٢ دقيقة",
+    readingTime: "12 دقيقة",
     updatedAt: "2026-07-02",
     audience: "فرق العقود ومديرو الأملاك",
     keywords: [
@@ -404,7 +404,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "دليل عملي للمكاتب التي تستخدم Excel أو Google Sheets لإدارة العقارات والتحصيل: ما الجداول المفيدة، أين تظهر المخاطر، وكيف تنتقل إلى نظام دون خسارة بياناتك.",
     category: "دليل شامل",
-    readingTime: "١٣ دقيقة",
+    readingTime: "13 دقيقة",
     updatedAt: "2026-07-02",
     audience: "أصحاب المكاتب العقارية التي بدأت بملفات إكسل",
     keywords: [
@@ -532,7 +532,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "دليل عملي لتحويل المكتب العقاري من متابعة مشتتة بين الدفاتر والجوال إلى دورة تشغيل واضحة تبدأ بالرادار وتنتهي بسجل قابل للمراجعة.",
     category: "تشغيل المكتب",
-    readingTime: "٦ دقائق",
+    readingTime: "6 دقائق",
     updatedAt: "2026-07-02",
     audience: "ملاك ومديرو المكاتب العقارية",
     keywords: ["إدارة مكتب عقاري", "تشغيل مكتب عقاري", "متابعة التحصيل", "قيد العقار"],
@@ -573,9 +573,9 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     slug: "rent-collection-aging-guide",
     title: "دليل أعمار الديون والتحصيل للمكاتب العقارية",
     description:
-      "شرح مبسط لكيفية قراءة المتأخرات حسب العمر، ولماذا يساعد تقسيم ١-٣٠ و٣١-٦٠ و٦١-٩٠ يوماً على ترتيب الأولويات.",
+      "شرح مبسط لكيفية قراءة المتأخرات حسب العمر، ولماذا يساعد تقسيم 1-30 و31-60 و61-90 يوماً على ترتيب الأولويات.",
     category: "التحصيل والتقارير",
-    readingTime: "٧ دقائق",
+    readingTime: "7 دقائق",
     updatedAt: "2026-07-02",
     audience: "المحاسبون ومديرو التحصيل",
     keywords: ["أعمار الديون", "تحصيل الإيجارات", "متأخرات الإيجار", "تقرير التحصيل"],
@@ -590,8 +590,8 @@ export const publicResourceArticles: PublicResourceArticle[] = [
       {
         heading: "قراءة الشرائح",
         body: [
-          "شريحة ١-٣٠ يوماً عادة تعني متابعة سريعة وتذكير واضح. شريحة ٣١-٦٠ يوماً تحتاج مسؤولية أوضح وجدولة متابعة.",
-          "أما ما يتجاوز ٦٠ أو ٩٠ يوماً فيحتاج مراجعة أعمق: هل هناك نزاع، أو ضعف توثيق، أو عقد لم تعد بياناته التشغيلية محدثة؟",
+          "شريحة 1-30 يوماً عادة تعني متابعة سريعة وتذكير واضح. شريحة 31-60 يوماً تحتاج مسؤولية أوضح وجدولة متابعة.",
+          "أما ما يتجاوز 60 أو 90 يوماً فيحتاج مراجعة أعمق: هل هناك نزاع، أو ضعف توثيق، أو عقد لم تعد بياناته التشغيلية محدثة؟",
         ],
       },
       {
@@ -618,7 +618,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "طريقة عملية لاستخدام ملف عقد إيجار كمصدر بداية، مع إبقاء المراجعة البشرية قبل إنشاء السجلات أو جدول الاستحقاقات.",
     category: "عقود الإيجار",
-    readingTime: "٥ دقائق",
+    readingTime: "5 دقائق",
     updatedAt: "2026-07-02",
     audience: "فرق إدخال العقود",
     keywords: ["عقد إيجار PDF", "منصة إيجار", "جدول الاستحقاقات", "مراجعة عقد الإيجار"],
@@ -661,7 +661,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "لماذا يحتاج المكتب العقاري إلى فصل مصروفاته والتزاماته التشغيلية عن حركة العقارات والتحصيل؟",
     category: "دفتر المكتب",
-    readingTime: "٦ دقائق",
+    readingTime: "6 دقائق",
     updatedAt: "2026-07-02",
     audience: "ملاك المكاتب والمحاسبون",
     keywords: ["دفتر المكتب", "مصروفات المكتب العقاري", "إيرادات المكتب", "التزامات تشغيلية"],
@@ -704,7 +704,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "دليل لبناء ذاكرة تشغيلية تحفظ الملاحظات المهمة عن العملاء والعقارات والمتابعات دون الاعتماد على أشخاص بعينهم.",
     category: "الذاكرة والمتابعات",
-    readingTime: "٦ دقائق",
+    readingTime: "6 دقائق",
     updatedAt: "2026-07-02",
     audience: "فرق التشغيل وخدمة العملاء",
     keywords: ["ذاكرة المكتب", "إدارة المعرفة", "متابعة العملاء", "ملاحظات المكتب العقاري"],
@@ -747,7 +747,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "خريطة عملية للتقارير التي تفيد المكتب العقاري: التدفق النقدي، نسبة التحصيل، أعمار الديون، وملخص العقار.",
     category: "التقارير",
-    readingTime: "٧ دقائق",
+    readingTime: "7 دقائق",
     updatedAt: "2026-07-02",
     audience: "ملاك المكاتب ومديرو التشغيل",
     keywords: ["تقارير عقارية", "تقرير التدفق النقدي", "نسبة التحصيل", "ملخص العقار"],
@@ -790,7 +790,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "قائمة عملية مختصرة تساعد صاحب المكتب على بدء اليوم بترتيب واضح: رادار، متأخرات، عقود، متابعات، ومستندات تحتاج إجراء.",
     category: "تشغيل المكتب",
-    readingTime: "٥ دقائق",
+    readingTime: "5 دقائق",
     updatedAt: "2026-07-02",
     audience: "أصحاب المكاتب ومديرو التشغيل",
     keywords: ["قائمة تشغيل مكتب عقاري", "إدارة يومية للمكتب", "مهام المكتب العقاري", "رادار عقاري"],
@@ -833,7 +833,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "دليل لوضع طريقة متابعة واضحة للمستأجرين: متى تتواصل، ماذا تسجل، وكيف تمنع تضارب الرسائل بين أعضاء الفريق.",
     category: "الذاكرة والمتابعات",
-    readingTime: "٦ دقائق",
+    readingTime: "6 دقائق",
     updatedAt: "2026-07-02",
     audience: "فرق التحصيل وخدمة العملاء",
     keywords: ["متابعة المستأجرين", "سياسة تحصيل الإيجار", "إدارة المتابعات", "تواصل المستأجر"],
@@ -876,7 +876,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "خطوات عملية لمراجعة العقود قبل انتهائها: التذكير، قرار التجديد، تعديل البيانات، وربط المستندات والمتابعات.",
     category: "عقود الإيجار",
-    readingTime: "٦ دقائق",
+    readingTime: "6 دقائق",
     updatedAt: "2026-07-02",
     audience: "مديرو العقارات وفرق العقود",
     keywords: ["تجديد عقد الإيجار", "انتهاء عقد إيجار", "إدارة عقود الإيجار", "متابعة العقود"],
@@ -919,7 +919,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "دليل عملي لترتيب العقود والخطابات والمرفقات داخل المكتب بحيث تكون قابلة للبحث والرجوع عند الحاجة.",
     category: "المستندات",
-    readingTime: "٦ دقائق",
+    readingTime: "6 دقائق",
     updatedAt: "2026-07-02",
     audience: "فرق الإدارة والأرشفة",
     keywords: ["أرشيف مستندات عقارية", "حفظ العقود", "مستندات المكتب العقاري", "تنظيم الملفات"],
@@ -962,7 +962,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "طريقة مبسطة لتصنيف مصروفات المكتب والتزاماته حتى يعرف صاحب المكتب تكلفة التشغيل الفعلية.",
     category: "دفتر المكتب",
-    readingTime: "٥ دقائق",
+    readingTime: "5 دقائق",
     updatedAt: "2026-07-02",
     audience: "أصحاب المكاتب والمحاسبون",
     keywords: ["مصروفات المكتب العقاري", "تصنيف المصروفات", "دفتر المكتب", "التزامات المكتب"],
@@ -1005,7 +1005,7 @@ export const publicResourceArticles: PublicResourceArticle[] = [
     description:
       "دليل لصياغة تقرير شهري واضح للمالك يشرح التحصيل، المصروفات، المتأخرات، والملاحظات التشغيلية المهمة.",
     category: "التقارير",
-    readingTime: "٦ دقائق",
+    readingTime: "6 دقائق",
     updatedAt: "2026-07-02",
     audience: "مديرو الأملاك والتشغيل",
     keywords: ["تقرير المالك", "تقرير عقار شهري", "إدارة أملاك", "تحصيل الإيجارات"],

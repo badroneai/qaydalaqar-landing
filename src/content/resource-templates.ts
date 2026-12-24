@@ -32,7 +32,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
     category: 'التحصيل',
     relatedTopicSlug: 'collection',
     updatedAt: '2026-07-02',
-    readingTime: '٨ دقائق',
+    readingTime: '8 دقائق',
     audience: 'مديرو التحصيل وخدمة العملاء',
     keywords: ['قالب سياسة تحصيل', 'تحصيل الإيجارات', 'متابعة المستأجرين', 'متأخرات الإيجار'],
     summary:
@@ -57,9 +57,9 @@ export const publicResourceTemplates: ResourceTemplate[] = [
         rows: [
           'قبل الاستحقاق: تذكير مبكر إذا كان العقد أو العميل يحتاج ذلك.',
           'يوم الاستحقاق: مراجعة السجل والتأكد هل دُفعت الدفعة أم لا.',
-          '١-٧ أيام تأخير: تواصل هادئ وتسجيل الرد والخطوة التالية.',
-          '٨-٣٠ يوم تأخير: متابعة بمسؤول واضح وتاريخ مراجعة قريب.',
-          'أكثر من ٣٠ يوم: مراجعة سبب التأخر وتحديد قرار إداري أو تصعيد.',
+          '1-7 أيام تأخير: تواصل هادئ وتسجيل الرد والخطوة التالية.',
+          '8-30 يوم تأخير: متابعة بمسؤول واضح وتاريخ مراجعة قريب.',
+          'أكثر من 30 يوم: مراجعة سبب التأخر وتحديد قرار إداري أو تصعيد.',
         ],
       },
       {
@@ -96,7 +96,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
     category: 'التقارير',
     relatedTopicSlug: 'reports',
     updatedAt: '2026-07-02',
-    readingTime: '٧ دقائق',
+    readingTime: '7 دقائق',
     audience: 'مديرو الأملاك والمكاتب العقارية',
     keywords: ['قالب تقرير مالك', 'تقرير عقار شهري', 'تقرير تحصيل', 'إدارة أملاك'],
     summary:
@@ -159,7 +159,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
     category: 'عقود الإيجار',
     relatedTopicSlug: 'leases',
     updatedAt: '2026-07-02',
-    readingTime: '٦ دقائق',
+    readingTime: '6 دقائق',
     audience: 'فرق العقود وإدارة الأملاك',
     keywords: ['قائمة تجديد عقد إيجار', 'تجديد الإيجار', 'إدارة عقود الإيجار', 'عقد إيجار'],
     summary:
@@ -209,11 +209,11 @@ export const publicResourceTemplates: ResourceTemplate[] = [
     slug: 'daily-office-opening-checklist-template',
     title: 'قائمة افتتاح يوم المكتب العقاري',
     description:
-      'قائمة قصيرة لأول ٣٠ دقيقة في يوم المكتب: رادار، متأخرات، عقود، متابعات، ومستندات تحتاج إجراء.',
+      'قائمة قصيرة لأول 30 دقيقة في يوم المكتب: رادار، متأخرات، عقود، متابعات، ومستندات تحتاج إجراء.',
     category: 'تشغيل المكتب',
     relatedTopicSlug: 'operations',
     updatedAt: '2026-07-02',
-    readingTime: '٥ دقائق',
+    readingTime: '5 دقائق',
     audience: 'أصحاب المكاتب ومديرو التشغيل',
     keywords: ['قائمة تشغيل يومية', 'تشغيل مكتب عقاري', 'مهام المكتب العقاري', 'رادار يومي'],
     summary:
@@ -225,7 +225,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
     ],
     blocks: [
       {
-        heading: 'أول ١٠ دقائق',
+        heading: 'أول 10 دقائق',
         rows: [
           'راجع الدفعات المتأخرة الجديدة.',
           'راجع العقود القريبة من الانتهاء.',
@@ -233,7 +233,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
         ],
       },
       {
-        heading: 'الدقائق ١٠-٢٠',
+        heading: 'الدقائق 10-20',
         rows: [
           'حوّل البنود المهمة إلى متابعات لها مسؤول.',
           'حدد أول ثلاث أولويات في اليوم.',
@@ -241,7 +241,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
         ],
       },
       {
-        heading: 'الدقائق ٢٠-٣٠',
+        heading: 'الدقائق 20-30',
         rows: [
           'وزع المسؤوليات على الفريق.',
           'اكتب ملاحظة قصيرة عن أي سياق مهم.',
@@ -264,7 +264,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
     category: 'المستندات',
     relatedTopicSlug: 'documents-memory',
     updatedAt: '2026-07-02',
-    readingTime: '٦ دقائق',
+    readingTime: '6 دقائق',
     audience: 'فرق الإدارة والأرشفة',
     keywords: ['أرشفة مستندات عقارية', 'تسمية الملفات', 'حفظ العقود', 'مستندات المكتب العقاري'],
     summary:
@@ -279,7 +279,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
         heading: 'صيغة التسمية المقترحة',
         rows: [
           'نوع المستند - اسم العقار أو الوحدة - الطرف المرتبط - التاريخ.',
-          'مثال: عقد إيجار - عمارة السلام شقة ٤ - أحمد محمد - 2026-07-02.',
+          'مثال: عقد إيجار - عمارة السلام شقة 4 - أحمد محمد - 2026-07-02.',
           'مثال: إثبات دفع - فيلا النخيل - خالد عبدالله - 2026-07-02.',
         ],
       },
@@ -318,7 +318,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
     category: 'دفتر المكتب',
     relatedTopicSlug: 'office-ledger',
     updatedAt: '2026-07-02',
-    readingTime: '٦ دقائق',
+    readingTime: '6 دقائق',
     audience: 'أصحاب المكاتب والمحاسبون',
     keywords: ['مصروفات المكتب العقاري', 'دفتر المكتب', 'مراجعة مصروفات', 'التزامات المكتب'],
     summary:
@@ -343,7 +343,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
       {
         heading: 'مراجعة الالتزامات',
         rows: [
-          'اشتراكات قادمة خلال ٣٠ يوماً.',
+          'اشتراكات قادمة خلال 30 يوماً.',
           'فواتير خدمات لم تسدد بعد.',
           'التزامات دورية لا تظهر داخل عقود الإيجار.',
           'أي بند متكرر يحتاج ميزانية شهرية ثابتة.',
@@ -374,7 +374,7 @@ export const publicResourceTemplates: ResourceTemplate[] = [
     category: 'تشغيل المكتب',
     relatedTopicSlug: 'operations',
     updatedAt: '2026-07-02',
-    readingTime: '٨ دقائق',
+    readingTime: '8 دقائق',
     audience: 'أصحاب المكاتب التي تعتمد على Excel أو Google Sheets',
     keywords: ['ملف إكسل عقاري', 'تنظيف بيانات العقارات', 'ترحيل بيانات الإكسل', 'بديل الإكسل'],
     summary:
