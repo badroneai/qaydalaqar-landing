@@ -148,7 +148,8 @@ test('public landing keeps the exact one-account boundary in all four internal p
   assert.match(features,/دون ربط آلي بمنصة إيجار/);
   assert.match(features,/تراجع بياناته ومواعيد السداد قبل الحفظ/);
   assert.match(features,/من الاستفسار إلى المعاينة في سجل واحد/);
-  assert.match(contact,/خلال يوم عمل واحد/);
+  assert.match(contact,/نرد خلال 7 أيام/);
+  assert.doesNotMatch(contact,/يوم عمل واحد|privacy@/);
   assert.match(contact,/تجنّب إرفاق العقود أو بيانات المستأجرين/);
   assert.match(contact,/info@qaydalaqar\.com/);
 });
@@ -158,7 +159,7 @@ test('contact page puts one mailto address beside each of the five matters',()=>
   const rows=[...list.matchAll(/<li\b[^>]*>\s*<span\b[^>]*>([^<]+)<\/span>\s*<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([,matter,href,text])=>[matter,href,text]);
   assert.deepEqual(rows,[
     ['الأسئلة العامة','info'],['طلب التجربة والاشتراك','sales'],['دعم المكاتب المشتركة','support'],
-    ['الفواتير والسداد','billing'],['البيانات والخصوصية','privacy'],
+    ['الفواتير والسداد','billing'],['البيانات والخصوصية','info'],
   ].map(([matter,box])=>[matter,`mailto:${box}@qaydalaqar.com`,`${box}@qaydalaqar.com`]));
 });
 
