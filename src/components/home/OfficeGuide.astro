@@ -6,23 +6,23 @@ interface Props { lang: Language }
 const t = localize(Astro.props.lang);
 const chapters = [
   {
-    name: t('راجع بيانات العقد','Review the lease'),
-    body: t('ارفع ملف PDF من «إيجار». قارن قيمة العقد والمواعيد بالأصل قبل اعتماد الجدول. الاستيراد من الملف، دون ربط آلي بالمنصة.',
-            'Upload the PDF and check the amounts and dates against the original before confirming. There is no automatic Ejar connection.'),
+    name: t('ما الذي يقرؤه قيد من العقد؟','Which details come from the lease?'),
+    body: t('ارفع عقد «إيجار» بصيغة PDF ليقرأ قيد اسم المستأجر ورقم جواله وقيمة الإيجار ومواعيد السداد، ثم راجع ما قرأه قبل الحفظ. الاستيراد من الملف دون ربط آلي بمنصة إيجار',
+            'Review the tenant’s name, mobile number, rent and payment schedule extracted from the PDF before saving. There is no automatic Ejar connection.'),
     link: '/resources/ejar-contract-import-review/',
     action: t('دليل مراجعة العقد', 'Lease review guide (AR)'),
   },
   {
-    name: t('حدّد من يتابع الدفعة','Assign the follow-up'),
-    body: t('يشير رادار اليوم إلى الدفعات المتأخرة والعقود القريبة من الانتهاء. حدّد مسؤول المتابعة وسجّل ما دار مع المستأجر.',
-            'The daily radar flags overdue rent and expiring leases. Assign a team member and record the conversation with the tenant.'),
+    name: t('ما الذي ينتظرك اليوم؟','What needs your attention today?'),
+    body: t('افتح قائمة اليوم لمعرفة الدفعات المتأخرة والعقود التي قاربت نهايتها، ثم أنشئ متابعة وسجّل ما دار مع المستأجر وتاريخ وعده بالسداد',
+            'The daily radar flags overdue rent and expiring leases. Create a follow-up, then record the conversation with the tenant and the promised payment date.'),
     link: '/resources/daily-real-estate-office-checklist/',
     action: t('قائمة مهام المكتب اليومية', 'Daily office checklist (AR)'),
   },
   {
-    name: t('اعرف ما حصّلته من كل عقار','Check collections by property'),
-    body: t('قارن ما استحقّ بما وصلك، وراجع التدفق النقدي لكل عقار. يحتفظ المكتب بمصروفاته والتزاماته في دفتر مستقل.',
-            'Compare amounts due and received, and check each property’s cash flow. Office expenses and commitments have their own ledger.'),
+    name: t('كم حصّلت من هذا العقد؟','How much rent have you collected?'),
+    body: t('قارن ما استلمته بقيمة العقد، ثم افتح تقرير العقار لمراجعة دفعات وحداته ومصروفاته. تبقى نفقات المكتب في دفتر مستقل',
+            'Compare rent received with the lease value, then review payments and costs by property. Office expenses stay in a separate ledger.'),
     link: '/resources/office-ledger-vs-property-ledger/',
     action: t('دليل حسابات العقار والمكتب', 'Property and office ledgers (AR)'),
   },
@@ -32,7 +32,7 @@ const chapters = [
   <div class="frame guide">
     <div class="chapters">
       <p class="kicker">{t('كيف يعمل قيد؟','How Qayd works')}</p>
-      <h2 id="process">{t('بعد رفع العقد،','After the upload,')}<br/>{t('ما الخطوة التالية؟','what comes next?')}</h2>
+      <h2 id="process">{t('عقد الوحدة 302','Unit 302')}<br/>{t('داخل قيد','inside Qayd')}</h2>
       {chapters.map(({name,body,link,action},i)=>
         <div class="chapter">
           <h3><button class="chapter-switch" aria-expanded={String(i===0)} aria-disabled={String(i===0)} aria-controls={'step'+i} type="button"><bdi dir="ltr">0{i+1}</bdi>{name}<i aria-hidden="true"></i></button></h3>
@@ -48,6 +48,8 @@ const chapters = [
           <span>{t('المبنى 12   /   الوحدة 302','Building 12   /   Unit 302')}</span>
           <div class="study-panel">
             <h3>{t('مراجعة عقد الإيجار','Lease review')}</h3>
+            <div class="line"><span>{t('المستأجر','Tenant')}</span><b>{t('سالم ناصر','Salem Nasser')}</b></div>
+            <div class="line"><span>{t('رقم الجوال','Mobile')}</span><bdi dir="ltr">05• ••• ••42</bdi></div>
             <div class="line"><span>{t('قيمة العقد','Lease value')}</span><b><CurrencyAmount value="18,000"/></b></div>
             <div class="line"><span>{t('دورة السداد','Payment cycle')}</span><b>{t('ربع سنوية','Quarterly')}</b></div>
             <div class="line"><span>{t('عدد الدفعات','Instalments')}</span><b>4</b></div>
@@ -56,16 +58,16 @@ const chapters = [
           <div class="study-panel" hidden>
             <h3>{t('متابعة القسط الثالث','Instalment 3')}</h3>
             <div class="line"><span>{t('تاريخ الاستحقاق','Due date')}</span><bdi dir="ltr">15/12/2026</bdi></div>
-            <div class="line"><span>{t('الحالة','Status')}</span><b>{t('متأخر يومين','2 days late')}</b></div>
-            <div class="line"><span>{t('المسؤول','Assigned to')}</span><b>{t('محاسب المكتب','Accountant')}</b></div>
+            <div class="line"><span>{t('الحالة','Status')}</span><b data-guide="status">{t('متأخر','Overdue')}</b></div>
+            <div class="line"><span>{t('وعد بالسداد','Promised payment')}</span><bdi dir="ltr">20/12/2026</bdi></div>
             <div class="result">{t('المطلوب صباحًا','Due this morning')}<b><CurrencyAmount value="4,500"/></b></div>
           </div>
           <div class="study-panel" hidden>
-            <h3>{t('نهاية يوم التحصيل','End of day')}</h3>
-            <div class="line"><span>{t('إجمالي المحصّل','Total received')}</span><b><CurrencyAmount value="13,500"/></b></div>
-            <div class="line"><span>{t('المتأخرات','Overdue')}</span><b><CurrencyAmount value="0"/></b></div>
-            <div class="line"><span>{t('الدفعة المقبلة','Next instalment')}</span><bdi dir="ltr">15/03/2027</bdi></div>
-            <div class="result">{t('نسبة التحصيل','Lease collected')}<bdi dir="ltr">75%</bdi></div>
+            <h3>{t('تحصيل العقد حتى الآن','Lease payments to date')}</h3>
+            <div class="line"><span>{t('إجمالي المحصّل','Total received')}</span><b data-money="total"><CurrencyAmount value="9,000"/></b></div>
+            <div class="line"><span>{t('المتبقي من القسط','Instalment balance')}</span><b data-money="due"><CurrencyAmount value="4,500"/></b></div>
+            <div class="line"><span>{t('موعد القسط الرابع','Instalment 4 due')}</span><bdi dir="ltr">15/03/2027</bdi></div>
+            <div class="result">{t('نسبة التحصيل','Lease collected')}<bdi dir="ltr" data-guide="rate">50%</bdi></div>
           </div>
         </div>
       </div>

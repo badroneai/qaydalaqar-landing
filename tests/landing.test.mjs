@@ -47,7 +47,7 @@ for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
       if (link.startsWith('/')) assert.ok(existsSync(join('dist', link, 'index.html')), link);
       if (link.startsWith('#')) assert.ok(html.includes('id="' + link.slice(1) + '"'), link);
     }
-    assert.match(html, lang === 'ar' ? /بيانات افتراضية/ : /Sample data/);
+    assert.match(html, lang === 'ar' ? /بيانات تجريبية/ : /Sample data/);
     assert.match(html, lang === 'ar' ? /خلال مرحلة الإطلاق التجريبي الحالية الاستخدام متاح بلا رسوم/ : /no fee during the current pilot/);
     assert.match(html, lang === 'ar' ? /الأسعار تُعلن لاحقاً/ : /Pricing will be announced later/);
     assert.match(html, lang === 'ar' ? /دون ربط آلي/ : /no automatic Ejar connection/);
@@ -99,4 +99,14 @@ test('every number on every page is written in Latin digits', () => {
 test('the mark used by the sign-in emails is served as a PNG', () => {
   const file = readFileSync(join('dist', 'email', 'qayd-mark.png'));
   assert.equal(file.subarray(1, 4).toString(), 'PNG');
+});
+
+// Not in the product yet: staff accounts (one account per office), choosing a follow-up date, a follow-up that closes itself on payment.
+// Change this test in the release that ships one of them.
+test('the homepage never promises what the product does not do yet', () => {
+  for (const file of ['dist/index.html', 'dist/en/index.html']) {
+    const html = readFileSync(file, 'utf8');
+    assert.doesNotMatch(html, /دوره في المكتب|أسند المتابعة|محاسب المكتب|المسؤول عن كل متابعة|موعد كل متابعة|موعد الاتصال|انتهت المتابعة(?!؟)/);
+    assert.doesNotMatch(html, /assign roles|Assign a team member|office accountant|Assigned to|follow-up date|time to call/i);
+  }
 });
