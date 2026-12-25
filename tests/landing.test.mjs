@@ -238,7 +238,7 @@ test('public home source, payment demo, FAQ and localized share images are byte-
     "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
     "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
     "src/components/home/Landing.astro":"8483a37becbaa77695859fb812b7e7114115b0fafa5e5c0bd60121096d722196",
-    "src/components/home/OfficeGuide.astro":"349f18d38b30ecdab6db9365006aac105168fa939c0cc28d5f2ab5b154d08d05",
+    "src/components/home/OfficeGuide.astro":"3bea8e0338c8ec18f81f449942d5d3eaeef98caa13044e705e6dcb2dc1135713",
     "src/components/home/Property.astro":"2670c7d985181c7efe9c643caf1dc8f07f394f694b2010d9aeba3359d8ad1bea",
     "src/components/home/source.ts":"bb2ca43ae0ec75156a214e97c5b767eaccfddea5f0cf2466bd8c0baefe01307d",
     "src/components/home/questions.ts":"57b287730b01e3c948f18b3c53059df16d257d68791e4a3bf0a886895702b77e",

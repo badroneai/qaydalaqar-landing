@@ -7,22 +7,22 @@ const t = localize(Astro.props.lang);
 const chapters = [
   {
     name: t('استيراد عقد «إيجار»','Importing an Ejar lease'),
-    body: t('إذا كان رفع الملفات متاحًا لمكتبك، فارفع عقد «إيجار» بصيغة PDF لتعبئة البيانات المقروءة منه. راجعها وأكمل الناقص قبل الحفظ.',
-            'If file upload is enabled for your office, upload your Ejar PDF and Qayd reads what it can. Check it, complete what is missing, and save.'),
+    body: t('ارفع ملف عقد «إيجار» وراجع بياناته، بدل كتابتها من جديد. يعمل هذا إذا كان رفع الملفات متاحًا لمكتبك.',
+            'Upload the Ejar lease file and check its details instead of typing them again. This works where file upload is enabled for your office.'),
     link: '/resources/ejar-contract-import-review/',
     action: t('دليل مراجعة العقد', 'Lease review guide (AR)'),
   },
   {
     name: t('صفحة «اليوم»','The Today page'),
-    body: t('تعرض لك الصفحة الدفعات المتأخرة والعقود التي قاربت الانتهاء. دوّن اتصالك بالمستأجر في سجل المتابعة.',
-            'The Today page shows overdue payments and leases near their end. Create a follow-up there and write what was said with the tenant and when they promised to pay.'),
+    body: t('تعرف من تأخر ومنذ كم يوم، فتبدأ بالأقدم. وترى العقود التي تنتهي خلال 30 يومًا.',
+            'Know who is late and by how many days, and start with the oldest. See which leases end in the next 30 days.'),
     link: '/resources/daily-real-estate-office-checklist/',
     action: t('قائمة مهام المكتب اليومية', 'Daily office checklist (AR)'),
   },
   {
     name: t('المحصّل من العقد','Collected from the lease'),
-    body: t('قارن المبلغ المحصّل بقيمة العقد، أو افتح تقرير العقار. مصروفات مكتبك في دفتر مستقل.',
-            'Compare rent received with the lease value, then review payments and costs by property. Office expenses stay in a separate ledger.'),
+    body: t('رصيد المستأجر يُحدَّث مع كل دفعة، ولو سدّد القسط على مرات. ومصروفات مكتبك في دفتر مستقل.',
+            'The balance updates with each payment, even when an instalment is paid in parts. Office expenses stay in a separate ledger.'),
     link: '/resources/office-ledger-vs-property-ledger/',
     action: t('دليل حسابات العقار والمكتب', 'Property and office ledgers (AR)'),
   },
