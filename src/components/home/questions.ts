@@ -17,7 +17,7 @@ const calendar = {
   };
 const ejar = {
     q: 'هل أعيد كتابة بيانات عقد «إيجار»؟',
-    a: 'إن كان رفع الملفات متاحًا لمكتبك، فارفع ملف العقد بصيغة PDF وصحّح ما استخرجه قيد قبل التأكيد. وإلا فأدخل بيانات العقد بيدك. الاستيراد من الملف دون ربط آلي بمنصة إيجار',
+    a: 'إن كان رفع الملفات متاحًا لمكتبك، فارفع عقد «إيجار» بصيغة PDF، ويقرأ قيد ما يستطيع من بياناته. راجعها وأكمل الناقص، ثم احفظ. وإلا فأدخل بيانات العقد بيدك. الاستيراد من الملف دون ربط آلي بمنصة إيجار',
   };
 const team = {
     q: 'هل يعمل عليه أكثر من شخص في المكتب؟',
@@ -53,7 +53,7 @@ export const englishFaqs = [
   { q: 'How do I start?', a: 'Select “Create account” and sign up with your email address. You can try recording a sample payment here without an account.' },
   { q: 'Does the payment demo transfer money?', a: 'No. The demo only changes the figures shown on this page. It uses sample data and never charges an account.' },
   { q: 'Does Qayd support Hijri dates?', a: 'Yes. Where file upload is enabled for your office, a lease imported from an Ejar file shows Hijri beside Gregorian dates in its payment schedule when the file provides them.' },
-  { q: 'Do I need to retype an Ejar lease?', a: 'If file upload is enabled for your office, upload your Ejar PDF, check the extracted fields and confirm. Otherwise, enter the lease by hand. There is no automatic connection to Ejar.' },
+  { q: 'Do I need to retype an Ejar lease?', a: 'If file upload is enabled for your office, upload your Ejar PDF and Qayd reads what it can. Check it, complete what is missing, and save. Otherwise, enter the lease by hand. There is no automatic connection to Ejar.' },
   { q: 'Can my team use Qayd?', a: 'Each office currently has one account. We will announce staff accounts here when they are available.' },
   { q: 'Do I need accounting experience?', a: 'No. The Today page lists what needs follow-up, and you can record a payment from its follow-up.' },
 ];
