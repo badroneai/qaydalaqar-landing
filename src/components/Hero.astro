@@ -12,19 +12,19 @@ const steps = [
   {
     time:'08:00', name:t('الصباح','Morning'), paid:0, label:t('متأخر','Overdue'),
     title:t('دفعة متأخرة','The unit 302 instalment over one day'),
-    detail:t('القسط متأخر يومين، وتاريخ الوعد بالسداد مسجّل في المتابعة.', 'Rent is two days overdue, so it appears on today’s list. You call the tenant and record the promised payment date.'),
+    detail:t('تأخر القسط يومين، ووعد المستأجر بالسداد.', 'Rent is two days overdue, so it appears on today’s list. You call the tenant and record the promised payment date.'),
     action:pay(partial),
   },
   {
     time:'12:00', name:t('الظهر','Midday'), paid:partial, label:t('جزئي','Partial'),
     title:t('دفعة جزئية','Is the follow-up finished?'),
-    detail:t('تسجيل جزء من القسط، والمتابعة مفتوحة حتى اكتمال السداد.', 'You record the first payment. It covers part of the instalment, so the instalment stays on your list.'),
+    detail:t('دفع المستأجر ' + fmt(partial) + ' ريال من ' + fmt(due) + ' ريال.', 'You record the first payment. It covers part of the instalment, so the instalment stays on your list.'),
     action:pay(due-partial),
   },
   {
     time:'16:00', name:t('العصر','Afternoon'), paid:due, label:t('مدفوع','Paid'),
     title:t('سداد مكتمل','The instalment is paid in full'),
-    detail:t('القسط مسدد، والدفعتان في سجل العقد.', 'The balance is paid. The instalment leaves the overdue list and both entries remain on the lease.'),
+    detail:t('تجد الدفعتين في سجل العقد.', 'The balance is paid. The instalment leaves the overdue list and both entries remain on the lease.'),
     action:t('أعد التجربة','Replay the example'),
   },
 ];

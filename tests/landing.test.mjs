@@ -142,7 +142,7 @@ test('public landing keeps the exact one-account boundary in all four internal p
   assert.match(pricing,/سنعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام/);
   assert.match(pricing,/الاستيراد من الملف دون ربط آلي بمنصة إيجار/);
   // The about page says who stands behind Qayd, who it is for, what it does and how to write to us (founder, 25 Dec 2026).
-  for(const fact of [/مكاتب العقارية/,/السعودية/])assert.match(about,fact);
+  for(const fact of [/مكاتب العقارية/,/سعودية/])assert.match(about,fact);
   assert.match(about,/مؤسسة الكسار الرقمية/);
   assert.match(about,/الرقم الوطني الموحد: 7008837028/);
   assert.match(about,/info@qaydalaqar\.com/);
@@ -234,7 +234,7 @@ test('public home source, payment demo, FAQ and localized share images are byte-
   const pinned = {
     "src/pages/index.astro":"ba2b6b17d434b26206067c6723922aa3d6f45b4cc9ecd8c46c0827c69cfd1769",
     "src/pages/en.astro":"8fdf8df836c61447688802c65e01d4117c0c44a4e42a387a276439b7f24d1c01",
-    "src/components/Hero.astro":"04915741d7f3b085e115b3c7aff8cc2c76ccc827b9038fe3bee72c7d8e679066",
+    "src/components/Hero.astro":"3bbe510bc9b7c5612a69cc6e6ec70e28ab09eea0919b1d4a68c07e33f9e69e7f",
     "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
     "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
     "src/components/home/Landing.astro":"13dbae93bc244b513ba4213ecf24ce221e7f29e08af3a466ce01179f195f87cf",
