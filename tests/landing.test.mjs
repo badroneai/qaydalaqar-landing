@@ -251,3 +251,16 @@ test('public home source, payment demo, FAQ and localized share images are byte-
     assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),sha,file);
   assert.match(read('index.html'),/إدارة العقارات والعقود والتحصيل/);
 });
+
+test('the about page has an English twin that states the same facts',()=>{
+  const ar=read(join('about','index.html')),en=read(join('en','about','index.html'));
+  assert.ok(en.includes('<html lang="en" dir="ltr"'));
+  for(const page of [ar,en]){
+    assert.match(page,/hreflang="ar" href="https:\/\/qaydalaqar\.com\/about"/);
+    assert.match(page,/hreflang="en" href="https:\/\/qaydalaqar\.com\/en\/about"/);
+    for(const fact of ['7008837028','info@qaydalaqar.com','30'])assert.ok(mainInside(page).includes(fact),fact);
+    assert.equal(page.match(/<h3\b/g)?.length,5);
+  }
+  assert.doesNotMatch(mainInside(en),/[\u0621-\u064a]/,'no Arabic left in the English page');
+  assert.ok(linkInside(ar).includes('/en/about')&&linkInside(en).includes('/about'),'the language link opens the same page');
+});

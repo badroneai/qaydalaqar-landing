@@ -1,12 +1,15 @@
 ---
 import { capabilities } from '../config/site';
-import { signup } from './home/source';
+import { signup, localize, type Language } from './home/source';
+interface Props { lang?: Language }
+const { lang='ar' } = Astro.props;
+const t = localize(lang);
 ---
 <section class="frame access" hidden={!capabilities.showSignupPanel}>
   <div>
-    <p class="kicker">إطلاق تجريبي</p>
-    <h2>ابدأ مع قيد العقار</h2>
-    <p>الاستخدام مجاني خلال الإطلاق التجريبي. نعلن الأسعار لاحقًا، ونبلغ المستخدمين الحاليين أولًا قبل أي التزام.</p>
+    <p class="kicker">{t('إطلاق تجريبي','Pilot access')}</p>
+    <h2>{t('ابدأ مع قيد العقار','Start with Qayd Al-Aqar')}</h2>
+    <p>{t('الاستخدام مجاني خلال الإطلاق التجريبي. نعلن الأسعار لاحقًا، ونبلغ المستخدمين الحاليين أولًا قبل أي التزام.','Qayd is free during the pilot. We will announce prices later and tell existing users first, before any commitment.')}</p>
   </div>
-  <a class="primary" href={signup}>أنشئ حساب مكتبك <span aria-hidden="true">←</span></a>
+  <a class="primary" href={signup}>{t('أنشئ حساب مكتبك','Create account')} <span aria-hidden="true">{t('←','→')}</span></a>
 </section>
