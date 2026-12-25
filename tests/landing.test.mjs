@@ -240,7 +240,7 @@ test('public home source, payment demo, FAQ and localized share images are byte-
     "src/components/home/OfficeGuide.astro":"9265658e1a1d29843be506004d83eaffef2b2bc92628308f1a23b8a65389e02a",
     "src/components/home/Property.astro":"2670c7d985181c7efe9c643caf1dc8f07f394f694b2010d9aeba3359d8ad1bea",
     "src/components/home/source.ts":"bb2ca43ae0ec75156a214e97c5b767eaccfddea5f0cf2466bd8c0baefe01307d",
-    "src/components/home/questions.ts":"b982aaa645e244ef9667c5c49678a7a5bf1ee2ee7046ab49f664fe2e1027885d",
+    "src/components/home/questions.ts":"6d2a397c08d3a6ebd088237afec370cb2129664b00ff3ccd116f6d0e3caa23ba",
     "src/styles/landing.css":"abf70448b38bff127fe45faf255dc550e469a9955e30eeba084e9fd48b468949",
     "src/styles/theme.css":"b66844ca14f0eaee792f1155e18baf6d2c5bbe64f7a19eb1b818b8b4837ce5c4",
     "public/qayd-office-ar.png":"4bcf85e0af09e0df125573eab3ba5713c1c8ad266dadb79e9ba7b9e36fdbd38e",
