@@ -233,18 +233,18 @@ test('public home source, payment demo, FAQ and localized share images are byte-
   const pinned = {
     "src/pages/index.astro":"ba2b6b17d434b26206067c6723922aa3d6f45b4cc9ecd8c46c0827c69cfd1769",
     "src/pages/en.astro":"8fdf8df836c61447688802c65e01d4117c0c44a4e42a387a276439b7f24d1c01",
-    "src/components/Hero.astro":"ad784b67ce2ffd4a0fb8eeab2c9b6134250425ddd4532bdc10305dca36f6b90f",
+    "src/components/Hero.astro":"1a7c761ec349c1ffdea28d6f990358c8bd68716ffb2097c5d4bcba2c050b0d79",
     "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
     "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
-    "src/components/home/Landing.astro":"391cfa763c4e6178f5b3d262700d7d2dda7742113ffcc301443c8a23552f16d3",
-    "src/components/home/OfficeGuide.astro":"bf7f216065e6b40e190f5ad5b7c10a75936e0728ec03213fa7660900107c3e74",
+    "src/components/home/Landing.astro":"62aa27f8745578a8092fbedc8441c83a75d4b9c01516e39485854cf31da9c92f",
+    "src/components/home/OfficeGuide.astro":"9265658e1a1d29843be506004d83eaffef2b2bc92628308f1a23b8a65389e02a",
     "src/components/home/Property.astro":"2670c7d985181c7efe9c643caf1dc8f07f394f694b2010d9aeba3359d8ad1bea",
     "src/components/home/source.ts":"bb2ca43ae0ec75156a214e97c5b767eaccfddea5f0cf2466bd8c0baefe01307d",
-    "src/components/home/questions.ts":"431ff9b17dfe479657b1bfc872f89d539a830b3c0ef886a739f4d86e62aeeaa3",
+    "src/components/home/questions.ts":"b982aaa645e244ef9667c5c49678a7a5bf1ee2ee7046ab49f664fe2e1027885d",
     "src/styles/landing.css":"abf70448b38bff127fe45faf255dc550e469a9955e30eeba084e9fd48b468949",
     "src/styles/theme.css":"b66844ca14f0eaee792f1155e18baf6d2c5bbe64f7a19eb1b818b8b4837ce5c4",
-    "public/qayd-office-ar.png":"ed02bf9e0f42b2baf984b0b2ea1f05c67a77f3954c36f36ebef241ad7431778c",
-    "public/qayd-office-en.png":"faf518d6cd469d9a150cb9f06036717253aee40b4c6c974fc2b73d3630d8795c",
+    "public/qayd-office-ar.png":"4bcf85e0af09e0df125573eab3ba5713c1c8ad266dadb79e9ba7b9e36fdbd38e",
+    "public/qayd-office-en.png":"d0aacd78e1207c59b99f2eb80feae06d673cea5deb8fb958b3c097c37ae444fc",
   };
   for(const [file,sha] of Object.entries(pinned))
     assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),sha,file);

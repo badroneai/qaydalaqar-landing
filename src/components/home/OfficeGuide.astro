@@ -6,9 +6,9 @@ interface Props { lang: Language }
 const t = localize(Astro.props.lang);
 const chapters = [
   {
-    name: t('ما الذي يقرؤه قيد من العقد؟','Which details come from the lease?'),
-    body: t('ارفع عقد «إيجار» بصيغة PDF ليقرأ قيد اسم المستأجر ورقم جواله وقيمة الإيجار ومواعيد السداد، ثم راجع ما قرأه قبل الحفظ. الاستيراد من الملف دون ربط آلي بمنصة إيجار',
-            'Review the tenant’s name, mobile number, rent and payment schedule extracted from the PDF before saving. There is no automatic Ejar connection.'),
+    name: t('ما الذي يحفظه قيد من العقد؟','What does the lease record hold?'),
+    body: t('اسم المستأجر ورقم جواله وقيمة الإيجار ومواعيد السداد، وتراجعها قبل الحفظ. وإن كان رفع الملفات متاحًا لمكتبك، فارفع عقد «إيجار» بصيغة PDF ليقرأها قيد. الاستيراد من الملف دون ربط آلي بمنصة إيجار',
+            'Tenant name, mobile number, rent and payment schedule, checked before saving. If file upload is enabled for your office, Qayd can read them from an Ejar PDF. There is no automatic Ejar connection.'),
     link: '/resources/ejar-contract-import-review/',
     action: t('دليل مراجعة العقد', 'Lease review guide (AR)'),
   },
