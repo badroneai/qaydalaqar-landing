@@ -53,8 +53,8 @@ async function review(browser,width,mode){
         await sample.screenshot({path:join(out,label+'-example.png')});
       }
       if(route==='/about/'){
-        assert.ok((await page.locator('main').innerText()).includes('مكان واحد يرجع إليه صاحب المكتب'));
-        assert.ok((await page.locator('main').innerText()).includes('1,500'));
+        assert.ok((await page.locator('main').innerText()).includes('مؤسسة الكسار الرقمية'));
+        assert.ok((await page.locator('main').innerText()).includes('7008837028'));
       }
       if(route==='/pricing/'){
         assert.deepEqual(await page.locator('.workflow h3').allInnerTexts(),['أنشئ حساب مكتبك','أضف أول عقار','أضف أول عقد','افتح اليوم']);

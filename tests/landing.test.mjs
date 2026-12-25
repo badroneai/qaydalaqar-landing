@@ -141,8 +141,12 @@ test('public landing keeps the exact one-account boundary in all four internal p
   assert.match(pricing,/بلا رسوم خلال الإطلاق التجريبي/);
   assert.match(pricing,/سنعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام/);
   assert.match(pricing,/الاستيراد من الملف دون ربط آلي بمنصة إيجار/);
-  assert.match(about,/مكان واحد يرجع إليه صاحب المكتب/);
-  assert.match(about,/العقود والدفعات والمتابعات في حساب واحد/);
+  // The about page says who stands behind Qayd, who it is for, what it does and how to write to us (founder, 25 Dec 2026).
+  assert.match(about,/برنامج للمكاتب العقارية في السعودية/);
+  assert.match(about,/مؤسسة الكسار الرقمية/);
+  assert.match(about,/الرقم الوطني الموحد للمؤسسة 7008837028/);
+  assert.match(about,/info@qaydalaqar\.com/);
+  assert.doesNotMatch(about,/بدأ قيد من|من هنا بدأت|لنفترض|مكان واحد|قصة قيد|[؟?]/,'no invented origin story, no question as an introduction');
   assert.doesNotMatch(about,/الفريق|الموظف|زميله|مسؤول لكل/);
   assert.match(features,/دون ربط آلي بمنصة إيجار/);
   assert.match(features,/تراجع بياناته ومواعيد السداد قبل الحفظ/);
@@ -164,8 +168,7 @@ test('contact page puts one mailto address beside each of the five matters',()=>
 
 test('Unit 302 illustration agrees with existing home example and is never actual collection',()=>{
   const features=mainInside(read(join('features','index.html')));
-  const about=mainInside(read(join('about','index.html')));
-  for(const [route,text] of [['features',features],['about',about]]) {
+  for(const [route,text] of [['features',features]]) {
     assert.match(text,/مثال توضيحي/,route);
     for(const value of ['302','18,000','4,500','3,000','1,500']) assert.ok(text.includes(value),route+' '+value);
   }
@@ -176,7 +179,6 @@ test('Unit 302 illustration agrees with existing home example and is never actua
   const [contract,installments,each,received,remaining]=values;
   assert.equal(contract,installments*each);
   assert.equal(each,received+remaining);
-  assert.match(about,/18,000 ريال على أربع دفعات، قيمة كل منها 4,500 ريال\. إذا استلم صاحب المكتب 3,000 ريال من القسط الثالث، فيبقى منه 1,500 ريال/);
   for (const home of ['index.html','en/index.html']) {
     const html=read(home),text=textInside(html);
     for(const value of ['302','18,000','4,500','3,000','1,500']) assert.ok(html.includes(value),home+' '+value);
@@ -195,7 +197,7 @@ test('new start workflow is exact, ordered, and all original route links survive
   assert.match(textInside(workflow),/سجّل ما وصلك بالفعل/);
   const preserved={
     features:['#radar','#leases','#collection','#office-ledger','#reports','#documents-memory','#enquiries-viewings','/#collection','https://app.qaydalaqar.com/auth/signup'],
-    about:['/#day','/features','/contact','https://app.qaydalaqar.com/auth/signup'],
+    about:['/#day','/features','/contact','mailto:info@qaydalaqar.com','https://elixar.sa/?utm_source=qaydalaqar.com','https://app.qaydalaqar.com/auth/signup'],
     pricing:['/#day','/contact','https://app.qaydalaqar.com/auth/signup','https://app.qaydalaqar.com/auth/login'],
     contact:['/pricing','/resources','/#faq','mailto:info@qaydalaqar.com'],
   };
