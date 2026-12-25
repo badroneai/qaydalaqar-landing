@@ -19,8 +19,8 @@ export const identity = {
 export function navigation(lang:Language) {
   const t = localize(lang);
   const links = [
-    ['#day',t('يوم في المكتب', 'Office demo')],
-    ['/features',t('الخصائص','Features (AR)')],
+    ['#day',t('العرض التوضيحي', 'Office demo')],
+    ['/features',t('المزايا','Features (AR)')],
     ['/resources',t('مركز المعرفة','Guides (AR)')],
     ['#faq',t('الأسئلة الشائعة','FAQ')],
   ];

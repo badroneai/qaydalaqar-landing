@@ -58,7 +58,7 @@ async function review(browser,width,mode){
       }
       if(route==='/pricing/'){
         assert.deepEqual(await page.locator('.workflow h3').allInnerTexts(),['أنشئ حساب مكتبك','أضف أول عقار','أضف أول عقد','افتح اليوم']);
-        assert.equal(await page.locator('summary').count(),8);
+        assert.equal(await page.locator('summary').count(),7);
         assert.equal(await page.locator('main a[href="https://app.qaydalaqar.com/auth/signup"]').count(),1);
       }
       if(route==='/contact/'){

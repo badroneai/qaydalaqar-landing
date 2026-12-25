@@ -11,20 +11,20 @@ const pay = (v:number) => t('سجّل ' + fmt(v) + ' ريال','Record SAR ' + f
 const steps = [
   {
     time:'08:00', name:t('الصباح','Morning'), paid:0, label:t('متأخر','Overdue'),
-    title:t('قسط الوحدة 302 خلال يوم','The unit 302 instalment over one day'),
-    detail:t('مرّ يومان على موعد السداد، فظهر القسط في قائمة اليوم. اتصلت بالمستأجر وسجّلت تاريخ وعده بالسداد', 'Rent is two days overdue, so it appears on today’s list. You call the tenant and record the promised payment date.'),
+    title:t('دفعة متأخرة','The unit 302 instalment over one day'),
+    detail:t('القسط متأخر يومين، وتاريخ الوعد بالسداد مسجّل في المتابعة.', 'Rent is two days overdue, so it appears on today’s list. You call the tenant and record the promised payment date.'),
     action:pay(partial),
   },
   {
     time:'12:00', name:t('الظهر','Midday'), paid:partial, label:t('جزئي','Partial'),
-    title:t('هل انتهت المتابعة؟','Is the follow-up finished?'),
-    detail:t('سجّلت الدفعة الأولى، وهي جزء من القسط، فبقي في قائمة المتابعة', 'You record the first payment. It covers part of the instalment, so the instalment stays on your list.'),
+    title:t('دفعة جزئية','Is the follow-up finished?'),
+    detail:t('تسجيل جزء من القسط، والمتابعة مفتوحة حتى اكتمال السداد.', 'You record the first payment. It covers part of the instalment, so the instalment stays on your list.'),
     action:pay(due-partial),
   },
   {
     time:'16:00', name:t('العصر','Afternoon'), paid:due, label:t('مدفوع','Paid'),
-    title:t('اكتمل سداد القسط','The instalment is paid in full'),
-    detail:t('سجّلت بقية المبلغ، فخرج القسط من قائمة المتأخرات وبقيت الدفعتان في سجل العقد', 'The balance is paid. The instalment leaves the overdue list and both entries remain on the lease.'),
+    title:t('سداد مكتمل','The instalment is paid in full'),
+    detail:t('القسط مسدد، والدفعتان في سجل العقد.', 'The balance is paid. The instalment leaves the overdue list and both entries remain on the lease.'),
     action:t('أعد التجربة','Replay the example'),
   },
 ];
@@ -82,9 +82,9 @@ const dates = [['15/06/2026','29/12/1447'],['15/09/2026','04/04/1448'],['15/12/2
 </section>
 <section class="frame day-demo" id="day" data-step="0" aria-labelledby="day-heading">
   <div class="explain">
-    <p class="kicker">{t('يوم في المكتب','A day at the office')}</p>
-    <h2 id="day-heading">{t('كيف تتابع','How do you')} <br/>{t('الإيجار المتأخر؟','follow up on late rent?')}</h2>
-    <p>{t('اختر وقتًا لترى كيف يتغيّر القسط من أول النهار إلى آخره', 'Select a time to see how the instalment changes during the day.')}</p>
+    <p class="kicker">{t('العرض التوضيحي','A day at the office')}</p>
+    <h2 id="day-heading">{t('متابعة','How do you')} <br/>{t('دفعة متأخرة','follow up on late rent?')}</h2>
+    <p>{t('حالة القسط في الصباح والظهر والعصر.', 'Select a time to see how the instalment changes during the day.')}</p>
   </div>
   <div class="desk">
     <div class="ledger">
