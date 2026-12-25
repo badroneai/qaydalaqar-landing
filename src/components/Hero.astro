@@ -12,19 +12,19 @@ const steps = [
   {
     time:'08:00', name:t('الصباح','Morning'), paid:0, label:t('متأخر','Overdue'),
     title:t('دفعة متأخرة','The unit 302 instalment over one day'),
-    detail:t('القسط متأخر يومين، وتاريخ الوعد بالسداد مسجّل في المتابعة.', 'Rent is two days overdue, so it appears on today’s list. You call the tenant and record the promised payment date.'),
+    detail:t('تأخر القسط يومين، ووعد المستأجر بالسداد.', 'Rent is two days overdue, so it appears on today’s list. You call the tenant and record the promised payment date.'),
     action:pay(partial),
   },
   {
     time:'12:00', name:t('الظهر','Midday'), paid:partial, label:t('جزئي','Partial'),
     title:t('دفعة جزئية','Is the follow-up finished?'),
-    detail:t('تسجيل جزء من القسط، والمتابعة مفتوحة حتى اكتمال السداد.', 'You record the first payment. It covers part of the instalment, so the instalment stays on your list.'),
+    detail:t('دفع المستأجر ' + fmt(partial) + ' ريال من ' + fmt(due) + ' ريال.', 'You record the first payment. It covers part of the instalment, so the instalment stays on your list.'),
     action:pay(due-partial),
   },
   {
     time:'16:00', name:t('العصر','Afternoon'), paid:due, label:t('مدفوع','Paid'),
     title:t('سداد مكتمل','The instalment is paid in full'),
-    detail:t('القسط مسدد، والدفعتان في سجل العقد.', 'The balance is paid. The instalment leaves the overdue list and both entries remain on the lease.'),
+    detail:t('تجد الدفعتين في سجل العقد.', 'The balance is paid. The instalment leaves the overdue list and both entries remain on the lease.'),
     action:t('أعد التجربة','Replay the example'),
   },
 ];
@@ -36,7 +36,7 @@ const dates = [['15/06/2026','29/12/1447'],['15/09/2026','04/04/1448'],['15/12/2
     <div class="intro">
       <p class="kicker">{t('للمكاتب العقارية في السعودية','For real estate offices in Saudi Arabia')}</p>
       <h1 id="headline">{t('إدارة العقارات','Manage leases')}<br/><em>{t('والعقود والتحصيل','and track rent')}</em></h1>
-      <p class="lead">{t('عقود الإيجار، وجدول الدفعات، ومتابعة المتأخرات من جوالك.', 'Track your rental units, check tenant details and due dates, and record payments from your phone.')}</p>
+      <p class="lead">{t('أدر عقود الإيجار وتابع التحصيل من جوالك.', 'Track your rental units, check tenant details and due dates, and record payments from your phone.')}</p>
       <div class="actions">
         <button class="primary secondary" aria-controls="collection" type="button"><b data-next>{t('جرّب دفعة جزئية','Try a partial payment')}</b><span aria-hidden="true">{t('←','→')}</span></button>
         <a class="signup-link" href={signup}>{t('أنشئ حساب مكتبك','Create account')}</a>
