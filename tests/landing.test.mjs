@@ -31,7 +31,7 @@ for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
     assert.match(html, /hreflang="en"/);
     const schema = Array.from(html.matchAll(/<script type="application\/ld\+json">(.+?)<\/script>/gs), ([, json]) => JSON.parse(json));
     assert.deepEqual(schema.map(entry => entry['@type']), ['SoftwareApplication','Organization','FAQPage']);
-    assert.equal(schema[2].mainEntity.length, 8);
+    assert.equal(schema[2].mainEntity.length, 7);
     for (const question of schema[2].mainEntity) {
       assert.ok(html.includes('<summary>' + question.name + '</summary>'), question.name);
     }
@@ -49,9 +49,9 @@ for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
       if (link.startsWith('#')) assert.ok(html.includes('id="' + link.slice(1) + '"'), link);
     }
     assert.match(html, lang === 'ar' ? /بيانات تجريبية/ : /Sample data/);
-    assert.match(html, lang === 'ar' ? /خلال مرحلة الإطلاق التجريبي الحالية الاستخدام متاح بلا رسوم/ : /no fee during the current pilot/);
-    assert.match(html, lang === 'ar' ? /الأسعار تُعلن لاحقاً/ : /Pricing will be announced later/);
-    assert.match(html, lang === 'ar' ? /دون ربط آلي/ : /no automatic Ejar connection/);
+    assert.match(html, lang === 'ar' ? /الاستخدام مجاني خلال الإطلاق التجريبي/ : /free during the pilot/);
+    assert.match(html, lang === 'ar' ? /وسنبلغ المستخدمين الحاليين بالأسعار أولًا/ : /tell existing users the prices first/);
+    assert.match(html, lang === 'ar' ? /دون ربط آلي/ : /no automatic connection to Ejar/);
     // The only external script is our own cookie-less visit counter (DV 335), exactly once and for the live hosts only.
     const counter = '<script async src="https://umami-ten-orpin.vercel.app/script.js" data-website-id="a48475d7-0961-44b5-88f2-95cd124b2308" data-domains="qaydalaqar.com,www.qaydalaqar.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>';
     assert.equal(html.split(counter).length, 2);
@@ -137,8 +137,7 @@ test('public landing keeps the exact one-account boundary in all four internal p
   const about=mainInside(read(join('about','index.html')));
   const features=mainInside(read(join('features','index.html')));
   const contact=mainInside(read(join('contact','index.html')));
-  assert.match(pricing,/لكل مكتب حساب واحد في الإطلاق التجريبي/);
-  assert.match(pricing,/ليس بعد/);
+  assert.match(pricing,/حساب واحد لكل مكتب/);
   assert.match(pricing,/بلا رسوم خلال الإطلاق التجريبي/);
   assert.match(pricing,/سنعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام/);
   assert.match(pricing,/الاستيراد من الملف دون ربط آلي بمنصة إيجار/);
@@ -233,14 +232,14 @@ test('public home source, payment demo, FAQ and localized share images are byte-
   const pinned = {
     "src/pages/index.astro":"ba2b6b17d434b26206067c6723922aa3d6f45b4cc9ecd8c46c0827c69cfd1769",
     "src/pages/en.astro":"8fdf8df836c61447688802c65e01d4117c0c44a4e42a387a276439b7f24d1c01",
-    "src/components/Hero.astro":"1a7c761ec349c1ffdea28d6f990358c8bd68716ffb2097c5d4bcba2c050b0d79",
+    "src/components/Hero.astro":"a3bbe6e9a7346724cf1a261fc6fdb001ff3f082d54ff8d68be76c2df449bdaa3",
     "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
     "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
-    "src/components/home/Landing.astro":"62aa27f8745578a8092fbedc8441c83a75d4b9c01516e39485854cf31da9c92f",
-    "src/components/home/OfficeGuide.astro":"9265658e1a1d29843be506004d83eaffef2b2bc92628308f1a23b8a65389e02a",
+    "src/components/home/Landing.astro":"13dbae93bc244b513ba4213ecf24ce221e7f29e08af3a466ce01179f195f87cf",
+    "src/components/home/OfficeGuide.astro":"a75e44bc31aa6dacbf953fa030bd0aacbbdedce5107208cbc77dfe2f7e4aa330",
     "src/components/home/Property.astro":"2670c7d985181c7efe9c643caf1dc8f07f394f694b2010d9aeba3359d8ad1bea",
     "src/components/home/source.ts":"bb2ca43ae0ec75156a214e97c5b767eaccfddea5f0cf2466bd8c0baefe01307d",
-    "src/components/home/questions.ts":"6d2a397c08d3a6ebd088237afec370cb2129664b00ff3ccd116f6d0e3caa23ba",
+    "src/components/home/questions.ts":"dfac887ee22abab5c5b312ff748c492fe593556a22f8f03ec201b120f7475ab0",
     "src/styles/landing.css":"abf70448b38bff127fe45faf255dc550e469a9955e30eeba084e9fd48b468949",
     "src/styles/theme.css":"b66844ca14f0eaee792f1155e18baf6d2c5bbe64f7a19eb1b818b8b4837ce5c4",
     "public/qayd-office-ar.png":"4bcf85e0af09e0df125573eab3ba5713c1c8ad266dadb79e9ba7b9e36fdbd38e",

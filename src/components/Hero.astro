@@ -11,14 +11,14 @@ const pay = (v:number) => t('سجّل ' + fmt(v) + ' ريال','Record SAR ' + f
 const steps = [
   {
     time:'08:00', name:t('الصباح','Morning'), paid:0, label:t('متأخر','Overdue'),
-    title:t('ما الذي ينتظرك في الوحدة 302؟','What needs attention in unit 302?'),
+    title:t('قسط الوحدة 302 خلال يوم','The unit 302 instalment over one day'),
     detail:t('مرّ يومان على موعد السداد، فظهر القسط في قائمة اليوم. اتصلت بالمستأجر وسجّلت تاريخ وعده بالسداد', 'Rent is two days overdue, so it appears on today’s list. You call the tenant and record the promised payment date.'),
     action:pay(partial),
   },
   {
     time:'12:00', name:t('الظهر','Midday'), paid:partial, label:t('جزئي','Partial'),
     title:t('هل انتهت المتابعة؟','Is the follow-up finished?'),
-    detail:t('سجّلت الدفعة الأولى، وبقي القسط في قائمة المتابعة لأن المستأجر سدّد جزءًا منه فقط', 'You record the partial payment. The outstanding balance keeps the instalment on your list.'),
+    detail:t('سجّلت الدفعة الأولى، وهي جزء من القسط، فبقي في قائمة المتابعة', 'You record the first payment. It covers part of the instalment, so the instalment stays on your list.'),
     action:pay(due-partial),
   },
   {
@@ -71,7 +71,7 @@ const dates = [['15/06/2026','29/12/1447'],['15/09/2026','04/04/1448'],['15/12/2
               <span class="tag" data-status={i<2?'paid':i===2?'late':'open'}>{i<2?steps[2].label:i===2?steps[0].label:t('مقبل','Next')}</span>
             </div>)}
             <button id="advance" type="button" aria-describedby="sim-hint">{steps[0].action}</button>
-            <span class="sr" id="sim-hint">{t('تجربة توضيحية لا تسجّل أموالًا أو بيانات.','Sample only. No data or money is sent.')}</span>
+            <span class="sr" id="sim-hint">{t('هذه تجربة للعرض.','This is a demo.')}</span>
             <span class="sr" role="status" id="sim-status"></span>
           </div>
         </div>
