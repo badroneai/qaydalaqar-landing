@@ -233,7 +233,7 @@ test('public home source, payment demo, FAQ and localized share images are byte-
   const pinned = {
     "src/pages/index.astro":"ba2b6b17d434b26206067c6723922aa3d6f45b4cc9ecd8c46c0827c69cfd1769",
     "src/pages/en.astro":"8fdf8df836c61447688802c65e01d4117c0c44a4e42a387a276439b7f24d1c01",
-    "src/components/Hero.astro":"714891767087849edecd46c99e307046992f7c2c69870d1097d69a57672b5f9b",
+    "src/components/Hero.astro":"ad784b67ce2ffd4a0fb8eeab2c9b6134250425ddd4532bdc10305dca36f6b90f",
     "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
     "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
     "src/components/home/Landing.astro":"391cfa763c4e6178f5b3d262700d7d2dda7742113ffcc301443c8a23552f16d3",
@@ -241,7 +241,7 @@ test('public home source, payment demo, FAQ and localized share images are byte-
     "src/components/home/Property.astro":"2670c7d985181c7efe9c643caf1dc8f07f394f694b2010d9aeba3359d8ad1bea",
     "src/components/home/source.ts":"bb2ca43ae0ec75156a214e97c5b767eaccfddea5f0cf2466bd8c0baefe01307d",
     "src/components/home/questions.ts":"d48e7204661b4ae528f91901052116ecd64bc2159f15b7562ced43d446c3c1d1",
-    "src/styles/landing.css":"995fedbb09d0a0d5f1ba6a84c97e775544e2725691770b88074926d9e2c443ce",
+    "src/styles/landing.css":"abf70448b38bff127fe45faf255dc550e469a9955e30eeba084e9fd48b468949",
     "src/styles/theme.css":"b66844ca14f0eaee792f1155e18baf6d2c5bbe64f7a19eb1b818b8b4837ce5c4",
     "public/qayd-office-ar.png":"ed02bf9e0f42b2baf984b0b2ea1f05c67a77f3954c36f36ebef241ad7431778c",
     "public/qayd-office-en.png":"faf518d6cd469d9a150cb9f06036717253aee40b4c6c974fc2b73d3630d8795c",

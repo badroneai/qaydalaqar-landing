@@ -46,7 +46,7 @@ body{position:relative}
 .tools{gap:3px;font-weight:700}.tools a,.tools button,#menu{display:grid;place-items:center;min-height:44px;min-width:44px}
 #theme{border-radius:50%}#theme:hover{background:var(--panel)}
 .login{margin-inline-start:14px;border-radius:var(--corner);border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);padding-inline:22px}
-.login span:last-child,#menu,html:not(.interactive) :is(#theme,.times,#advance,.secondary,.note){display:none}
+.login span:last-child,#menu,html:not(.interactive) :is(#theme,.times,#advance,.secondary,.note:not(.fee)){display:none}
 .primary{width:fit-content;min-height:54px;font-weight:700;font-size:1.03rem;justify-content:center;border-radius:var(--corner)}
 .primary{color:var(--on-button);background:var(--button);gap:24px;padding-inline:23px}
 .primary span{font-family:Arial,sans-serif;font-size:1.36em;line-height:1}
