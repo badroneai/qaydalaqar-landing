@@ -1,5 +1,4 @@
 import { articleUrl, publicResourceArticles } from '../content/resources';
-import { resourceTopics, topicUrl } from '../content/resource-topics';
 import { publicResourceTemplates, templateUrl } from '../content/resource-templates';
 import { solutionPages, solutionUrl } from '../content/resource-solutions';
 
@@ -9,26 +8,20 @@ export function GET() {
   const lines = [
     '# قيد العقار',
     '',
-    '> مساحة عمل عربية للمكاتب العقارية في السعودية: صفحة «اليوم»، عقود إيجار، تحصيل، دفتر مكتب، تقارير، مستندات وذاكرة تشغيلية.',
+    '> برنامج للمكاتب العقارية في السعودية: عقود الإيجار وجدول دفعاتها، والمتأخرات والمتابعات، ومصروفات العقار، وحسابات المكتب، والتقارير والخطابات. الاستخدام مجاني خلال الإطلاق التجريبي.',
     '',
     '## Public Pages',
     `- Home: ${siteOrigin}/`,
-    `- Knowledge hub: ${siteOrigin}/resources/`,
-    `- Operational glossary: ${siteOrigin}/resources/terms/`,
-    `- Practical templates: ${siteOrigin}/resources/templates/`,
-    `- Solution pages: ${siteOrigin}/resources/solutions/`,
-    `- Blog: ${siteOrigin}/blog/`,
-    '',
-    '## Topic Paths',
-    ...resourceTopics.map((topic) => `- ${topic.title}: ${siteOrigin}${topicUrl(topic)}`),
+    `- Guides: ${siteOrigin}/resources/`,
+    `- Terms: ${siteOrigin}/resources/terms/`,
     '',
     '## Guides',
     ...publicResourceArticles.map((article) => `- ${article.title}: ${siteOrigin}${articleUrl(article)}`),
     '',
-    '## Practical Templates',
+    '## Forms to copy',
     ...publicResourceTemplates.map((template) => `- ${template.title}: ${siteOrigin}${templateUrl(template)}`),
     '',
-    '## Commercial Search Pages',
+    '## Choosing software',
     ...solutionPages.map((page) => `- ${page.title}: ${siteOrigin}${solutionUrl(page)}`),
     '',
     '## Product Boundaries',

@@ -12,13 +12,13 @@ const locations = Array.from(read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g
 const pilotFacts = [/(?:مجاني|بلا رسوم) خلال الإطلاق التجريبي/, /الأسعار لاحقًا/, /المستخدمين الحاليين أولًا/, /قبل أي التزام/];
 
 test('the original public surfaces, resources and feeds still resolve', () => {
-  assert.ok(locations.length >= 48);
+  assert.equal(locations.length, 20);
   assert.equal(new Set(locations).size, locations.length);
   for (const url of locations) {
     assert.equal(new URL(url).origin, origin);
     assert.ok(existsSync(join('dist', new URL(url).pathname, 'index.html')), url);
   }
-  for (const name of ['robots.txt', 'rss.xml', 'llms.txt', 'favicon.svg', 'og-image.png']) {
+  for (const name of ['robots.txt', 'llms.txt', 'favicon.svg', 'og-image.png']) {
     assert.ok(read(name).length > 0, name);
   }
 });
@@ -43,7 +43,7 @@ for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
   test(lang + ' keeps the pilot limits, signup destinations, guide links and original anchors', () => {
     for (const id of ['features','access','day','faq']) assert.ok(html.includes('id="' + id + '"'));
     const links = Array.from(html.matchAll(/<a [^>]*href="([^"]+)"/g), ([, url]) => url);
-    for (const link of ['/pricing','/blog','/about','/resources','/contact','/privacy','/terms',
+    for (const link of ['/pricing','/about','/resources','/contact','/privacy','/terms',
       'https://app.qaydalaqar.com/auth/signup', 'https://app.qaydalaqar.com/auth/login', 'mailto:info@qaydalaqar.com']) {
       assert.ok(links.includes(link),link);
     }
@@ -263,4 +263,43 @@ test('the about page has an English twin that states the same facts',()=>{
   }
   assert.doesNotMatch(mainInside(en),/[\u0621-\u064a]/,'no Arabic left in the English page');
   assert.ok(linkInside(ar).includes('/en/about')&&linkInside(en).includes('/about'),'the language link opens the same page');
+});
+
+test('every removed address leads once to a page that exists, with and without the closing slash',()=>{
+  const {redirects}=JSON.parse(readFileSync('vercel.json','utf8'));
+  const from=new Map(redirects.map(r=>[r.source,r]));
+  assert.equal(from.size,redirects.length,'an address is redirected twice');
+  const live=new Set(locations.map(url=>new URL(url).pathname.replace(/\/$/,'')||'/'));
+  for(const {source,destination,statusCode} of redirects){
+    assert.equal(statusCode,301,source);
+    assert.ok(live.has(destination),source+' leads to a missing page '+destination);
+    assert.ok(!live.has(source.replace(/\/$/,'')),source+' is still a live page');
+    if(!source.endsWith('.xml'))assert.ok(from.has(source.endsWith('/')?source.slice(0,-1):source+'/'),source+' lacks its other form');
+  }
+  // The addresses that were public before 25 Dec 2026.
+  const old=['blog','blog/cloud-systems-2026','blog/commission-management-mistakes','blog/real-estate-accounting-guide','rss.xml',
+    ...['collection','documents-memory','leases','office-ledger','operations','reports'].map(x=>'resources/topics/'+x),
+    ...['','/daily-office-opening-checklist-template','/document-archive-naming-template','/excel-migration-audit-template','/office-expense-monthly-review-template'].map(x=>'resources/templates'+x),
+    ...['','/excel-alternative-for-real-estate-offices','/small-real-estate-office-management'].map(x=>'resources/solutions'+x),
+    ...['lease-contracts-obligations-complete-guide','lease-renewal-workflow','office-expense-categories-guide','property-owner-monthly-report','real-estate-document-archive-guide',
+      'real-estate-office-management-saudi-arabia-guide','real-estate-office-memory','real-estate-office-operating-system','real-estate-reports-for-decisions','rent-collection-aging-guide','tenant-follow-up-policy'].map(x=>'resources/'+x)];
+  assert.equal(old.length,30);
+  for(const path of old)assert.ok(from.has('/'+path),path);
+});
+
+test('links inside the guides open pages that exist, and the guides claim nothing the product lacks',()=>{
+  for(const url of locations.filter(u=>u.includes('/resources'))){
+    const route=new URL(url).pathname,html=read(join(route,'index.html')),text=mainInside(html);
+    for(const href of linkInside(html)){
+      if(!href.startsWith('/')&&!href.startsWith('#'))continue;
+      const target=new URL(href,origin+route),file=join('dist',target.pathname,'index.html');
+      assert.ok(existsSync(file),route+' broken link '+href);
+      if(target.hash)assert.ok(readFileSync(file,'utf8').includes('id="'+target.hash.slice(1)+'"'),route+' broken anchor '+href);
+    }
+    assert.doesNotMatch(text,/الرادار|ذاكرة المكتب|ذاكرة تشغيلية|يستورد ملفات الإكسل تلقائي/,route);
+  }
+  // The renewal rule keeps its conditions and its source.
+  const renewal=read(join('resources','templates','lease-renewal-checklist-template','index.html'));
+  assert.match(mainInside(renewal),/ما لم يُشعر أحد طرفيه الآخر[^.]*بستين يومًا على الأقل/);
+  assert.ok(linkInside(renewal).some(href=>href.startsWith('https://www.uqn.gov.sa/details')));
 });

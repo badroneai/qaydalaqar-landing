@@ -33,7 +33,7 @@ const canonical = templateUrl(template);
   canonical={canonical}
   jsonLd={templateJsonLd(template)}
 >
-  <PageIntro parent="القوالب العملية" to="/resources/templates" label={template.category} title={template.title} detail={template.description}>
+  <PageIntro parent="الأدلة" to="/resources" label={template.category} title={template.title} detail={template.description}>
     <p class="doc-date">{template.readingTime}</p>
   </PageIntro>
   <article class="frame reading">
@@ -52,7 +52,7 @@ const canonical = templateUrl(template);
           </div>
         ))}
       </section>
-      <section id="cautions"><h2>قبل أن تعتمده</h2><ul>{template.cautions.map(item=><li>{item}</li>)}</ul></section>
+      <section id="cautions"><h2>قبل أن تعتمده</h2><ul>{template.cautions.map(item=><li>{item}</li>)}</ul>{template.source && <p>المصدر: <a href={template.source.href} rel="noopener">{template.source.label}</a></p>}</section>
     </div>
   </article>
   <div class="frame collection"><Shelf title="أدلة أخرى" compact items={relatedArticles.map(guideEntry)}/></div>

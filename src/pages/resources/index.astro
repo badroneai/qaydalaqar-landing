@@ -5,26 +5,23 @@ import {
   resourcesIndexJsonLd,
   PUBLIC_SITE_NAME,
 } from '../../content/resources';
-import { articlesForTopic, resourceTopics } from '../../content/resource-topics';
 import { publicResourceTemplates } from '../../content/resource-templates';
 import { solutionPages } from '../../content/resource-solutions';
 import { capabilities } from '../../config/site';
 import Shelf from '../../components/Shelf.astro';
-import { topicEntry, guideEntry, templateEntry, solutionEntry } from '../../components/entries';
+import { guideEntry, templateEntry, solutionEntry } from '../../components/entries';
 
-const description =
-  'مقالات عربية عملية تساعد المكاتب العقارية على تنظيم التشغيل اليومي، التحصيل، العقود، دفتر المكتب، الذاكرة، والتقارير.';
-
-const topicCards = resourceTopics.map((topic) => ({
-  topic,
-  articleCount: articlesForTopic(topic, publicResourceArticles).length,
-}));
-const pillarArticles = publicResourceArticles.filter((article) => article.isPillar);
-const guideArticles = publicResourceArticles.filter((article) => !article.isPillar);
+const description = 'أدلة قصيرة ونماذج للنسخ: تحصيل الإيجار، ومراجعة العقد وتجديده، وتقرير المالك، وحسابات المكتب.';
+// One list, in the order an office meets the work.
+const order = ['daily-real-estate-office-checklist','rent-collection-arrears-complete-guide','rent-collection-policy-template','ejar-contract-import-review','lease-renewal-checklist-template',
+  'owner-monthly-report-template','office-ledger-vs-property-ledger','excel-real-estate-office-management-guide','real-estate-office-software-saudi-arabia'];
+const pages = [...publicResourceArticles.map(guideEntry), ...publicResourceTemplates.map(templateEntry), ...solutionPages.map(solutionEntry)]
+  .sort((a,b)=>order.indexOf(a.href.split('/').pop()!) - order.indexOf(b.href.split('/').pop()!));
+const entries = [...pages, { title:'مصطلحات المكتب العقاري', href:'/resources/terms', label:'مصطلحات', detail:'كلمات تقابلها في العقد وتقرير التحصيل وحسابات المكتب.' }];
 ---
 
 <BaseLayout
-  title={`مركز معرفة ${PUBLIC_SITE_NAME} | تشغيل المكتب العقاري والتحصيل`}
+  title={`أدلة المكتب العقاري | ${PUBLIC_SITE_NAME}`}
   description={description}
   canonical="/resources"
   jsonLd={resourcesIndexJsonLd()}
@@ -33,19 +30,14 @@ const guideArticles = publicResourceArticles.filter((article) => !article.isPill
     <div class="frame">
       <a href="/" class="backlink"><span aria-hidden="true">→</span>الرئيسية</a>
       <div class="library-top">
-        <div><p class="kicker">مركز المعرفة</p><h1>أدلة <em>المكتب العقاري</em></h1></div>
+        <div><p class="kicker">الأدلة</p><h1>أدلة <em>المكتب العقاري</em></h1></div>
         <div class="finder" hidden={!capabilities.guideSearch}>
-          <label for="find-guide">ابحث في الأدلة والقوالب والمسارات</label>
+          <label for="find-guide">ابحث في الأدلة</label>
           <div>
             <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
             <input id="find-guide" type="search" placeholder="جرّب «إيجار» أو «تحصيل»" autocomplete="off" aria-controls="library-list"/>
           </div>
         </div>
-      </div>
-      <div class="directory">
-        <a href="/resources/templates">القوالب العملية <span aria-hidden="true">←</span></a>
-        <a href="/resources/solutions">حلول المكتب <span aria-hidden="true">←</span></a>
-        <a href="/resources/terms">قاموس المصطلحات <span aria-hidden="true">←</span></a>
       </div>
     </div>
   </section>
@@ -54,13 +46,7 @@ const guideArticles = publicResourceArticles.filter((article) => !article.isPill
       <span role="status"></span>
       <button type="button" class="text-link">مسح البحث</button>
     </div>
-    <Shelf title="حسب مهام المكتب" items={topicCards.map(({topic,articleCount})=>({
-      ...topicEntry(topic),meta:'الأدلة المتاحة · '+articleCount
-    }))}/>
-    <Shelf title="الأدلة المرجعية" items={pillarArticles.map(guideEntry)}/>
-    <Shelf title="قوالب للعمل اليومي" compact items={publicResourceTemplates.map(templateEntry)} more={{href:'/resources/templates',label:'صفحة القوالب'}}/>
-    <Shelf title="حلول للمكتب" items={solutionPages.map(solutionEntry)} more={{href:'/resources/solutions',label:'استكشف الحلول'}}/>
-    <Shelf title="أدلة عملية" compact items={guideArticles.map(guideEntry)}/>
+    <Shelf title="كل الأدلة والنماذج" compact items={entries}/>
   </div>
   <script>
     const search = document.querySelector<HTMLInputElement>('#find-guide')!;
@@ -81,7 +67,7 @@ const guideArticles = publicResourceArticles.filter((article) => !article.isPill
         shelf.hidden = !shelf.querySelector('[data-record]:not([hidden])');
       }
       message.hidden = !value;
-      message.querySelector('span')!.textContent = total ? 'عدد النتائج المطابقة '+total : 'لم نجد نتيجة. جرّب كلمة أخرى أو افتح القاموس.';
+      message.querySelector('span')!.textContent = total ? 'عدد النتائج المطابقة '+total : 'لم نجد نتيجة. جرّب كلمة أخرى أو تواصل معنا.';
     }
     search.addEventListener('input',filter);
     message.querySelector('button')!.addEventListener('click',()=>{

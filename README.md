@@ -51,10 +51,10 @@ npm run preview  # معاينة الإنتاج محلياً
 ```
 src/
 ├── config/             # site, features, capabilities
-├── layouts/        # BaseLayout, BlogPost
+├── layouts/        # BaseLayout
 ├── components/     # home/Landing, Hero, PageIntro, Shelf, Contents…
 ├── pages/          # كل صفحات الموقع
-├── content/blog/   # مقالات MDX
+├── content/        # الأدلة والنماذج والمصطلحات
 └── styles/         # theme.css, landing.css, inside.css, overrides.css
 public/
 ├── favicon.svg
@@ -62,23 +62,10 @@ public/
 └── robots.txt
 ```
 
-## إضافة مقال مدونة جديد
+## الأدلة
 
-أنشئ ملف `.mdx` في `src/content/blog/` بهذا الشكل:
-
-```mdx
----
-title: "عنوان المقال"
-description: "وصف مختصر للـ SEO"
-pubDate: "2026-MM-DD"
-author: "اسم الكاتب"
-tags: ["تصنيف 1", "تصنيف 2"]
----
-
-محتوى المقال هنا...
-```
-
-أعد البناء وراجع رابط المقال في المدونة وخريطة الموقع محليًا قبل أي قرار بالنشر.
+الأدلة في `src/content/resources.ts`، والنماذج في `resource-templates.ts`، وصفحة البرنامج في `resource-solutions.ts`، والمصطلحات في `glossary.ts`.
+إذا حُذفت صفحة، يُضاف لعنوانها القديم تحويل دائم في `vercel.json`، والاختبار يرفض تحويلًا إلى صفحة غير موجودة.
 
 ## التطبيق الفعلي
 

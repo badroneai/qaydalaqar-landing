@@ -84,7 +84,7 @@
 .prose :is(.inset,blockquote) {padding:clamp(20px,2.2vw,34px);margin:1.7em 0;background:var(--wash);border-inline-start:3px solid var(--gold);border-radius:var(--corner)}
 .prose .inset>:last-child {margin-bottom:0}
 .prose table {display:block;overflow:auto;border-collapse:collapse;width:100%;font-size:1rem}
-.prose td,.prose th {padding:10px;border:1px solid var(--line);text-align:start}
+.prose td,.prose th {padding:10px;border:1px solid var(--line);text-align:start;overflow-wrap:normal;word-break:normal}
 .prose code {white-space:pre-wrap;overflow-wrap:anywhere}
 .prose em {color:inherit;font-style:italic}
 .prose em:after {display:none}

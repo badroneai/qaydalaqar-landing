@@ -4,7 +4,7 @@ const { site, serveBuild } = require('./preview.cjs');
 const { readFileSync } = require('node:fs');
 const assert = require('node:assert/strict');
 const paths = Array.from(readFileSync('dist/sitemap.xml','utf8').matchAll(/<loc>([^<]+)<\/loc>/g), m=>new URL(m[1]).pathname);
-const pages = ['pricing','resources','about','blog','contact','privacy','terms'];
+const pages = ['pricing','resources','about','contact','privacy','terms'];
 const app = 'https://app.qaydalaqar.com/auth/';
 const strip = s => s.replace(/\/$/, '') || '/';
 
@@ -49,7 +49,7 @@ async function follow(p,dark) {
       }
     }
     if(name==='pricing') {
-      assert.equal(await p.locator('summary').count(),8);
+      assert.equal(await p.locator('summary').count(),7);
       await p.locator('summary').nth(1).click();
       assert.ok(await p.locator('details[open]').isVisible());
     }
@@ -70,7 +70,7 @@ async function follow(p,dark) {
   }
 }
 (async()=>{
-  assert.ok(paths.length>=48);
+  assert.equal(paths.length,20);
   const browser=await chromium.launch({channel:'chrome'});
   try {
     for(const [width,dark] of [[320,true],[390,false],[768,false],[1440,true]]) {
@@ -84,7 +84,7 @@ async function follow(p,dark) {
         for(const route of paths) await checkRoute(page,route,width,dark);
         await follow(page,dark);
         assert.deepEqual(problems,[]);
-        console.log('PASS',width,dark?'dark':'light',paths.length,'routes, 7 footer journeys, theme persistence and return');
+        console.log('PASS',width,dark?'dark':'light',paths.length,'routes, 6 footer journeys, theme persistence and return');
       } finally {await c.close()}
     }
   } finally {await browser.close()}
