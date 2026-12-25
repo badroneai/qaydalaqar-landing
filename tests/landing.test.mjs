@@ -141,8 +141,12 @@ test('public landing keeps the exact one-account boundary in all four internal p
   assert.match(pricing,/بلا رسوم خلال الإطلاق التجريبي/);
   assert.match(pricing,/سنعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام/);
   assert.match(pricing,/الاستيراد من الملف دون ربط آلي بمنصة إيجار/);
-  assert.match(about,/مكان واحد يرجع إليه صاحب المكتب/);
-  assert.match(about,/العقود والدفعات والمتابعات في حساب واحد/);
+  // The about page says who stands behind Qayd, who it is for, what it does and how to write to us (founder, 25 Dec 2026).
+  for(const fact of [/مكاتب العقارية/,/سعودية/])assert.match(about,fact);
+  assert.match(about,/مؤسسة الكسار الرقمية/);
+  assert.match(about,/الرقم الوطني الموحد: 7008837028/);
+  assert.match(about,/info@qaydalaqar\.com/);
+  assert.doesNotMatch(about,/بدأ قيد من|من هنا بدأت|لنفترض|مكان واحد|قصة قيد|[؟?]/,'no invented origin story, no question as an introduction');
   assert.doesNotMatch(about,/الفريق|الموظف|زميله|مسؤول لكل/);
   assert.match(features,/دون ربط آلي بمنصة إيجار/);
   assert.match(features,/تراجع بياناته ومواعيد السداد قبل الحفظ/);
@@ -164,8 +168,7 @@ test('contact page puts one mailto address beside each of the five matters',()=>
 
 test('Unit 302 illustration agrees with existing home example and is never actual collection',()=>{
   const features=mainInside(read(join('features','index.html')));
-  const about=mainInside(read(join('about','index.html')));
-  for(const [route,text] of [['features',features],['about',about]]) {
+  for(const [route,text] of [['features',features]]) {
     assert.match(text,/مثال توضيحي/,route);
     for(const value of ['302','18,000','4,500','3,000','1,500']) assert.ok(text.includes(value),route+' '+value);
   }
@@ -176,7 +179,6 @@ test('Unit 302 illustration agrees with existing home example and is never actua
   const [contract,installments,each,received,remaining]=values;
   assert.equal(contract,installments*each);
   assert.equal(each,received+remaining);
-  assert.match(about,/18,000 ريال على أربع دفعات، قيمة كل منها 4,500 ريال\. إذا استلم صاحب المكتب 3,000 ريال من القسط الثالث، فيبقى منه 1,500 ريال/);
   for (const home of ['index.html','en/index.html']) {
     const html=read(home),text=textInside(html);
     for(const value of ['302','18,000','4,500','3,000','1,500']) assert.ok(html.includes(value),home+' '+value);
@@ -195,7 +197,7 @@ test('new start workflow is exact, ordered, and all original route links survive
   assert.match(textInside(workflow),/سجّل ما وصلك بالفعل/);
   const preserved={
     features:['#radar','#leases','#collection','#office-ledger','#reports','#documents-memory','#enquiries-viewings','/#collection','https://app.qaydalaqar.com/auth/signup'],
-    about:['/#day','/features','/contact','https://app.qaydalaqar.com/auth/signup'],
+    about:['/#day','/features','/contact','mailto:info@qaydalaqar.com','https://elixar.sa/?utm_source=qaydalaqar.com','https://app.qaydalaqar.com/auth/signup'],
     pricing:['/#day','/contact','https://app.qaydalaqar.com/auth/signup','https://app.qaydalaqar.com/auth/login'],
     contact:['/pricing','/resources','/#faq','mailto:info@qaydalaqar.com'],
   };
@@ -232,7 +234,7 @@ test('public home source, payment demo, FAQ and localized share images are byte-
   const pinned = {
     "src/pages/index.astro":"ba2b6b17d434b26206067c6723922aa3d6f45b4cc9ecd8c46c0827c69cfd1769",
     "src/pages/en.astro":"8fdf8df836c61447688802c65e01d4117c0c44a4e42a387a276439b7f24d1c01",
-    "src/components/Hero.astro":"a3bbe6e9a7346724cf1a261fc6fdb001ff3f082d54ff8d68be76c2df449bdaa3",
+    "src/components/Hero.astro":"3bbe510bc9b7c5612a69cc6e6ec70e28ab09eea0919b1d4a68c07e33f9e69e7f",
     "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
     "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
     "src/components/home/Landing.astro":"13dbae93bc244b513ba4213ecf24ce221e7f29e08af3a466ce01179f195f87cf",
@@ -248,4 +250,17 @@ test('public home source, payment demo, FAQ and localized share images are byte-
   for(const [file,sha] of Object.entries(pinned))
     assert.equal(createHash('sha256').update(readFileSync(file)).digest('hex'),sha,file);
   assert.match(read('index.html'),/إدارة العقارات والعقود والتحصيل/);
+});
+
+test('the about page has an English twin that states the same facts',()=>{
+  const ar=read(join('about','index.html')),en=read(join('en','about','index.html'));
+  assert.ok(en.includes('<html lang="en" dir="ltr"'));
+  for(const page of [ar,en]){
+    assert.match(page,/hreflang="ar" href="https:\/\/qaydalaqar\.com\/about"/);
+    assert.match(page,/hreflang="en" href="https:\/\/qaydalaqar\.com\/en\/about"/);
+    for(const fact of ['7008837028','info@qaydalaqar.com','30'])assert.ok(mainInside(page).includes(fact),fact);
+    assert.equal(page.match(/<h3\b/g)?.length,5);
+  }
+  assert.doesNotMatch(mainInside(en),/[\u0621-\u064a]/,'no Arabic left in the English page');
+  assert.ok(linkInside(ar).includes('/en/about')&&linkInside(en).includes('/about'),'the language link opens the same page');
 });

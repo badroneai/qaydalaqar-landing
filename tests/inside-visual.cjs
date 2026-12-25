@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const { mkdirSync } = require('node:fs');
 const { join } = require('node:path');
 const { site, serveBuild } = require('./preview.cjs');
-const routes=['/features/','/about/','/pricing/','/contact/','/','/en/'];
+const routes=['/features/','/about/','/en/about/','/pricing/','/contact/','/','/en/'];
 const out='output/playwright/inside';
 mkdirSync(out,{recursive:true});
 
@@ -36,8 +36,8 @@ async function review(browser,width,mode){
           }).map(el=>el.tagName+'.'+el.className)
         };
       });
-      const english=route==='/en/';
-      assert.deepEqual(layout,{language:english?'en':'ar',direction:english?'ltr':'rtl',width,headings:1,dark:mode==='dark',missing:[],clipped:[]},label);
+      const english=route==='/en/',latin=route.startsWith('/en/');
+      assert.deepEqual(layout,{language:latin?'en':'ar',direction:latin?'ltr':'rtl',width,headings:1,dark:mode==='dark',missing:[],clipped:[]},label);
       await page.screenshot({path:join(out,label+'.png'),fullPage:true});
       if(route==='/features/'){
         for(const href of ['#radar','#enquiries-viewings','#leases','#collection','#office-ledger','#reports','#documents-memory']){
@@ -53,12 +53,12 @@ async function review(browser,width,mode){
         await sample.screenshot({path:join(out,label+'-example.png')});
       }
       if(route==='/about/'){
-        assert.ok((await page.locator('main').innerText()).includes('مكان واحد يرجع إليه صاحب المكتب'));
-        assert.ok((await page.locator('main').innerText()).includes('1,500'));
+        assert.ok((await page.locator('main').innerText()).includes('مؤسسة الكسار الرقمية'));
+        assert.ok((await page.locator('main').innerText()).includes('7008837028'));
       }
       if(route==='/pricing/'){
         assert.deepEqual(await page.locator('.workflow h3').allInnerTexts(),['أنشئ حساب مكتبك','أضف أول عقار','أضف أول عقد','افتح اليوم']);
-        assert.equal(await page.locator('summary').count(),8);
+        assert.equal(await page.locator('summary').count(),7);
         assert.equal(await page.locator('main a[href="https://app.qaydalaqar.com/auth/signup"]').count(),1);
       }
       if(route==='/contact/'){
@@ -83,6 +83,6 @@ async function review(browser,width,mode){
   const browser=await chromium.launch({channel:'chrome',headless:true});
   try{
     for(const width of [390,1280])for(const mode of ['light','dark'])await review(browser,width,mode);
-    console.log('PASS 24 local route/viewport/theme checks; no external network or live app');
+    console.log('PASS '+routes.length*4+' local route/viewport/theme checks; no external network or live app');
   }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
