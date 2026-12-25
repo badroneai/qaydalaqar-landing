@@ -27,6 +27,8 @@ interface Props {
 }
 
 const { article } = Astro.props;
+// A date inside an Arabic line keeps its own order: year, month, day.
+const withDates = (line: string) => line.split(/(\d{4}-\d{2}-\d{2})/);
 const related = article.relatedSlugs?.length
   ? article.relatedSlugs
       .map((slug) => publicResourceArticles.find((candidate) => candidate.slug === slug))
@@ -53,7 +55,7 @@ const relatedTemplates = article.relatedTemplateSlugs
     <div class="prose">
       <p class="audience">يفيد {article.audience}.</p>
       {article.sections.map((section,i)=>(
-        <section id={'part-'+i}><h2>{section.heading}</h2>{section.body.map(p=><p>{p}</p>)}{section.table && <table><thead><tr>{section.table[0].map(cell=><th scope="col">{cell}</th>)}</tr></thead><tbody>{section.table.slice(1).map(row=><tr>{row.map(cell=><td>{cell}</td>)}</tr>)}</tbody></table>}{section.list && <ul>{section.list.map(item=><li>{item}</li>)}</ul>}</section>
+        <section id={'part-'+i}><h2>{section.heading}</h2>{section.body.map(p=><p>{p}</p>)}{section.table && <table><thead><tr>{section.table[0].map(cell=><th scope="col">{cell}</th>)}</tr></thead><tbody>{section.table.slice(1).map(row=><tr>{row.map(cell=><td>{cell}</td>)}</tr>)}</tbody></table>}{section.list && <ul>{section.list.map(item=><li>{withDates(item).map((part,k)=>k%2 ? <bdi dir="ltr" class="date">{part}</bdi> : part)}</li>)}</ul>}</section>
       ))}
       <aside class="inset"><h2>الخلاصة</h2><p>{article.takeaway}</p></aside>
       {article.faqs && article.faqs.length>0 && (
