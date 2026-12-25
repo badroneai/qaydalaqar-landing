@@ -3,15 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { faqs } from '../components/home/questions';
 import { signup, login } from '../components/home/source';
 const steps = [
-  ['أنشئ حساب مكتبك','استخدم بريدك الإلكتروني لتدخل مساحة المكتب.'],
-  ['أضف أول عقار','ابدأ بتسجيل العقار الذي تديره.'],
-  ['أضف أول عقد','إذا لم تكن هناك وحدة بعد، اختر «أضف وحدة أولًا». أدخل بيانات العقد والمستأجر وراجع جدول الدفعات قبل الحفظ.'],
-  ['افتح اليوم','بعد حفظ العقد، تابع مواعيد الاستحقاقات المسجّلة وسجّل ما وصلك بالفعل.']
+  ['أنشئ حساب مكتبك','التسجيل بالبريد الإلكتروني.'],
+  ['أضف أول عقار','بيانات العقار ووحداته.'],
+  ['أضف أول عقد','بيانات العقد والمستأجر، ومراجعة جدول الدفعات قبل الحفظ.'],
+  ['سجّل الدفعات','مواعيد الاستحقاق في صفحة «اليوم»، والدفعات في جدول العقد.']
 ];
 ---
 <BaseLayout
   title="ابدأ مع قيد العقار | إطلاق تجريبي"
-  description="أنشئ حساب مكتبك بالبريد الإلكتروني. الاستخدام بلا رسوم خلال الإطلاق التجريبي، والأسعار تُعلن لاحقًا."
+  description="أنشئ حساب مكتبك بالبريد الإلكتروني. الاستخدام مجاني خلال الإطلاق التجريبي، والأسعار تُعلن لاحقًا."
   canonical="/pricing"
 >
   <section class="warm">
@@ -19,23 +19,23 @@ const steps = [
       <div>
         <p class="kicker">الإطلاق التجريبي</p>
         <h1>ابدأ مع <em>قيد العقار</em></h1>
-        <p class="standfirst">استخدم قيد في مكتبك بلا رسوم خلال الإطلاق التجريبي. سنعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام.</p>
+        <p class="standfirst">الاستخدام مجاني خلال الإطلاق التجريبي. نعلن الأسعار لاحقًا، ونبلغ المستخدمين الحاليين أولًا قبل أي التزام.</p>
         <div class="actions">
           <a class="primary" href={signup}>أنشئ حساب مكتبك <span aria-hidden="true">←</span></a>
           <a class="text-link" href={login}>تسجيل الدخول</a>
         </div>
       </div>
       <div class="folio">
-        <h2>يومك الأول في قيد</h2>
+        <h2>خطوات البدء</h2>
         <ol class="workflow">
           {steps.map(([title,detail],i)=><li><bdi>0{i+1}</bdi><div><h3>{title}</h3><p>{detail}</p></div></li>)}
         </ol>
-        <a href="/#day" class="text-link">جرّب متابعة دفعة دون حساب <span aria-hidden="true">←</span></a>
+        <a href="/#day" class="text-link">شاهد العرض التوضيحي <span aria-hidden="true">←</span></a>
       </div>
     </div>
   </section>
   <section class="frame split" id="faq">
-    <div><h2>أسئلة شائعة</h2><a class="text-link" href="/contact">لديك سؤال آخر؟ تواصل معنا ←</a></div>
+    <div><h2>أسئلة شائعة</h2><a class="text-link" href="/contact">تواصل معنا ←</a></div>
     <div>{faqs.map(({q,a})=><details name="getting-started"><summary>{q}</summary><p>{a}</p></details>)}</div>
   </section>
 </BaseLayout>

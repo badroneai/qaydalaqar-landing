@@ -11,9 +11,9 @@ import PageIntro from '../components/PageIntro.astro';
   description="إدارة العقارات والعقود والتحصيل في قيد: قائمة اليوم والمتابعات، الاستفسارات والمعاينات، دفتر المكتب والتقارير والخطابات الرسمية."
   canonical="/features"
 >
-  <PageIntro label="المزايا" title="إدارة العقارات والعقود والتحصيل" detail="ابدأ بما يحتاج انتباهك اليوم، وانتقل من الاستفسار والعقد إلى التحصيل وحسابات المكتب."/>
+  <PageIntro label="المزايا" title="إدارة العقارات والعقود والتحصيل" detail="عقود الإيجار، والتحصيل، ومتابعة المتأخرات، وحسابات المكتب وتقاريره."/>
   <div class="frame reading">
-    <Contents title="أعمال المكتب" items={features.map(f=>({label:f.title,id:f.id}))}/>
+    <Contents title="المحتويات" items={features.map(f=>({label:f.title,id:f.id}))}/>
     <div class="prose features-list">
       {features.map((feature,i)=>(
         <section id={feature.id}>
@@ -26,8 +26,8 @@ import PageIntro from '../components/PageIntro.astro';
             <h3 id="unit-302-example">عقد الوحدة <bdi dir="ltr">302</bdi></h3>
             <p>قيمة العقد <bdi dir="ltr">18,000</bdi> ريال، موزعة على <bdi dir="ltr">4</bdi> أقساط ربع سنوية، قيمة كل قسط <bdi dir="ltr">4,500</bdi> ريال.</p>
             <ol>
-              <li>تسجّل سدادًا جزئيًا من القسط الثالث: <bdi dir="ltr">3,000</bdi> ريال. يبقى من القسط <bdi dir="ltr">1,500</bdi> ريال وتظهر حالته جزئية.</li>
-              <li>تسجّل الدفعة الثانية لإكمال القسط الثالث: <bdi dir="ltr">1,500</bdi> ريال. يصبح القسط مسددًا وتبقى الدفعتان في سجل العقد.</li>
+              <li>دفعة جزئية من القسط الثالث: <bdi dir="ltr">3,000</bdi> ريال. المتبقي: <bdi dir="ltr">1,500</bdi> ريال، وحالة القسط: جزئي.</li>
+              <li>دفعة ثانية من القسط نفسه: <bdi dir="ltr">1,500</bdi> ريال. حالة القسط: مسدد، والدفعتان في سجل العقد.</li>
             </ol>
             <p><a href="/#collection">جرّب دفعة جزئية دون حساب ←</a></p>
           </aside>}

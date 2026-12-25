@@ -7,21 +7,21 @@ const t = localize(Astro.props.lang);
 const chapters = [
   {
     name: t('استيراد عقد «إيجار»','Importing an Ejar lease'),
-    body: t('إن كان رفع الملفات متاحًا لمكتبك، فارفع عقد «إيجار» بصيغة PDF، ويقرأ قيد ما يستطيع من بياناته. راجعها وأكمل الناقص، ثم احفظ.',
+    body: t('إذا كان رفع الملفات متاحًا لمكتبك، فارفع عقد «إيجار» بصيغة PDF لتعبئة البيانات المقروءة منه. راجعها وأكمل الناقص قبل الحفظ.',
             'If file upload is enabled for your office, upload your Ejar PDF and Qayd reads what it can. Check it, complete what is missing, and save.'),
     link: '/resources/ejar-contract-import-review/',
     action: t('دليل مراجعة العقد', 'Lease review guide (AR)'),
   },
   {
     name: t('صفحة «اليوم»','The Today page'),
-    body: t('في صفحة «اليوم» الدفعات المتأخرة والعقود التي قاربت نهايتها. أنشئ منها متابعة، واكتب ما دار مع المستأجر ومتى وعد بالسداد.',
+    body: t('الدفعات المتأخرة، والعقود التي قاربت الانتهاء، وسجل المتابعة بتاريخ الوعد بالسداد.',
             'The Today page shows overdue payments and leases near their end. Create a follow-up there and write what was said with the tenant and when they promised to pay.'),
     link: '/resources/daily-real-estate-office-checklist/',
     action: t('قائمة مهام المكتب اليومية', 'Daily office checklist (AR)'),
   },
   {
     name: t('المحصّل من العقد','Collected from the lease'),
-    body: t('قارن ما استلمته بقيمة العقد، ثم افتح تقرير العقار لمراجعة دفعات وحداته ومصروفاته. تبقى نفقات المكتب في دفتر مستقل',
+    body: t('المدفوع والمتبقي من قيمة العقد، وتقرير لكل عقار بدفعاته ومصروفاته. مصروفات المكتب في دفتر مستقل.',
             'Compare rent received with the lease value, then review payments and costs by property. Office expenses stay in a separate ledger.'),
     link: '/resources/office-ledger-vs-property-ledger/',
     action: t('دليل حسابات العقار والمكتب', 'Property and office ledgers (AR)'),
@@ -31,7 +31,7 @@ const chapters = [
 <section class="feature" id="features" aria-labelledby="process">
   <div class="frame guide">
     <div class="chapters">
-      <p class="kicker">{t('كيف يعمل قيد؟','How Qayd works')}</p>
+      <p class="kicker">{t('مثال توضيحي','How Qayd works')}</p>
       <h2 id="process">{t('عقد الوحدة 302','Unit 302')}<br/>{t('داخل قيد','inside Qayd')}</h2>
       {chapters.map(({name,body,link,action},i)=>
         <div class="chapter">
@@ -43,7 +43,7 @@ const chapters = [
     </div>
     <div class="study" aria-live="polite" data-view="0">
       <div class="sheet">
-        <div class="letterhead"><img src={identity.logoLight} width="104" height="43" alt={t('قيد العقار','Qayd Al-Aqar')}/><span>{t('مثال توضيحي','Sample lease')}</span></div>
+        <div class="letterhead"><img src={identity.logoLight} width="104" height="43" alt={t('قيد العقار','Qayd Al-Aqar')}/><span>{t('بيانات تجريبية','Sample lease')}</span></div>
         <div class="sheet-body">
           <span>{t('المبنى 12   /   الوحدة 302','Building 12   /   Unit 302')}</span>
           <div class="study-panel">

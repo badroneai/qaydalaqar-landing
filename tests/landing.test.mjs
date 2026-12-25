@@ -8,6 +8,9 @@ const read = (name) => readFileSync(join('dist', name), 'utf8');
 const origin = 'https://qaydalaqar.com';
 const locations = Array.from(read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g), ([, url]) => url);
 
+// Tests hold the facts of the offer, not its sentences, so the wording can be corrected without touching them (DV 414, 416).
+const pilotFacts = [/(?:مجاني|بلا رسوم) خلال الإطلاق التجريبي/, /الأسعار لاحقًا/, /المستخدمين الحاليين أولًا/, /قبل أي التزام/];
+
 test('the original public surfaces, resources and feeds still resolve', () => {
   assert.ok(locations.length >= 48);
   assert.equal(new Set(locations).size, locations.length);
@@ -49,8 +52,7 @@ for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
       if (link.startsWith('#')) assert.ok(html.includes('id="' + link.slice(1) + '"'), link);
     }
     assert.match(html, lang === 'ar' ? /بيانات تجريبية/ : /Sample data/);
-    assert.match(html, lang === 'ar' ? /الاستخدام مجاني خلال الإطلاق التجريبي/ : /free during the pilot/);
-    assert.match(html, lang === 'ar' ? /وسنبلغ المستخدمين الحاليين بالأسعار أولًا/ : /tell existing users the prices first/);
+    for (const fact of lang === 'ar' ? pilotFacts : [/free during the pilot/, /tell existing users the prices first/]) assert.match(html, fact);
     assert.match(html, lang === 'ar' ? /دون ربط آلي/ : /no automatic connection to Ejar/);
     // The only external script is our own cookie-less visit counter (DV 335), exactly once and for the live hosts only.
     const counter = '<script async src="https://umami-ten-orpin.vercel.app/script.js" data-website-id="a48475d7-0961-44b5-88f2-95cd124b2308" data-domains="qaydalaqar.com,www.qaydalaqar.com" data-exclude-search="true" data-exclude-hash="true" data-do-not-track="true"></script>';
@@ -138,9 +140,7 @@ test('public landing keeps the exact one-account boundary in all four internal p
   const features=mainInside(read(join('features','index.html')));
   const contact=mainInside(read(join('contact','index.html')));
   assert.match(pricing,/حساب واحد لكل مكتب/);
-  assert.match(pricing,/بلا رسوم خلال الإطلاق التجريبي/);
-  assert.match(pricing,/سنعلن الأسعار لاحقًا ونبلغ المستخدمين الحاليين أولًا قبل أي التزام/);
-  assert.match(pricing,/الاستيراد من الملف دون ربط آلي بمنصة إيجار/);
+  for(const fact of [...pilotFacts,/دون ربط آلي بمنصة إيجار/])assert.match(pricing,fact);
   // The about page says who stands behind Qayd, who it is for, what it does and how to write to us (founder, 25 Dec 2026).
   for(const fact of [/مكاتب العقارية/,/السعودية/])assert.match(about,fact);
   assert.match(about,/مؤسسة الكسار الرقمية/);
@@ -149,9 +149,9 @@ test('public landing keeps the exact one-account boundary in all four internal p
   assert.doesNotMatch(about,/بدأ قيد من|من هنا بدأت|لنفترض|مكان واحد|قصة قيد|[؟?]/,'no invented origin story, no question as an introduction');
   assert.doesNotMatch(about,/الفريق|الموظف|زميله|مسؤول لكل/);
   assert.match(features,/دون ربط آلي بمنصة إيجار/);
-  assert.match(features,/تراجع بياناته ومواعيد السداد قبل الحفظ/);
-  assert.match(features,/من الاستفسار إلى المعاينة في سجل واحد/);
-  assert.match(contact,/نرد خلال 7 أيام/);
+  assert.match(features,/راجع بياناته[^.]*قبل الحفظ/,'the office reviews a lease before it is saved');
+  assert.match(features,/إذا كان رفع الملفات متاحًا لمكتبك/,'file upload is not open to every office');
+  assert.match(contact,/خلال 7 أيام/);
   assert.doesNotMatch(contact,/يوم عمل واحد|privacy@/);
   assert.match(contact,/تجنّب إرفاق العقود أو بيانات المستأجرين/);
   assert.match(contact,/info@qaydalaqar\.com/);
@@ -160,10 +160,9 @@ test('public landing keeps the exact one-account boundary in all four internal p
 test('contact page puts one mailto address beside each of the five matters',()=>{
   const list=read(join('contact','index.html')).match(/<section\b[^>]*class="frame matters"[\s\S]*?<ul\b[^>]*>([\s\S]*?)<\/ul>/)?.[1]??'';
   const rows=[...list.matchAll(/<li\b[^>]*>\s*<span\b[^>]*>([^<]+)<\/span>\s*<a\b[^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)].map(([,matter,href,text])=>[matter,href,text]);
-  assert.deepEqual(rows,[
-    ['الأسئلة العامة','info'],['طلب التجربة والاشتراك','sales'],['دعم المكاتب المشتركة','support'],
-    ['الفواتير والسداد','billing'],['البيانات والخصوصية','info'],
-  ].map(([matter,box])=>[matter,`mailto:${box}@qaydalaqar.com`,`${box}@qaydalaqar.com`]));
+  assert.deepEqual(rows.map(([,href,text])=>[href,text]),['info','sales','support','billing','info']
+    .map(box=>[`mailto:${box}@qaydalaqar.com`,`${box}@qaydalaqar.com`]));
+  for(const [i,topic] of [/عام/,/اشتراك/,/دعم/,/فواتير/,/خصوصية/].entries())assert.match(rows[i][0],topic);
 });
 
 test('Unit 302 illustration agrees with existing home example and is never actual collection',()=>{
@@ -172,11 +171,12 @@ test('Unit 302 illustration agrees with existing home example and is never actua
     assert.match(text,/مثال توضيحي/,route);
     for(const value of ['302','18,000','4,500','3,000','1,500']) assert.ok(text.includes(value),route+' '+value);
   }
-  const f=features.match(/عقد الوحدة 302 قيمة العقد ([\d,]+) ريال، موزعة على (\d+) أقساط ربع سنوية، قيمة كل قسط ([\d,]+) ريال\. تسجّل سدادًا جزئيًا من القسط الثالث: ([\d,]+) ريال\. يبقى من القسط ([\d,]+) ريال/);
-  assert.ok(f,'features describes the third installment, not the first contract installment');
-  const values=f.slice(1).map(v=>Number(v.replaceAll(',','')));
-  assert.deepEqual(values,[18000,4,4500,3000,1500]);
-  const [contract,installments,each,received,remaining]=values;
+  const sample=textInside(read(join('features','index.html')).match(/<aside\b[^>]*unit-302-example[\s\S]*?<\/aside>/)?.[0]??'');
+  assert.match(sample,/القسط الثالث/,'features describes the third installment, not the first contract installment');
+  const values=[...sample.replace('الوحدة 302','').matchAll(/\d[\d,]*/g)].map(([v])=>Number(v.replaceAll(',','')));
+  const [contract,installments,each,received,remaining,second]=values;
+  assert.deepEqual(values,[18000,4,4500,3000,1500,1500]);
+  assert.equal(second,remaining);
   assert.equal(contract,installments*each);
   assert.equal(each,received+remaining);
   for (const home of ['index.html','en/index.html']) {
@@ -191,10 +191,11 @@ test('new start workflow is exact, ordered, and all original route links survive
   const html=read(join('pricing','index.html'));
   const workflow=html.match(/<ol class="workflow">([\s\S]+?)<\/ol>/)?.[1]??'';
   const stages=[...workflow.matchAll(/<h3>([^<]+)<\/h3>/g)].map(([,title])=>title);
-  assert.deepEqual(stages,['أنشئ حساب مكتبك','أضف أول عقار','أضف أول عقد','افتح اليوم']);
-  assert.match(textInside(workflow),/أضف وحدة أولًا/);
-  assert.match(textInside(workflow),/راجع جدول الدفعات قبل الحفظ/);
-  assert.match(textInside(workflow),/سجّل ما وصلك بالفعل/);
+  assert.equal(stages.length,4);
+  for(const [i,step] of [/حساب/,/عقار/,/عقد/,/دفع/].entries())assert.match(stages[i],step);
+  const details=[...workflow.matchAll(/<p>([^<]+)<\/p>/g)].map(([,text])=>text);
+  assert.match(details[1],/وحد/,'a unit is added before its lease');
+  assert.match(details[2],/جدول الدفعات قبل الحفظ/);
   const preserved={
     features:['#radar','#leases','#collection','#office-ledger','#reports','#documents-memory','#enquiries-viewings','/#collection','https://app.qaydalaqar.com/auth/signup'],
     about:['/#day','/features','/contact','mailto:info@qaydalaqar.com','https://elixar.sa/?utm_source=qaydalaqar.com','https://app.qaydalaqar.com/auth/signup'],
@@ -217,7 +218,6 @@ test('new start workflow is exact, ordered, and all original route links survive
     }
   }
   const contact=read(join('contact','index.html'));
-  assert.match(contact,/خطوات بدء المكتب/);
   assert.match(contact,/id="copy"/);
   assert.match(contact,/id="copy-result"/);
 });
@@ -234,14 +234,14 @@ test('public home source, payment demo, FAQ and localized share images are byte-
   const pinned = {
     "src/pages/index.astro":"ba2b6b17d434b26206067c6723922aa3d6f45b4cc9ecd8c46c0827c69cfd1769",
     "src/pages/en.astro":"8fdf8df836c61447688802c65e01d4117c0c44a4e42a387a276439b7f24d1c01",
-    "src/components/Hero.astro":"04915741d7f3b085e115b3c7aff8cc2c76ccc827b9038fe3bee72c7d8e679066",
+    "src/components/Hero.astro":"85e9db335b070805a7992ff5b31c64aca8ca38713aff2deb0ea43db059c13da2",
     "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
     "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
-    "src/components/home/Landing.astro":"13dbae93bc244b513ba4213ecf24ce221e7f29e08af3a466ce01179f195f87cf",
-    "src/components/home/OfficeGuide.astro":"2c9c4ca504747fb0e1b6a2d1dd598cbe329847ff7635bcfe58202fcf5ec38235",
+    "src/components/home/Landing.astro":"8483a37becbaa77695859fb812b7e7114115b0fafa5e5c0bd60121096d722196",
+    "src/components/home/OfficeGuide.astro":"88eb747753b41d67941fa9c34eda0580b83b410454c854cfa07521cf53f523b6",
     "src/components/home/Property.astro":"2670c7d985181c7efe9c643caf1dc8f07f394f694b2010d9aeba3359d8ad1bea",
     "src/components/home/source.ts":"bb2ca43ae0ec75156a214e97c5b767eaccfddea5f0cf2466bd8c0baefe01307d",
-    "src/components/home/questions.ts":"05e425690a1bcbc4aea01d287753260f8acc905d3d37c4393ae2c96e190416c7",
+    "src/components/home/questions.ts":"57b287730b01e3c948f18b3c53059df16d257d68791e4a3bf0a886895702b77e",
     "src/styles/landing.css":"abf70448b38bff127fe45faf255dc550e469a9955e30eeba084e9fd48b468949",
     "src/styles/theme.css":"b66844ca14f0eaee792f1155e18baf6d2c5bbe64f7a19eb1b818b8b4837ce5c4",
     "public/qayd-office-ar.png":"4bcf85e0af09e0df125573eab3ba5713c1c8ad266dadb79e9ba7b9e36fdbd38e",

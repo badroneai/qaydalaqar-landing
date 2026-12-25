@@ -3,20 +3,20 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { capabilities, identity } from '../config/site';
 const address = identity.contact;
 const matters = [
-  ['الأسئلة العامة', 'info@qaydalaqar.com'],
+  ['الاستفسارات العامة', 'info@qaydalaqar.com'],
   ['طلب التجربة والاشتراك', 'sales@qaydalaqar.com'],
-  ['دعم المكاتب المشتركة', 'support@qaydalaqar.com'],
+  ['الدعم الفني', 'support@qaydalaqar.com'],
   ['الفواتير والسداد', 'billing@qaydalaqar.com'],
   ['البيانات والخصوصية', 'info@qaydalaqar.com'],
 ];
 ---
-<BaseLayout title="تواصل معنا | قيد العقار" description="راسل فريق قيد العقار بخصوص حساب مكتبك أو أيّ سؤال أو اقتراح." canonical="/contact">
+<BaseLayout title="تواصل معنا | قيد العقار" description="عناوين التواصل مع قيد العقار: الاستفسارات العامة، والاشتراك، والدعم الفني، والفواتير." canonical="/contact">
   <section class="warm">
     <div class="frame spread contact">
       <div>
-        <p class="kicker">فريق قيد العقار</p>
+        <p class="kicker">قيد العقار</p>
         <h1>تواصل <em>معنا</em></h1>
-        <p class="standfirst">عندك سؤال قبل البدء، أو ملاحظة من يومك في المكتب؟ اكتب لنا ونرد خلال 7 أيام.</p>
+        <p class="standfirst">للاستفسارات والاقتراحات والدعم الفني. نرد خلال 7 أيام.</p>
         <p class="safe">حفاظًا على الخصوصية، تجنّب إرفاق العقود أو بيانات المستأجرين.</p>
       </div>
       <div class="correspondence">
@@ -24,7 +24,7 @@ const matters = [
         <h2>البريد الإلكتروني</h2>
         <a href={'mailto:'+address} class="address" dir="ltr">{address}</a>
         <div class="mail-actions">
-          <a class="primary" href={'mailto:'+address}>راسلنا الآن <span aria-hidden="true">←</span></a>
+          <a class="primary" href={'mailto:'+address}>راسلنا <span aria-hidden="true">←</span></a>
           <button id="copy" disabled={!capabilities.copyEmail} type="button" hidden>نسخ العنوان</button>
         </div>
         <span id="copy-result" role="status"></span>
@@ -32,15 +32,14 @@ const matters = [
     </div>
   </section>
   <section class="frame matters" aria-labelledby="matters-title">
-    <h2 id="matters-title">لكل شأن عنوانه</h2>
+    <h2 id="matters-title">عناوين الأقسام</h2>
     <ul>
       {matters.map(([matter,mail])=><li><span>{matter}</span><a href={'mailto:'+mail} dir="ltr">{mail}</a></li>)}
     </ul>
-    <p>نرد خلال 7 أيام.</p>
-    <p>الأمر العاجل: إذا توقف عملك في قيد، فاكتب «عاجل» في عنوان رسالتك إلى <a href="mailto:support@qaydalaqar.com" dir="ltr">support@qaydalaqar.com</a>.</p>
+    <p>عند توقف الخدمة، اكتب «عاجل» في عنوان رسالتك إلى <a href="mailto:support@qaydalaqar.com" dir="ltr">support@qaydalaqar.com</a>.</p>
   </section>
   <div class="frame shortcuts" hidden={!capabilities.contactShortcuts}>
-    <a href="/pricing">خطوات بدء المكتب <span aria-hidden="true">←</span></a>
+    <a href="/pricing">خطوات البدء <span aria-hidden="true">←</span></a>
     <a href="/resources">الأدلة العملية <span aria-hidden="true">←</span></a>
     <a href="/#faq">الأسئلة الشائعة <span aria-hidden="true">←</span></a>
   </div>
