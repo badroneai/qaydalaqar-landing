@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import { publicResourceArticles, PUBLIC_SITE_NAME } from '../../../content/resources';
-import { findResourceTopic, topicUrl } from '../../../content/resource-topics';
 import {
   publicResourceTemplates,
   templateJsonLd,
@@ -21,7 +20,6 @@ export function getStaticPaths() {
 }
 
 const { template } = Astro.props as { template: ResourceTemplate };
-const topic = findResourceTopic(template.relatedTopicSlug);
 const relatedArticles = publicResourceArticles.filter((article) =>
   template.relatedArticleSlugs.includes(article.slug),
 );
@@ -39,14 +37,14 @@ const canonical = templateUrl(template);
     <p class="doc-date">{template.readingTime}</p>
   </PageIntro>
   <article class="frame reading">
-    <Contents title="محتويات القالب" items={[{id:'when',label:'طريقة الاستخدام'},{id:'copy',label:'نص القالب'},{id:'cautions',label:'قبل الاعتماد'}]}/>
+    <Contents title="في هذه الصفحة" items={[{id:'when',label:'طريقة الاستخدام'},{id:'copy',label:'النص'},{id:'cautions',label:'قبل أن تعتمده'}]}/>
     <div class="prose">
       <section id="when">
         <h2>طريقة الاستخدام</h2><p>{template.summary}</p>
-        <h3>متى تستخدم هذا القالب؟</h3><ul>{template.useWhen.map(item=><li>{item}</li>)}</ul>
+        <h3>يفيدك إذا</h3><ul>{template.useWhen.map(item=><li>{item}</li>)}</ul>
       </section>
       <section id="copy">
-        <h2>نص القالب</h2>
+        <h2>النص</h2>
         {template.blocks.map(block=>(
           <div class="inset">
             <h3>{block.heading}</h3>{block.intro && <p>{block.intro}</p>}
@@ -54,9 +52,8 @@ const canonical = templateUrl(template);
           </div>
         ))}
       </section>
-      <section id="cautions"><h2>تنبيهات قبل الاعتماد</h2><ul>{template.cautions.map(item=><li>{item}</li>)}</ul></section>
-      {topic && <section><h2>{topic.title}</h2><p>{topic.description}</p><a href={topicUrl(topic)} class="text-link">فتح المسار ←</a></section>}
+      <section id="cautions"><h2>قبل أن تعتمده</h2><ul>{template.cautions.map(item=><li>{item}</li>)}</ul></section>
     </div>
   </article>
-  <div class="frame collection"><Shelf title="أدلة تساعدك" compact items={relatedArticles.map(guideEntry)}/></div>
+  <div class="frame collection"><Shelf title="أدلة أخرى" compact items={relatedArticles.map(guideEntry)}/></div>
 </BaseLayout>

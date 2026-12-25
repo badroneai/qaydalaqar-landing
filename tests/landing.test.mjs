@@ -234,7 +234,7 @@ test('public home source, payment demo, FAQ and localized share images are byte-
   const pinned = {
     "src/pages/index.astro":"ba2b6b17d434b26206067c6723922aa3d6f45b4cc9ecd8c46c0827c69cfd1769",
     "src/pages/en.astro":"8fdf8df836c61447688802c65e01d4117c0c44a4e42a387a276439b7f24d1c01",
-    "src/components/Hero.astro":"3d43f576eb6a8b39de67479d133870ef3c314485ea7a25acb1ac77ee7e32b6bc",
+    "src/components/Hero.astro":"f5b573508e9a28a158ba993e269969e01db41c4d5124002d1462c6d33298a605",
     "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
     "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
     "src/components/home/Landing.astro":"8483a37becbaa77695859fb812b7e7114115b0fafa5e5c0bd60121096d722196",

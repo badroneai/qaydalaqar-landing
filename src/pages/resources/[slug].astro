@@ -6,7 +6,6 @@ import {
   publicResourceArticles,
   type PublicResourceArticle,
 } from '../../content/resources';
-import { findResourceTopic, type ResourceTopic } from '../../content/resource-topics';
 import {
   findResourceTemplate,
   type ResourceTemplate,
@@ -14,7 +13,7 @@ import {
 import PageIntro from '../../components/PageIntro.astro';
 import Shelf from '../../components/Shelf.astro';
 import Contents from '../../components/Contents.astro';
-import { topicEntry, guideEntry, templateEntry } from '../../components/entries';
+import { guideEntry, templateEntry } from '../../components/entries';
 
 export function getStaticPaths() {
   return publicResourceArticles.map((article) => ({
@@ -33,9 +32,6 @@ const related = article.relatedSlugs?.length
       .map((slug) => publicResourceArticles.find((candidate) => candidate.slug === slug))
       .filter((candidate): candidate is PublicResourceArticle => Boolean(candidate))
   : publicResourceArticles.filter((candidate) => candidate.slug !== article.slug).slice(0, 3);
-const relatedTopics = article.relatedTopicSlugs
-  ?.map((slug) => findResourceTopic(slug))
-  .filter((topic): topic is ResourceTopic => Boolean(topic)) ?? [];
 const relatedTemplates = article.relatedTemplateSlugs
   ?.map((slug) => findResourceTemplate(slug))
   .filter((template): template is ResourceTemplate => Boolean(template)) ?? [];
@@ -55,11 +51,11 @@ const relatedTemplates = article.relatedTemplateSlugs
   <article class="frame reading">
     <Contents items={article.sections.map((s,i)=>({id:'part-'+i,label:s.heading}))} title="في هذا الدليل"/>
     <div class="prose">
-      <p class="audience">لمن هذا الدليل؟ {article.audience}</p>
+      <p class="audience">يفيد {article.audience}.</p>
       {article.sections.map((section,i)=>(
-        <section id={'part-'+i}><h2>{section.heading}</h2>{section.body.map(p=><p>{p}</p>)}</section>
+        <section id={'part-'+i}><h2>{section.heading}</h2>{section.body.map(p=><p>{p}</p>)}{section.table && <table><thead><tr>{section.table[0].map(cell=><th scope="col">{cell}</th>)}</tr></thead><tbody>{section.table.slice(1).map(row=><tr>{row.map(cell=><td>{cell}</td>)}</tr>)}</tbody></table>}</section>
       ))}
-      <aside class="inset"><h2>الخلاصة العملية</h2><p>{article.takeaway}</p></aside>
+      <aside class="inset"><h2>الخلاصة</h2><p>{article.takeaway}</p></aside>
       {article.faqs && article.faqs.length>0 && (
         <section><h2>أسئلة شائعة</h2>{article.faqs.map(f=><details><summary>{f.question}</summary><p>{f.answer}</p></details>)}</section>
       )}
@@ -67,8 +63,7 @@ const relatedTemplates = article.relatedTemplateSlugs
     </div>
   </article>
   <div class="frame collection">
-    <Shelf title="مسارات مرتبطة" compact items={relatedTopics.map(topicEntry)}/>
-    <Shelf title="قوالب للتطبيق" compact items={relatedTemplates.map(templateEntry)}/>
-    <Shelf title="أدلة مرتبطة" compact items={related.map(guideEntry)}/>
+    <Shelf title="نماذج للنسخ" compact items={relatedTemplates.map(templateEntry)}/>
+    <Shelf title="أدلة أخرى" compact items={related.map(guideEntry)}/>
   </div>
 </BaseLayout>
