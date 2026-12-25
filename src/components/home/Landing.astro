@@ -19,7 +19,7 @@ const faqSchema = {
   })),
 };
 const title = t('قيد العقار | إدارة العقارات والعقود والتحصيل للمكاتب العقارية', 'Qayd Al-Aqar | Daily operations for Saudi real estate offices');
-const description = t('أدِر عقارات مكتبك ووحداته، وراجع بيانات المستأجر وجدول السداد من ملف عقد «إيجار». جرّب تسجيل دفعة ومتابعة الرصيد من جوالك دون حساب.', 'Import an Ejar PDF, review the lease and track rent payments from your phone. Try a sample collection workflow for Saudi real estate offices.');
+const description = t('أدِر عقارات مكتبك ووحداته، وراجع بيانات المستأجر وجدول السداد في سجل العقد. جرّب تسجيل دفعة ومتابعة الرصيد من جوالك دون حساب.', 'Keep lease records, check due dates and track rent payments from your phone. Try a sample collection workflow for Saudi real estate offices.');
 ---
 <BaseLayout home lang={lang} title={title} description={description} canonical={t('/','/en/')} locale={lang==='ar'?'ar_SA':'en_SA'}
       ogImage={`/qayd-office-${lang}.png`}
@@ -39,7 +39,7 @@ const description = t('أدِر عقارات مكتبك ووحداته، ورا�
     <div>
       <p class="kicker">{t('إطلاق تجريبي','Pilot access')}</p>
       <h2>{t('ابدأ بعقار واحد','Start with one property')}</h2>
-      <p>{t('أنشئ حساب مكتبك، ثم أضف العقار وأول وحدة فيه. الاستخدام بلا رسوم خلال الإطلاق التجريبي، وسنبلغك بالأسعار قبل أي التزام', 'There is no fee during the pilot. Pricing will be announced later. Existing users will be informed first, before any commitment.')}</p>
+      <p>{t('أنشئ حساب مكتبك، ثم أضف العقار وأول وحدة فيه.', 'Create your office account, then add a property and its first unit.')}</p>
     </div>
     <a class="primary" href={signup}>{t('أنشئ حساب مكتبك','Create account')}</a>
   </section>

@@ -6,21 +6,21 @@ interface Props { lang: Language }
 const t = localize(Astro.props.lang);
 const chapters = [
   {
-    name: t('ما الذي يقرؤه قيد من العقد؟','Which details come from the lease?'),
-    body: t('ارفع عقد «إيجار» بصيغة PDF ليقرأ قيد اسم المستأجر ورقم جواله وقيمة الإيجار ومواعيد السداد، ثم راجع ما قرأه قبل الحفظ. الاستيراد من الملف دون ربط آلي بمنصة إيجار',
-            'Review the tenant’s name, mobile number, rent and payment schedule extracted from the PDF before saving. There is no automatic Ejar connection.'),
+    name: t('استيراد عقد «إيجار»','Importing an Ejar lease'),
+    body: t('إن كان رفع الملفات متاحًا لمكتبك، فارفع عقد «إيجار» بصيغة PDF، ويقرأ قيد ما يستطيع من بياناته. راجعها وأكمل الناقص، ثم احفظ.',
+            'If file upload is enabled for your office, upload your Ejar PDF and Qayd reads what it can. Check it, complete what is missing, and save.'),
     link: '/resources/ejar-contract-import-review/',
     action: t('دليل مراجعة العقد', 'Lease review guide (AR)'),
   },
   {
-    name: t('ما الذي ينتظرك اليوم؟','What needs your attention today?'),
-    body: t('صفحة «اليوم» تجمع الدفعات المتأخرة والعقود التي قاربت نهايتها. افتحها، ثم أنشئ متابعة للدفعة المتأخرة وسجّل ما دار مع المستأجر وتاريخ وعده بالسداد',
-            'The Today page lists overdue rent and expiring leases. Open it, create a follow-up for an overdue payment, then record the conversation with the tenant and the promised payment date.'),
+    name: t('صفحة «اليوم»','The Today page'),
+    body: t('في صفحة «اليوم» الدفعات المتأخرة والعقود التي قاربت نهايتها. أنشئ منها متابعة، واكتب ما دار مع المستأجر ومتى وعد بالسداد.',
+            'The Today page shows overdue payments and leases near their end. Create a follow-up there and write what was said with the tenant and when they promised to pay.'),
     link: '/resources/daily-real-estate-office-checklist/',
     action: t('قائمة مهام المكتب اليومية', 'Daily office checklist (AR)'),
   },
   {
-    name: t('كم حصّلت من هذا العقد؟','How much rent have you collected?'),
+    name: t('المحصّل من العقد','Collected from the lease'),
     body: t('قارن ما استلمته بقيمة العقد، ثم افتح تقرير العقار لمراجعة دفعات وحداته ومصروفاته. تبقى نفقات المكتب في دفتر مستقل',
             'Compare rent received with the lease value, then review payments and costs by property. Office expenses stay in a separate ledger.'),
     link: '/resources/office-ledger-vs-property-ledger/',
