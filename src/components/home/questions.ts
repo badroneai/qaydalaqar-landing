@@ -37,7 +37,7 @@ export const landingFaqs = [
   },
   {
     q: 'هل تجربة تسجيل الدفعة تحوّل مبلغًا فعليًا؟',
-    a: 'لا. الأرقام في المثال تجريبية. يتغيّر الرصيد المعروض فقط، ولا يُخصم شيء من أي حساب.',
+    a: 'لا. المكتب والأرقام في المثال من خيالنا. يتغيّر الرصيد المعروض فقط، ولا يُخصم شيء من أي حساب.',
   },
   calendar,
   ejar,
@@ -51,7 +51,7 @@ export const landingFaqs = [
 export const englishFaqs = [
   { q: 'How much does Qayd cost?', a: 'Qayd is free during the pilot. We will tell existing users the prices first, before any commitment.' },
   { q: 'How do I start?', a: 'Select “Create account” and sign up with your email address. You can try recording a sample payment here without an account.' },
-  { q: 'Does the payment demo transfer money?', a: 'No. The demo only changes the figures shown on this page. It uses sample data and never charges an account.' },
+  { q: 'Does the payment demo transfer money?', a: 'No. The demo only changes the figures shown on this page. The office and its figures are invented, and no account is ever charged.' },
   { q: 'Does Qayd support Hijri dates?', a: 'Yes. Where file upload is enabled for your office, a lease imported from an Ejar file shows Hijri beside Gregorian dates in its payment schedule when the file provides them.' },
   { q: 'Do I need to retype an Ejar lease?', a: 'If file upload is enabled for your office, upload your Ejar PDF and Qayd reads what it can. Check it, complete what is missing, and save. Otherwise, enter the lease by hand. There is no automatic connection to Ejar.' },
   { q: 'Can my team use Qayd?', a: 'Each office currently has one account. We will announce staff accounts here when they are available.' },
