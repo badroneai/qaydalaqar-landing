@@ -48,7 +48,8 @@ for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
       if (link.startsWith('/')) assert.ok(existsSync(join('dist', link, 'index.html')), link);
       if (link.startsWith('#')) assert.ok(html.includes('id="' + link.slice(1) + '"'), link);
     }
-    assert.match(html, lang === 'ar' ? /بيانات تجريبية/ : /Sample data/);
+    assert.match(html, lang === 'ar' ? /المكتب والأرقام من خيالنا/ : /The office and its figures are invented/);
+    assert.doesNotMatch(html, lang === 'ar' ? /بيانات تجريبية/ : /Sample data/);
     assert.match(html, lang === 'ar' ? /الاستخدام مجاني خلال الإطلاق التجريبي/ : /free during the pilot/);
     assert.match(html, lang === 'ar' ? /وسنبلغ المستخدمين الحاليين بالأسعار أولًا/ : /tell existing users the prices first/);
     assert.match(html, lang === 'ar' ? /دون ربط آلي/ : /no automatic connection to Ejar/);
@@ -169,7 +170,7 @@ test('contact page puts one mailto address beside each of the five matters',()=>
 test('Unit 302 illustration agrees with existing home example and is never actual collection',()=>{
   const features=mainInside(read(join('features','index.html')));
   for(const [route,text] of [['features',features]]) {
-    assert.match(text,/مثال توضيحي/,route);
+    assert.match(text,/مثال من مكتب خيالي/,route);
     for(const value of ['302','18,000','4,500','3,000','1,500']) assert.ok(text.includes(value),route+' '+value);
   }
   const f=features.match(/عقد الوحدة 302 قيمة العقد ([\d,]+) ريال، موزعة على (\d+) أقساط ربع سنوية، قيمة كل قسط ([\d,]+) ريال\. تسجّل سدادًا جزئيًا من القسط الثالث: ([\d,]+) ريال\. يبقى من القسط ([\d,]+) ريال/);
@@ -182,7 +183,7 @@ test('Unit 302 illustration agrees with existing home example and is never actua
   for (const home of ['index.html','en/index.html']) {
     const html=read(home),text=textInside(html);
     for(const value of ['302','18,000','4,500','3,000','1,500']) assert.ok(html.includes(value),home+' '+value);
-    assert.match(text,home.startsWith('en/')?/sample data|sample payment/i:/بيانات تجريبية/);
+    assert.match(text,home.startsWith('en/')?/office and its figures are invented/i:/المكتب والأرقام من خيالنا/);
     assert.ok(html.includes('id="collection"'));
   }
 });
@@ -234,14 +235,14 @@ test('public home source, payment demo, FAQ and localized share images are byte-
   const pinned = {
     "src/pages/index.astro":"ba2b6b17d434b26206067c6723922aa3d6f45b4cc9ecd8c46c0827c69cfd1769",
     "src/pages/en.astro":"8fdf8df836c61447688802c65e01d4117c0c44a4e42a387a276439b7f24d1c01",
-    "src/components/Hero.astro":"3bbe510bc9b7c5612a69cc6e6ec70e28ab09eea0919b1d4a68c07e33f9e69e7f",
+    "src/components/Hero.astro":"6163e86ad77f566840dcd638d4fda8ebcb61ad214c091a183eb1ae5d8dcd1583",
     "src/components/CurrencyAmount.astro":"30179f1b1e2b8346c2ec0ad8beae04e912a6215209e7115c0af429e17e2c261e",
     "src/components/SARSymbol.astro":"3c6fd18e307d1cd5bdc510eba8b363fa8b77ea9e925383c21e210443752b5988",
     "src/components/home/Landing.astro":"13dbae93bc244b513ba4213ecf24ce221e7f29e08af3a466ce01179f195f87cf",
-    "src/components/home/OfficeGuide.astro":"2c9c4ca504747fb0e1b6a2d1dd598cbe329847ff7635bcfe58202fcf5ec38235",
+    "src/components/home/OfficeGuide.astro":"70ab88652bda6cc56405accc1c05b7bff45b24f3fc4d562e25a3ca1f6c78ea78",
     "src/components/home/Property.astro":"2670c7d985181c7efe9c643caf1dc8f07f394f694b2010d9aeba3359d8ad1bea",
     "src/components/home/source.ts":"bb2ca43ae0ec75156a214e97c5b767eaccfddea5f0cf2466bd8c0baefe01307d",
-    "src/components/home/questions.ts":"05e425690a1bcbc4aea01d287753260f8acc905d3d37c4393ae2c96e190416c7",
+    "src/components/home/questions.ts":"a1a7580134830ad27c8c941603f8b37bac6a97777a53e03f340bafd13633b886",
     "src/styles/landing.css":"abf70448b38bff127fe45faf255dc550e469a9955e30eeba084e9fd48b468949",
     "src/styles/theme.css":"b66844ca14f0eaee792f1155e18baf6d2c5bbe64f7a19eb1b818b8b4837ce5c4",
     "public/qayd-office-ar.png":"4bcf85e0af09e0df125573eab3ba5713c1c8ad266dadb79e9ba7b9e36fdbd38e",
