@@ -49,7 +49,7 @@ for (const [route, lang, dir] of [['/', 'ar', 'rtl'], ['/en/', 'en', 'ltr']]) {
       if (link.startsWith('#')) assert.ok(html.includes('id="' + link.slice(1) + '"'), link);
     }
     assert.match(html, lang === 'ar' ? /المكتب والأرقام من خيالنا/ : /The office and its figures are invented/);
-    assert.doesNotMatch(html, lang === 'ar' ? /بيانات تجريبية/ : /Sample data/);
+    assert.doesNotMatch(html, lang === 'ar' ? /بيانات تجريبية/ : /sample data/i);
     assert.match(html, lang === 'ar' ? /الاستخدام مجاني خلال الإطلاق التجريبي/ : /free during the pilot/);
     assert.match(html, lang === 'ar' ? /وسنبلغ المستخدمين الحاليين بالأسعار أولًا/ : /tell existing users the prices first/);
     assert.match(html, lang === 'ar' ? /دون ربط آلي/ : /no automatic connection to Ejar/);
@@ -242,7 +242,7 @@ test('public home source, payment demo, FAQ and localized share images are byte-
     "src/components/home/OfficeGuide.astro":"70ab88652bda6cc56405accc1c05b7bff45b24f3fc4d562e25a3ca1f6c78ea78",
     "src/components/home/Property.astro":"2670c7d985181c7efe9c643caf1dc8f07f394f694b2010d9aeba3359d8ad1bea",
     "src/components/home/source.ts":"bb2ca43ae0ec75156a214e97c5b767eaccfddea5f0cf2466bd8c0baefe01307d",
-    "src/components/home/questions.ts":"a1a7580134830ad27c8c941603f8b37bac6a97777a53e03f340bafd13633b886",
+    "src/components/home/questions.ts":"8cb866c31ac705a788430b87b05c09d46dd93edb90b60877c7d6d1ae27f76998",
     "src/styles/landing.css":"abf70448b38bff127fe45faf255dc550e469a9955e30eeba084e9fd48b468949",
     "src/styles/theme.css":"b66844ca14f0eaee792f1155e18baf6d2c5bbe64f7a19eb1b818b8b4837ce5c4",
     "public/qayd-office-ar.png":"4bcf85e0af09e0df125573eab3ba5713c1c8ad266dadb79e9ba7b9e36fdbd38e",
