@@ -35,7 +35,7 @@ const chapters = [
       <h2 id="process">{t('عقد الوحدة 302','Unit 302')}<br/>{t('داخل قيد','inside Qayd')}</h2>
       {chapters.map(({name,body,link,action},i)=>
         <div class="chapter">
-          <h3><button class="chapter-switch" aria-expanded={String(i===0)} aria-disabled={String(i===0)} aria-controls={'step'+i} type="button"><bdi dir="ltr">0{i+1}</bdi>{name}<i aria-hidden="true"></i></button></h3>
+          <h3><button class="chapter-switch" aria-expanded={i===0?'true':'false'} aria-disabled={i===0?'true':'false'} aria-controls={'step'+i} type="button"><bdi dir="ltr">0{i+1}</bdi>{name}<i aria-hidden="true"></i></button></h3>
           <div id={'step'+i} class="chapter-copy">
             <p>{body}</p><a href={link}>{action}<span aria-hidden="true">{t('←','→')}</span></a>
           </div>

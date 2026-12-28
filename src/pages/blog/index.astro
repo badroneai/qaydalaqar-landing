@@ -22,7 +22,7 @@ const format = (date:string) => new Date(date).toLocaleDateString('ar-SA-u-ca-gr
         <article class="issue">
           <div>
             <p class="kicker">أحدث المقالات</p>
-            <h2><a href={'/blog/'+first.slug}>{first.data.title}</a></h2>
+            <h2><a href={'/blog/'+first.id}>{first.data.title}</a></h2>
             <p>{first.data.description}</p>
             <div class="byline"><time datetime={first.data.pubDate}>{format(first.data.pubDate)}</time><span class="text-link">اقرأ المقال ←</span></div>
           </div>
@@ -36,7 +36,7 @@ const format = (date:string) => new Date(date).toLocaleDateString('ar-SA-u-ca-gr
     {others.map(post=>(
       <article>
         <p class="kicker">{post.data.tags[0] || 'المكتب العقاري'}</p>
-        <h2><a href={'/blog/'+post.slug}>{post.data.title}</a></h2>
+        <h2><a href={'/blog/'+post.id}>{post.data.title}</a></h2>
         <p>{post.data.description}</p>
         <div class="byline"><time datetime={post.data.pubDate}>{format(post.data.pubDate)}</time><span class="text-link">اقرأ المقال ←</span></div>
       </article>
