@@ -41,7 +41,7 @@ const dates = [['15/06/2026','29/12/1447'],['15/09/2026','04/04/1448'],['15/12/2
         <button class="primary secondary" aria-controls="collection" type="button"><b data-next>{t('جرّب دفعة جزئية','Try a partial payment')}</b><span aria-hidden="true">{t('←','→')}</span></button>
         <a class="signup-link" href={signup}>{t('أنشئ حساب مكتبك','Create account')}</a>
       </div>
-      <p class="note">{t('جرّبه بلا حساب. المكتب والأرقام من خيالنا','No sign-up required. The office and its figures are invented')}</p>
+      <p class="note">{t('جرّبه بلا حساب، ولا تُحوَّل أي مبالغ. المكتب والأرقام من خيالنا','No sign-up, and no money moves. The office and its figures are invented')}</p>
       <p class="note fee">{t('بلا رسوم خلال الإطلاق التجريبي','No fee during the pilot')}</p>
     </div>
     <div class="stage">
@@ -88,7 +88,7 @@ const dates = [['15/06/2026','29/12/1447'],['15/09/2026','04/04/1448'],['15/12/2
   </div>
   <div class="desk">
     <div class="ledger">
-      <div class="caption"><b>{t('الوحدة 302','Unit 302')}</b><span>{t('مكتب سنام السرو','Sanam Alsarw Office')}</span></div>
+      <div class="caption"><b>{t('الوحدة 302','Unit 302')}</b><span>{t('مثال يوم 17 ديسمبر','Example, 17 December')}</span></div>
       <div class="times" role="group" aria-label={t('اختر وقتًا في يوم العمل','Choose a time of day')}>
         {steps.map(({time,name},i)=><button type="button" aria-pressed={i===0?'true':'false'} aria-controls="entries"><bdi dir="ltr">{time}</bdi> {name}</button>)}
       </div>
